@@ -13,7 +13,7 @@
 }
 
 [data-scope='steps'][data-part='trigger'] {
-	@apply flex items-center h-24 gap-3 p-4 cursor-pointer transition-all ;
+	@apply flex items-center h-24 gap-3 p-4 cursor-pointer transition-all;
 }
 
 [data-scope='steps'][data-part='indicator'] {

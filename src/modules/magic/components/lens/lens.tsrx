@@ -38,7 +38,9 @@ export function Lens({
 
 	const maskImage = track(() => {
 		const { x, y } = currentPosition.value;
-		return `radial-gradient(circle ${lensSize / 2}px at ${x}px ${y}px, ${lensColor} 100%, transparent 100%)`;
+		return `radial-gradient(circle ${
+			lensSize / 2
+		}px at ${x}px ${y}px, ${lensColor} 100%, transparent 100%)`;
 	});
 
 	const transformOrigin = track(() => {
@@ -81,26 +83,27 @@ export function Lens({
 	}
 
 	<>
-	<div
-		ref={(el) => { containerRef.value = el; }}
-		class={cn('relative z-20 overflow-hidden rounded-xl', className)}
-		onMouseEnter={() => { isHovering.value = true; }}
-		onMouseLeave={() => { isHovering.value = false; }}
-		onMouseMove={handleMouseMove}
-		onKeyDown={handleKeyDown}
-		role="region"
-		aria-label={ariaLabel}
-		tabIndex={0}
-	>
-		{children}
 		<div
-			class="absolute inset-0 overflow-hidden"
-			style={overlayStyle.value}
+			ref={(el) => {
+				containerRef.value = el;
+			}}
+			class={cn('relative z-20 overflow-hidden rounded-xl', className)}
+			onMouseEnter={() => {
+				isHovering.value = true;
+			}}
+			onMouseLeave={() => {
+				isHovering.value = false;
+			}}
+			onMouseMove={handleMouseMove}
+			onKeyDown={handleKeyDown}
+			role="region"
+			aria-label={ariaLabel}
+			tabIndex={0}
 		>
-			<div class="absolute inset-0" style={zoomStyle.value}>
-				{children}
+			{children}
+			<div class="absolute inset-0 overflow-hidden" style={overlayStyle.value}>
+				<div class="absolute inset-0" style={zoomStyle.value}>{children}</div>
 			</div>
 		</div>
-	</div>
 	</>
 }

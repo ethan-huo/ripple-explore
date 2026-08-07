@@ -42,29 +42,27 @@ export function MagicCard({
 	);
 
 	<>
-	<div
-		class={cn('group relative rounded-[inherit]', className)}
-		onPointerMove={handlePointerMove}
-		onPointerLeave={reset}
-		onPointerEnter={reset}
-		role="region"
-	>
-		{/* Border gradient layer — lights up on hover */}
 		<div
-			class="bg-border pointer-events-none absolute inset-0 rounded-[inherit] duration-300 group-hover:opacity-100"
-			style={`background: ${borderGradient.value};`}
-		/>
-		{/* Solid background sits between border and overlay so content isn't on glass */}
-		<div class="bg-background absolute inset-px rounded-[inherit]" />
-		{/* Overlay gradient — adds the color wash on hover */}
-		<div
-			class="pointer-events-none absolute inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-			style={`background: ${overlayGradient.value}; opacity: ${gradientOpacity};`}
-		/>
-		{/* Content sits on top of all gradient layers */}
-		<div class="relative">
-			{children}
+			class={cn('group relative rounded-[inherit]', className)}
+			onPointerMove={handlePointerMove}
+			onPointerLeave={reset}
+			onPointerEnter={reset}
+			role="region"
+		>
+			{/* Border gradient layer — lights up on hover */}
+			<div
+				class="bg-border pointer-events-none absolute inset-0 rounded-[inherit] duration-300 group-hover:opacity-100"
+				style={`background: ${borderGradient.value};`}
+			/>
+			{/* Solid background sits between border and overlay so content isn't on glass */}
+			<div class="bg-background absolute inset-px rounded-[inherit]" />
+			{/* Overlay gradient — adds the color wash on hover */}
+			<div
+				class="pointer-events-none absolute inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+				style={`background: ${overlayGradient.value}; opacity: ${gradientOpacity};`}
+			/>
+			{/* Content sits on top of all gradient layers */}
+			<div class="relative">{children}</div>
 		</div>
-	</div>
 	</>
 }

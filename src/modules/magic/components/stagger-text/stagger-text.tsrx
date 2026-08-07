@@ -13,12 +13,7 @@ import { splitGraphemes } from '@/lib/text-utils';
 // per-character delays at event time without needing a tracked array of Motion
 // components (which would re-mount on every hover change).
 
-export function StaggerText({
-	text = 'text',
-	as: Tag = 'h3',
-	class: className,
-	...rest
-}: any) @{
+export function StaggerText({ text = 'text', as: Tag = 'h3', class: className, ...rest }: any) @{
 	// Grapheme-safe split so emoji and multi-codepoint chars are one cell.
 	const chars = track(() => splitGraphemes(text as string));
 
@@ -32,9 +27,8 @@ export function StaggerText({
 		if (!container) return;
 		const columns = container.querySelectorAll<HTMLElement>('[data-char-col]');
 		columns.forEach((col, i) => {
-			const delay = direction === 'in'
-				? Math.abs(hoverIndex - i) * 0.04
-				: i * 0.02;
+			const delay =
+				direction === 'in' ? Math.abs(hoverIndex - i) * 0.04 : i * 0.02;
 			const inner = col.querySelectorAll<HTMLElement>('[data-char-inner]');
 			inner.forEach((span) => {
 				animate(span, { y: direction === 'in' ? '-100%' : '0%' }, {
@@ -53,39 +47,41 @@ export function StaggerText({
 	}
 
 	<>
-	{/* Screen-reader anchor — the duplicated spans are aria-hidden below. */}
-	<h1 class="sr-only">{text}</h1>
-	<{Tag}
-		ref={(el: HTMLElement | null) => { containerRef.value = el; }}
-		class={cn('overflow-clip tracking-wide select-text', className)}
-		aria-label={text}
-		onCopy={handleCopy}
-		{...rest}
-	>
-		@for (const char of chars.value; index i) {
-			<span
-				data-char-col
-				class="relative inline-flex flex-col overflow-hidden"
-				role="presentation"
-				onMouseEnter={() => animateChars(i, 'in')}
-				onMouseLeave={() => animateChars(i, 'out')}
-			>
-				{/* Original — starts at y=0, exits upward on hover. */}
-				<span data-char-inner aria-hidden="true" class="h-fit select-none">
-					{char === ' ' ? ' ' : char}
-				</span>
-				{/* Copy — parked below the clip via CSS `translate` (independent of `transform`),
-					 so motion's y animation via WAAPI/transform does not clobber the baseline offset. */}
+		{/* Screen-reader anchor — the duplicated spans are aria-hidden below. */}
+		<h1 class="sr-only">{text}</h1>
+		<{Tag}
+			ref={(el: HTMLElement | null) => {
+				containerRef.value = el;
+			}}
+			class={cn('overflow-clip tracking-wide select-text', className)}
+			aria-label={text}
+			onCopy={handleCopy}
+			{...rest}
+		>
+			@for (const char of chars.value; index i) {
 				<span
-					data-char-inner
-					aria-hidden="true"
-					class="absolute top-0 left-0 h-fit w-full select-text"
-					style="translate: 0 100%;"
+					data-char-col
+					class="relative inline-flex flex-col overflow-hidden"
+					role="presentation"
+					onMouseEnter={() => animateChars(i, 'in')}
+					onMouseLeave={() => animateChars(i, 'out')}
 				>
-					{char === ' ' ? ' ' : char}
+					{/* Original — starts at y=0, exits upward on hover. */}
+					<span data-char-inner aria-hidden="true" class="h-fit select-none">
+						{char === ' ' ? ' ' : char}
+					</span>
+					{/* Copy — parked below the clip via CSS `translate` (independent of `transform`),
+	 so motion's y animation via WAAPI/transform does not clobber the baseline offset. */}
+					<span
+						data-char-inner
+						aria-hidden="true"
+						class="absolute top-0 left-0 h-fit w-full select-text"
+						style="translate: 0 100%;"
+					>
+						{char === ' ' ? ' ' : char}
+					</span>
 				</span>
-			</span>
-		}
-	</{Tag}>
+			}
+		</{Tag}>
 	</>
 }

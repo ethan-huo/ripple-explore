@@ -28,7 +28,7 @@ export function useInView(options: InViewOptions = {}) {
 					};
 				}
 			},
-			{ amount: options.amount ?? 0.2, margin: options.margin as never },
+			{ amount: options.amount ?? 0.2, margin: options.margin as never }
 		);
 
 		return stop;

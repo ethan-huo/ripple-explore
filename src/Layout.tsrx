@@ -5,9 +5,7 @@
 // Each page wraps its content in <Layout>.
 export function Layout({ children }: { children: any }) @{
 	<>
-	<div class="fixed inset-0 grid-pattern opacity-50 -z-10" />
-	<div class="min-h-screen">
-		{children}
-	</div>
+		<div class="fixed inset-0 grid-pattern opacity-50 -z-10" />
+		<div class="min-h-screen">{children}</div>
 	</>
 }

@@ -14,7 +14,12 @@ export const data: ComponentEntry = {
 	source: [{ filename: 'dither-shader.tsrx', code: source, lang: 'tsx' }],
 	props: [
 		{ name: 'src', type: 'string', required: true, description: 'Source image URL.' },
-		{ name: 'gridSize', type: 'number', default: '4', description: 'Size of dithering grid cells.' },
+		{
+			name: 'gridSize',
+			type: 'number',
+			default: '4',
+			description: 'Size of dithering grid cells.',
+		},
 		{
 			name: 'ditherMode',
 			type: '"bayer" | "halftone" | "noise" | "crosshatch"',
@@ -34,7 +39,12 @@ export const data: ComponentEntry = {
 			default: '1',
 			description: 'Pixelation multiplier (higher = blockier).',
 		},
-		{ name: 'primaryColor', type: 'string', default: '"#000000"', description: 'Primary color for duotone mode.' },
+		{
+			name: 'primaryColor',
+			type: 'string',
+			default: '"#000000"',
+			description: 'Primary color for duotone mode.',
+		},
 		{
 			name: 'secondaryColor',
 			type: 'string',

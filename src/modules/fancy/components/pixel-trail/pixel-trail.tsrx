@@ -9,14 +9,7 @@ import { cn } from '@/lib/utils';
 // version slot and self-triggers its `animate()` call whenever the version
 // bumps — same behaviour, no imperative refs needed.
 
-function PixelDot({
-	index,
-	size,
-	fadeDuration,
-	delay,
-	flashMap,
-	class: className,
-}: any) @{
+function PixelDot({ index, size, fadeDuration, delay, flashMap, class: className }: any) @{
 	let node = track<HTMLElement | null>(null);
 	// Read the flash version for this cell. A bump means "fire".
 	const version = track(() => flashMap.value.get(index) ?? 0);
@@ -27,16 +20,21 @@ function PixelDot({
 
 		// Snap to full opacity, then animate to 0. `delay` is in ms.
 		animate(el, { opacity: 1 }, { duration: 0 });
-		const ctrl = animate(el, { opacity: 0 }, { duration: fadeDuration / 1000, delay: delay / 1000 });
+		const ctrl = animate(el, { opacity: 0 }, {
+			duration: fadeDuration / 1000,
+			delay: delay / 1000,
+		});
 		return () => ctrl.stop();
 	});
 
 	<>
-	<div
-		ref={(el) => { node.value = el; }}
-		class={cn('pointer-events-none', className)}
-		style={`width:${size}px;height:${size}px;opacity:0;`}
-	/>
+		<div
+			ref={(el) => {
+				node.value = el;
+			}}
+			class={cn('pointer-events-none', className)}
+			style={`width:${size}px;height:${size}px;opacity:0;`}
+		/>
 	</>
 }
 
@@ -97,26 +95,28 @@ export function PixelTrail({
 	}
 
 	<>
-	<div
-		ref={(el) => { containerRef.value = el; }}
-		role="presentation"
-		class={cn('pointer-events-auto absolute inset-0 h-full w-full', className)}
-		onMouseMove={handleMouseMove}
-	>
-		@for (const rowIndex of rowIndices.value; ) {
-			<div class="flex">
-				@for (const colIndex of columnIndices.value; ) {
-					<PixelDot
-						index={getPixelIndex(colIndex, rowIndex)}
-						size={pixelSize}
-						fadeDuration={fadeDuration}
-						delay={delay}
-						flashMap={flashMap}
-						class={pixelClassName}
-					/>
-				}
-			</div>
-		}
-	</div>
+		<div
+			ref={(el) => {
+				containerRef.value = el;
+			}}
+			role="presentation"
+			class={cn('pointer-events-auto absolute inset-0 h-full w-full', className)}
+			onMouseMove={handleMouseMove}
+		>
+			@for (const rowIndex of rowIndices.value) {
+				<div class="flex">
+					@for (const colIndex of columnIndices.value) {
+						<PixelDot
+							index={getPixelIndex(colIndex, rowIndex)}
+							size={pixelSize}
+							fadeDuration={fadeDuration}
+							delay={delay}
+							flashMap={flashMap}
+							class={pixelClassName}
+						/>
+					}
+				</div>
+			}
+		</div>
 	</>
 }

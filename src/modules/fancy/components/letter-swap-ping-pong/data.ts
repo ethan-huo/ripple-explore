@@ -15,9 +15,29 @@ export const data: ComponentEntry = {
 	packages: ['motion'],
 	props: [
 		{ name: 'label', type: 'string', required: true },
-		{ name: 'reverse', type: 'boolean', default: 'true', description: 'Direction letters slide out — true slides down, false slides up.' },
-		{ name: 'staggerDuration', type: 'number', default: '0.03', description: 'Delay between each letter animation in seconds.' },
-		{ name: 'staggerFrom', type: '"first" | "last" | "center" | number', default: '"first"', description: 'Which end of the word the stagger starts from.' },
-		{ name: 'transition', type: 'AnimationOptions', default: '{ type: "spring", duration: 0.7 }', description: 'Motion transition options passed to each letter animation.' },
+		{
+			name: 'reverse',
+			type: 'boolean',
+			default: 'true',
+			description: 'Direction letters slide out — true slides down, false slides up.',
+		},
+		{
+			name: 'staggerDuration',
+			type: 'number',
+			default: '0.03',
+			description: 'Delay between each letter animation in seconds.',
+		},
+		{
+			name: 'staggerFrom',
+			type: '"first" | "last" | "center" | number',
+			default: '"first"',
+			description: 'Which end of the word the stagger starts from.',
+		},
+		{
+			name: 'transition',
+			type: 'AnimationOptions',
+			default: '{ type: "spring", duration: 0.7 }',
+			description: 'Motion transition options passed to each letter animation.',
+		},
 	],
 };

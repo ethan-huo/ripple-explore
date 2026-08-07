@@ -21,8 +21,7 @@ export function NumberTicker({
 	const damping = 60;
 	const stiffness = 100;
 
-	const fmt = (n: number) =>
-		`${prefix}${Intl.NumberFormat('en-US', {
+	const fmt = (n: number) => `${prefix}${Intl.NumberFormat('en-US', {
 			minimumFractionDigits: decimalPlaces,
 			maximumFractionDigits: decimalPlaces,
 		}).format(Number(n.toFixed(decimalPlaces)))}${suffix}`;
@@ -64,14 +63,12 @@ export function NumberTicker({
 	});
 
 	<>
-	<span
-		ref={(el) => {
-			span.value = el;
-			view.ref(el);
-		}}
-		class={cn('inline-block tracking-wider tabular-nums text-foreground', className)}
-	>
-		{fmt(direction === 'down' ? value : startValue)}
-	</span>
+		<span
+			ref={(el) => {
+				span.value = el;
+				view.ref(el);
+			}}
+			class={cn('inline-block tracking-wider tabular-nums text-foreground', className)}
+		>{fmt(direction === 'down' ? value : startValue)}</span>
 	</>
 }

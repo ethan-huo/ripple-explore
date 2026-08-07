@@ -71,38 +71,49 @@ export function Pointer({ children, class: className }: any) @{
 
 	// Reactive position string for the outer wrapper only (no display here).
 	const posStyle = track(
-		() => `position: fixed; top: ${y.value}px; left: ${x.value}px; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);`,
+		() =>
+			`position: fixed; top: ${y.value}px; left: ${x.value}px; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);`,
 	);
 
 	<>
-	{/* Sentinel inside the user's container — walks up to attach listeners */}
-	<div ref={(el) => { sentinel.value = el; }} style="display:none" aria-hidden="true" />
-
-	{/* Outer: moves with pointer reactively. Inner: owns display+scale via animate. */}
-	<div style={posStyle.value}>
+		{/* Sentinel inside the user's container — walks up to attach listeners */}
 		<div
 			ref={(el) => {
-				if (el) el.style.display = 'none';
-				cursorEl.value = el;
+				sentinel.value = el;
 			}}
-		>
-			@if (children) {
-				{children}
-			} @else {
-				<svg
-					stroke="currentColor"
-					fill="currentColor"
-					stroke-width="1"
-					viewBox="0 0 16 16"
-					height="24"
-					width="24"
-					xmlns="http://www.w3.org/2000/svg"
-					class={cn('rotate-[-70deg] stroke-white text-black', className)}
-				>
-					<path d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z" />
-				</svg>
-			}
+			style="display:none"
+			aria-hidden="true"
+		/>
+
+		{/* Outer: moves with pointer reactively. Inner: owns display+scale via animate. */}
+		<div style={posStyle.value}>
+			<div
+				ref={(el) => {
+					if (el) el.style.display = 'none';
+					cursorEl.value = el;
+				}}
+			>
+				@if (children) {
+					{
+						children;
+					}
+				} @else {
+					<svg
+						stroke="currentColor"
+						fill="currentColor"
+						stroke-width="1"
+						viewBox="0 0 16 16"
+						height="24"
+						width="24"
+						xmlns="http://www.w3.org/2000/svg"
+						class={cn('rotate-[-70deg] stroke-white text-black', className)}
+					>
+						<path
+							d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z"
+						/>
+					</svg>
+				}
+			</div>
 		</div>
-	</div>
 	</>
 }

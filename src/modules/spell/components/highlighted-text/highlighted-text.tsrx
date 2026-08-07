@@ -24,21 +24,18 @@ export function HighlightedText({
 	const transition = { type: 'spring', damping: 30, stiffness: 300, delay };
 
 	<>
-	<span
-		class={cn('relative inline-flex overflow-hidden align-baseline', className)}
-		{...props}
-	>
-		<Motion
-			class="absolute inset-0 -right-[0.18em] -left-[0.15em] z-0 bg-black dark:bg-white"
-			initial={variant.initial}
-			animate={variant.animate}
-			transition={transition}
-			inView={triggerOnView}
-			once={once}
-		/>
-		<span class="relative z-10 pr-[0.18em] pl-[0.15em] text-white mix-blend-difference">
-			{children}
+		<span class={cn('relative inline-flex overflow-hidden align-baseline', className)} {...props}>
+			<Motion
+				class="absolute inset-0 -right-[0.18em] -left-[0.15em] z-0 bg-black dark:bg-white"
+				initial={variant.initial}
+				animate={variant.animate}
+				transition={transition}
+				inView={triggerOnView}
+				once={once}
+			/>
+			<span
+				class="relative z-10 pr-[0.18em] pl-[0.15em] text-white mix-blend-difference"
+			>{children}</span>
 		</span>
-	</span>
 	</>
 }

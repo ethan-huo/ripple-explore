@@ -14,7 +14,7 @@ view.onConsoleMessage = (m: any) => {
 
 async function previewText() {
 	return (await view.evaluate(
-		`(() => { const m = document.querySelector('main'); const box = m && [...m.querySelectorAll('div')].find(d => /min-h-\\[18rem\\]/.test(d.className)); return (box?.innerText || '').slice(0,120); })()`,
+		`(() => { const m = document.querySelector('main'); const box = m && [...m.querySelectorAll('div')].find(d => /min-h-\\[18rem\\]/.test(d.className)); return (box?.innerText || '').slice(0,120); })()`
 	)) as string;
 }
 
@@ -26,7 +26,7 @@ console.log('fresh /spell/badge preview:', JSON.stringify(t1));
 
 // click the sidebar link for Tilt Card (client nav, same route name → persistent page)
 const clicked = await view.evaluate(
-	`(() => { const a = [...document.querySelectorAll('a')].find(a => a.textContent?.trim() === 'Tilt Card'); if (a) { a.click(); return true; } return false; })()`,
+	`(() => { const a = [...document.querySelectorAll('a')].find(a => a.textContent?.trim() === 'Tilt Card'); if (a) { a.click(); return true; } return false; })()`
 );
 await sleep(900);
 const url2 = await view.evaluate('location.pathname');
@@ -39,15 +39,24 @@ console.log('PREVIEW CHANGED?', t1 !== t2);
 // 2) Home -> Magic nav -> click a component, watch for blank.
 await view.navigate(BASE + '/');
 await sleep(600);
-await view.evaluate(`[...document.querySelectorAll('a')].find(a=>a.textContent?.trim()==='Magic')?.click()`);
+await view.evaluate(
+	`[...document.querySelectorAll('a')].find(a=>a.textContent?.trim()==='Magic')?.click()`
+);
 await sleep(800);
 const magicUrl = await view.evaluate('location.pathname');
-await view.evaluate(`[...document.querySelectorAll('a')].find(a=>a.textContent?.trim()==='Word Rotate')?.click()`);
+await view.evaluate(
+	`[...document.querySelectorAll('a')].find(a=>a.textContent?.trim()==='Word Rotate')?.click()`
+);
 await sleep(800);
 const afterMagic = (await view.evaluate(
-	`(() => { const r=document.getElementById('root'); return { url: location.pathname, rootKids: r?.children.length||0, mainLen: (document.querySelector('main')?.innerText||'').length }; })()`,
+	`(() => { const r=document.getElementById('root'); return { url: location.pathname, rootKids: r?.children.length||0, mainLen: (document.querySelector('main')?.innerText||'').length }; })()`
 )) as any;
-console.log('magic landing url=', magicUrl, ' after click Word Rotate:', JSON.stringify(afterMagic));
+console.log(
+	'magic landing url=',
+	magicUrl,
+	' after click Word Rotate:',
+	JSON.stringify(afterMagic)
+);
 
 console.log('\nconsole errors captured:', errors.length);
 errors.slice(0, 8).forEach((e) => console.log('  ERR:', e.slice(0, 200)));

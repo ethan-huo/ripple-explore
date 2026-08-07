@@ -27,8 +27,8 @@ export function DottedMap({
 }: any) @{
 	// Derive the point set reactively so width/height/mapSamples prop changes
 	// automatically re-compute the map without re-mounting the component.
-	const map = track(() =>
-		createMap({
+	const map = track(
+		() => createMap({
 			width,
 			height,
 			mapSamples,
@@ -39,22 +39,22 @@ export function DottedMap({
 
 	const points = track(() => map.value.points);
 
-	const processedMarkers = track(() =>
-		map.value.addMarkers(markers) as Array<{ x: number; y: number; size?: number }>,
+	const processedMarkers = track(
+		() => map.value.addMarkers(markers) as Array<{ x: number; y: number; size?: number }>,
 	);
 
 	<>
-	<svg
-		viewBox={`0 0 ${width} ${height}`}
-		class={cn('text-gray-500 dark:text-gray-500', className)}
-		style={`width: 100%; height: 100%;${style ? ' ' + style : ''}`}
-	>
-		@for (const point of points.value; index i) {
-			<circle cx={point.x} cy={point.y} r={dotRadius} fill={dotColor} />
-		}
-		@for (const marker of processedMarkers.value; index j) {
-			<circle cx={marker.x} cy={marker.y} r={marker.size ?? dotRadius * 4} fill={markerColor} />
-		}
-	</svg>
+		<svg
+			viewBox={`0 0 ${width} ${height}`}
+			class={cn('text-gray-500 dark:text-gray-500', className)}
+			style={`width: 100%; height: 100%;${style ? ' ' + style : ''}`}
+		>
+			@for (const point of points.value; index i) {
+				<circle cx={point.x} cy={point.y} r={dotRadius} fill={dotColor} />
+			}
+			@for (const marker of processedMarkers.value; index j) {
+				<circle cx={marker.x} cy={marker.y} r={marker.size ?? dotRadius * 4} fill={markerColor} />
+			}
+		</svg>
 	</>
 }

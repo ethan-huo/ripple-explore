@@ -24,28 +24,28 @@ function hashString(value: string): [number, number] {
 		h1 = Math.imul(h1 ^ c, 2654435761);
 		h2 = Math.imul(h2 ^ c, 1597334677);
 	}
-	h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
-	h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-	h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
-	h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+	h1 = Math.imul(h1 ^ h1 >>> 16, 2246822507);
+	h1 ^= Math.imul(h2 ^ h2 >>> 13, 3266489909);
+	h2 = Math.imul(h2 ^ h2 >>> 16, 2246822507);
+	h2 ^= Math.imul(h1 ^ h1 >>> 13, 3266489909);
 	return [h1 >>> 0, h2 >>> 0];
 }
 
 function mulberry32(seed: number) {
 	return () => {
 		seed |= 0;
-		seed = (seed + 0x6d2b79f5) | 0;
-		let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+		seed = seed + 0x6d2b79f5 | 0;
+		let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+		t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+		return ((t ^ t >>> 14) >>> 0) / 4294967296;
 	};
 }
 
 function deriveHue(hash: [number, number]): number {
 	const bytes: number[] = [];
 	for (let i = 0; i < 4; i += 1) {
-		bytes.push((hash[0] >> (i * 8)) & 0xff);
-		bytes.push((hash[1] >> (i * 8)) & 0xff);
+		bytes.push(hash[0] >> i * 8 & 0xff);
+		bytes.push(hash[1] >> i * 8 & 0xff);
 	}
 	return bytes.reduce((sum, b) => sum + b, 0) % 360;
 }
@@ -63,8 +63,7 @@ function oklchToRgb(L: number, C: number, H: number): RGBColor {
 	const r = +4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3;
 	const g = -1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3;
 	const bv = -0.0041960863 * l3 - 0.7034186147 * m3 + 1.707614701 * s3;
-	const gc = (ch: number) =>
-		ch <= 0.0031308 ? 12.92 * ch : 1.055 * Math.pow(ch, 1 / 2.4) - 0.055;
+	const gc = (ch: number) => ch <= 0.0031308 ? 12.92 * ch : 1.055 * Math.pow(ch, 1 / 2.4) - 0.055;
 	return [
 		Math.round(Math.max(0, Math.min(1, gc(r))) * 255),
 		Math.round(Math.max(0, Math.min(1, gc(g))) * 255),
@@ -151,7 +150,11 @@ function ensureWebGLRenderer(): WebGLRenderer | null {
 	const offscreen = document.createElement('canvas');
 	offscreen.width = 64;
 	offscreen.height = 64;
-	const gl = offscreen.getContext('webgl', { antialias: false, depth: false, preserveDrawingBuffer: true });
+	const gl = offscreen.getContext('webgl', {
+		antialias: false,
+		depth: false,
+		preserveDrawingBuffer: true,
+	});
 	if (!gl) return null;
 
 	const compile = (type: number, src: string) => {
@@ -159,13 +162,20 @@ function ensureWebGLRenderer(): WebGLRenderer | null {
 		if (!sh) return null;
 		gl.shaderSource(sh, src);
 		gl.compileShader(sh);
-		if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { gl.deleteShader(sh); return null; }
+		if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+			gl.deleteShader(sh);
+			return null;
+		}
 		return sh;
 	};
 
 	const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
 	const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
-	if (!vs || !fs) { if (vs) gl.deleteShader(vs); if (fs) gl.deleteShader(fs); return null; }
+	if (!vs || !fs) {
+		if (vs) gl.deleteShader(vs);
+		if (fs) gl.deleteShader(fs);
+		return null;
+	}
 
 	const program = gl.createProgram();
 	if (!program) return null;
@@ -174,18 +184,36 @@ function ensureWebGLRenderer(): WebGLRenderer | null {
 	gl.linkProgram(program);
 	gl.deleteShader(vs);
 	gl.deleteShader(fs);
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { gl.deleteProgram(program); return null; }
+	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+		gl.deleteProgram(program);
+		return null;
+	}
 
 	const buf = gl.createBuffer();
-	if (!buf) { gl.deleteProgram(program); return null; }
+	if (!buf) {
+		gl.deleteProgram(program);
+		return null;
+	}
 	gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-	gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+	gl.bufferData(
+		gl.ARRAY_BUFFER,
+		new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+		gl.STATIC_DRAW,
+	);
 
 	const posAttr = gl.getAttribLocation(program, 'a');
-	if (posAttr < 0) { gl.deleteBuffer(buf); gl.deleteProgram(program); return null; }
+	if (posAttr < 0) {
+		gl.deleteBuffer(buf);
+		gl.deleteProgram(program);
+		return null;
+	}
 
 	cachedRenderer = {
-		gl, canvas: offscreen, program, vertexBuffer: buf, positionAttribute: posAttr,
+		gl,
+		canvas: offscreen,
+		program,
+		vertexBuffer: buf,
+		positionAttribute: posAttr,
 		resolutionUniform: gl.getUniformLocation(program, 'R'),
 		seedUniform: gl.getUniformLocation(program, 'S'),
 		hueUniform: gl.getUniformLocation(program, 'H'),
@@ -204,7 +232,10 @@ function renderWebGLToCanvas(target: HTMLCanvasElement, uniforms: Uniforms, time
 	const { gl, canvas, program, vertexBuffer } = r;
 	const w = Math.max(1, target.width);
 	const h = Math.max(1, target.height);
-	if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+	if (canvas.width !== w || canvas.height !== h) {
+		canvas.width = w;
+		canvas.height = h;
+	}
 	gl.viewport(0, 0, w, h);
 	gl.useProgram(program);
 	gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
@@ -232,24 +263,44 @@ function renderFallback2D(target: HTMLCanvasElement, uniforms: Uniforms, time = 
 	const w = Math.max(1, target.width);
 	const h = Math.max(1, target.height);
 	const radius = Math.max(w, h) * 0.55;
-	const c1: RGBColor = [Math.round(uniforms.C1[0]*255), Math.round(uniforms.C1[1]*255), Math.round(uniforms.C1[2]*255)];
-	const c2: RGBColor = [Math.round(uniforms.C2[0]*255), Math.round(uniforms.C2[1]*255), Math.round(uniforms.C2[2]*255)];
-	const mix = (a: RGBColor, b: RGBColor, t: number): RGBColor =>
-		[Math.round(a[0]+(b[0]-a[0])*t), Math.round(a[1]+(b[1]-a[1])*t), Math.round(a[2]+(b[2]-a[2])*t)];
+	const c1: RGBColor = [
+		Math.round(uniforms.C1[0] * 255),
+		Math.round(uniforms.C1[1] * 255),
+		Math.round(uniforms.C1[2] * 255),
+	];
+	const c2: RGBColor = [
+		Math.round(uniforms.C2[0] * 255),
+		Math.round(uniforms.C2[1] * 255),
+		Math.round(uniforms.C2[2] * 255),
+	];
+	const mix = (a: RGBColor, b: RGBColor, t: number): RGBColor => [
+		Math.round(a[0] + (b[0] - a[0]) * t),
+		Math.round(a[1] + (b[1] - a[1]) * t),
+		Math.round(a[2] + (b[2] - a[2]) * t),
+	];
 	const c3 = mix(c1, c2, 0.5 + Math.sin(time * 0.4) * 0.15);
 
 	const centers = [
-		{ x: uniforms.P[0] + Math.sin(time*.7+uniforms.P[0]*6)*.08, y: uniforms.P[1] + Math.cos(time*.9+uniforms.P[1]*6)*.08 },
-		{ x: uniforms.P[2] + Math.sin(time*.6+2.1)*.1,              y: uniforms.P[3] + Math.cos(time*.8+1.3)*.07 },
-		{ x: uniforms.Q[0] + Math.sin(time*.5+4.2)*.07,             y: uniforms.Q[1] + Math.cos(time*1.1+3.7)*.09 },
+		{
+			x: uniforms.P[0] + Math.sin(time * 0.7 + uniforms.P[0] * 6) * 0.08,
+			y: uniforms.P[1] + Math.cos(time * 0.9 + uniforms.P[1] * 6) * 0.08,
+		},
+		{
+			x: uniforms.P[2] + Math.sin(time * 0.6 + 2.1) * 0.1,
+			y: uniforms.P[3] + Math.cos(time * 0.8 + 1.3) * 0.07,
+		},
+		{
+			x: uniforms.Q[0] + Math.sin(time * 0.5 + 4.2) * 0.07,
+			y: uniforms.Q[1] + Math.cos(time * 1.1 + 3.7) * 0.09,
+		},
 	];
 
 	const blob = (cx: number, cy: number, color: RGBColor, alpha: number) => {
 		const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
 		const rgb = `${color[0]},${color[1]},${color[2]}`;
-		g.addColorStop(0,    `rgba(${rgb},${alpha})`);
-		g.addColorStop(0.45, `rgba(${rgb},${alpha*.55})`);
-		g.addColorStop(1,    `rgba(${rgb},0)`);
+		g.addColorStop(0, `rgba(${rgb},${alpha})`);
+		g.addColorStop(0.45, `rgba(${rgb},${alpha * 0.55})`);
+		g.addColorStop(1, `rgba(${rgb},0)`);
 		ctx.fillStyle = g;
 		ctx.beginPath();
 		ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -281,10 +332,13 @@ export function FallbackAvatar({
 	const canvasRef = track<HTMLCanvasElement | null>(null);
 
 	// Inline style string is computed purely from props; no DOM access needed.
-	const rootStyle = track(() =>
-		[style ? String(style) : '', 'display: block', `width: ${size}px`, `height: ${size}px`]
-			.filter(Boolean)
-			.join('; '),
+	const rootStyle = track(
+		() => [
+			style ? String(style) : '',
+			'display: block',
+			`width: ${size}px`,
+			`height: ${size}px`,
+		].filter(Boolean).join('; '),
 	);
 
 	// Client-only rendering state (all DOM/RAF work isolated here).
@@ -314,7 +368,10 @@ export function FallbackAvatar({
 		};
 
 		const stopRaf = () => {
-			if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+			if (rafId !== null) {
+				cancelAnimationFrame(rafId);
+				rafId = null;
+			}
 			hoverStartTimestamp = null;
 		};
 
@@ -328,7 +385,10 @@ export function FallbackAvatar({
 		};
 
 		const animate = (ts: number) => {
-			if (!isHovering) { stopRaf(); return; }
+			if (!isHovering) {
+				stopRaf();
+				return;
+			}
 			if (hoverStartTimestamp === null) hoverStartTimestamp = ts - animationTime * 1000;
 			animationTime = (ts - hoverStartTimestamp) / 1000;
 			draw(animationTime);
@@ -363,14 +423,16 @@ export function FallbackAvatar({
 	});
 
 	<>
-	<canvas
-		ref={(el) => { canvasRef.value = el as HTMLCanvasElement | null; }}
-		data-slot="fallback-avatar"
-		width={size}
-		height={size}
-		class={cn('rounded-full', className)}
-		style={rootStyle.value}
-		{...restProps}
-	/>
+		<canvas
+			ref={(el) => {
+				canvasRef.value = el as HTMLCanvasElement | null;
+			}}
+			data-slot="fallback-avatar"
+			width={size}
+			height={size}
+			class={cn('rounded-full', className)}
+			style={rootStyle.value}
+			{...restProps}
+		/>
 	</>
 }

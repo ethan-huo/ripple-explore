@@ -40,8 +40,8 @@ export function GradientWaveText({
 	const cycles = track(() => (repeat ? 0 : 1));
 	const resolvedColors = track(() => (customColors?.length ? customColors : defaultColors));
 	const isInView = track(() => (triggerOnView ? inView.value : true));
-	const justifyContent = track(() =>
-		align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center',
+	const justifyContent = track(
+		() => align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center',
 	);
 
 	const stops = track(() => {
@@ -59,18 +59,20 @@ export function GradientWaveText({
 		return parts.join(', ');
 	});
 
-	const gradient = track(() =>
-		radial
+	const gradient = track(
+		() => radial
 			? `radial-gradient(circle at 50% bottom, ${stops.value})`
 			: `linear-gradient(0deg, ${stops.value})`,
 	);
 
-	const rootStyle = track(() =>
-		[`justify-content: ${justifyContent.value}`, '--gi: -25', style].filter(Boolean).join('; '),
+	const rootStyle = track(
+		() => [`justify-content: ${justifyContent.value}`, '--gi: -25', style].filter(Boolean).join(
+			'; ',
+		),
 	);
 
-	const textStyle = track(() =>
-		[
+	const textStyle = track(
+		() => [
 			`text-align: ${align}`,
 			`background-image: ${gradient.value}`,
 			'-webkit-background-clip: text',
@@ -98,14 +100,11 @@ export function GradientWaveText({
 	effect(() => {
 		const el = node.value;
 		if (!el || !triggerOnView) return;
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (!entry) return;
-				if (entry.isIntersecting) inView.value = true;
-				else if (!once) inView.value = false;
-			},
-			{ threshold: 0.1 },
-		);
+		const observer = new IntersectionObserver(([entry]) => {
+			if (!entry) return;
+			if (entry.isIntersecting) inView.value = true;
+			else if (!once) inView.value = false;
+		}, { threshold: 0.1 });
 		observer.observe(el);
 		return () => observer.disconnect();
 	});
@@ -169,20 +168,20 @@ export function GradientWaveText({
 	});
 
 	<>
-	<div
-		ref={(el) => {
-			node.value = el;
-		}}
-		class={cn(
-			'flex h-full w-full items-center [--gradient-wave-base:rgb(29,29,31)] dark:[--gradient-wave-base:rgb(255,255,255)]',
-			className,
-		)}
-		style={rootStyle.value}
-		aria-label={ariaLabel}
-		role={role ?? (ariaLabel ? 'img' : undefined)}
-		{...props}
-	>
-		<span style={textStyle.value}>{children}</span>
-	</div>
+		<div
+			ref={(el) => {
+				node.value = el;
+			}}
+			class={cn(
+				'flex h-full w-full items-center [--gradient-wave-base:rgb(29,29,31)] dark:[--gradient-wave-base:rgb(255,255,255)]',
+				className,
+			)}
+			style={rootStyle.value}
+			aria-label={ariaLabel}
+			role={role ?? (ariaLabel ? 'img' : undefined)}
+			{...props}
+		>
+			<span style={textStyle.value}>{children}</span>
+		</div>
 	</>
 }

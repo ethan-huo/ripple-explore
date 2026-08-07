@@ -6,7 +6,8 @@ import source from './globe.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'globe',
 	title: 'Globe',
-	description: 'An interactive WebGL globe rendered with cobe, draggable with spring-physics release.',
+	description:
+		'An interactive WebGL globe rendered with cobe, draggable with spring-physics release.',
 	group: 'Backgrounds',
 	preview: Preview,
 	previewCode,
@@ -17,7 +18,8 @@ export const data: ComponentEntry = {
 			name: 'config',
 			type: 'Partial<COBEOptions>',
 			default: '{}',
-			description: 'Passed directly to cobe createGlobe — overrides any default (phi, theta, dark, markers, etc.).',
+			description:
+				'Passed directly to cobe createGlobe — overrides any default (phi, theta, dark, markers, etc.).',
 		},
 		{
 			name: 'class',

@@ -33,7 +33,8 @@ export function LightRays({
 	// emits an empty list and the client populates it after hydration.
 	effect(() => {
 		const cycle = Math.max(speed, 0.1);
-		const n = count > 0 ? count : 0;
+		const n =
+			count > 0 ? count : 0;
 		rays.value = Array.from({ length: n }, (_, i) => {
 			const left = 8 + Math.random() * 84;
 			const rotate = -28 + Math.random() * 56;
@@ -60,55 +61,64 @@ export function LightRays({
 		`--lr-blur: ${blur}px`,
 		`--lr-length: ${length}`,
 		style || '',
-	]
-		.filter(Boolean)
-		.join('; ');
+	].filter(Boolean).join('; ');
 
 	<>
-	<div
-		class={cn(
-			'pointer-events-none absolute inset-0 isolate overflow-hidden rounded-[inherit]',
-			className,
-		)}
-		style={containerStyle}
-		{...rest}
-	>
-		<div class="absolute inset-0 overflow-hidden">
-			{/* Ambient glow blobs — pure CSS, SSR-safe */}
-			<div
-				aria-hidden="true"
-				class="absolute inset-0 opacity-60"
-				style="background: radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--lr-color) 45%, transparent), transparent 70%)"
-			/>
-			<div
-				aria-hidden="true"
-				class="absolute inset-0 opacity-60"
-				style="background: radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--lr-color) 35%, transparent), transparent 75%)"
-			/>
-			@for (const ray of rays.value; key ray.id) {
+		<div
+			class={cn(
+				'pointer-events-none absolute inset-0 isolate overflow-hidden rounded-[inherit]',
+				className,
+			)}
+			style={containerStyle}
+			{...rest}
+		>
+			<div class="absolute inset-0 overflow-hidden">
+				{/* Ambient glow blobs — pure CSS, SSR-safe */}
 				<div
 					aria-hidden="true"
-					class="pointer-events-none absolute -top-[12%] h-(--lr-length) origin-top -translate-x-1/2 rounded-full bg-linear-to-b from-(--lr-from) to-transparent mix-blend-screen blur-(--lr-blur)"
-					style={[
-						`left: ${ray.left}%`,
-						`width: ${ray.width}px`,
-						`--lr-rotate: ${ray.rotate}`,
-						`--lr-swing: ${ray.swing}`,
-						`--lr-intensity: ${ray.intensity}`,
-						`--lr-from: color-mix(in srgb, var(--lr-color) 70%, transparent)`,
-						`animation: light-ray-pulse ${ray.duration.toFixed(2)}s ease-in-out ${ray.delay.toFixed(2)}s infinite`,
-					].join('; ')}
+					class="absolute inset-0 opacity-60"
+					style="background: radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--lr-color) 45%, transparent), transparent 70%)"
 				/>
-			}
+				<div
+					aria-hidden="true"
+					class="absolute inset-0 opacity-60"
+					style="background: radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--lr-color) 35%, transparent), transparent 75%)"
+				/>
+				@for (const ray of rays.value; key ray.id) {
+					<div
+						aria-hidden="true"
+						class="pointer-events-none absolute -top-[12%] h-(--lr-length) origin-top -translate-x-1/2 rounded-full bg-linear-to-b from-(--lr-from) to-transparent mix-blend-screen blur-(--lr-blur)"
+						style={[
+							`left: ${ray.left}%`,
+							`width: ${ray.width}px`,
+							`--lr-rotate: ${ray.rotate}`,
+							`--lr-swing: ${ray.swing}`,
+							`--lr-intensity: ${ray.intensity}`,
+							`--lr-from: color-mix(in srgb, var(--lr-color) 70%, transparent)`,
+							`animation: light-ray-pulse ${ray.duration.toFixed(
+								2,
+							)}s ease-in-out ${ray.delay.toFixed(2)}s infinite`,
+						].join('; ')}
+					/>
+				}
+			</div>
 		</div>
-	</div>
 
-	<style>
-		@keyframes light-ray-pulse {
-			0%   { opacity: 0; rotate: calc((var(--lr-rotate) - var(--lr-swing)) * 1deg); }
-			50%  { opacity: var(--lr-intensity); rotate: calc((var(--lr-rotate) + var(--lr-swing)) * 1deg); }
-			100% { opacity: 0; rotate: calc((var(--lr-rotate) - var(--lr-swing)) * 1deg); }
-		}
-	</style>
+		<style>
+			@keyframes light-ray-pulse {
+				0% {
+					opacity: 0;
+					rotate: calc((var(--lr-rotate) - var(--lr-swing)) * 1deg);
+				}
+				50% {
+					opacity: var(--lr-intensity);
+					rotate: calc((var(--lr-rotate) + var(--lr-swing)) * 1deg);
+				}
+				100% {
+					opacity: 0;
+					rotate: calc((var(--lr-rotate) - var(--lr-swing)) * 1deg);
+				}
+			}
+		</style>
 	</>
 }

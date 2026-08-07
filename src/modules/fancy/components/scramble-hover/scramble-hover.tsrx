@@ -4,8 +4,7 @@ import { splitGraphemes } from '@/lib/text-utils';
 
 // On hover, unrevealed characters cycle through random glyphs and progressively
 // settle to the real text. Pure interval logic — no motion engine needed.
-const DEFAULT_CHARACTERS =
-	'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+';
+const DEFAULT_CHARACTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+';
 
 const isWhitespace = (segment: string) => /^\s+$/.test(segment);
 
@@ -53,8 +52,9 @@ export function ScrambleHover({
 		}
 	};
 
-	const pickRandom = (pool: string[], fallback: string) =>
-		pool.length === 0 ? fallback : pool[Math.floor(Math.random() * pool.length)] ?? fallback;
+	const pickRandom = (pool: string[], fallback: string) => pool.length === 0
+		? fallback
+		: pool[Math.floor(Math.random() * pool.length)] ?? fallback;
 
 	function getNextRevealIndex(length: number) {
 		switch (revealDirection) {
@@ -63,7 +63,8 @@ export function ScrambleHover({
 			case 'center': {
 				const middle = Math.floor(length / 2);
 				const offset = Math.floor(revealed.size / 2);
-				const next = revealed.size % 2 === 0 ? middle + offset : middle - offset - 1;
+				const next =
+					revealed.size % 2 === 0 ? middle + offset : middle - offset - 1;
 				if (next >= 0 && next < length && !revealed.has(next)) return next;
 				for (let i = 0; i < length; i += 1) if (!revealed.has(i)) return i;
 				return 0;
@@ -75,12 +76,14 @@ export function ScrambleHover({
 
 	function scrambleSegments(segments: string[], pool: string[], originalOnly: boolean) {
 		if (originalOnly) {
-			const positions = segments.map((segment, index) => ({
-				segment,
-				index,
-				ws: isWhitespace(segment),
-				rev: revealed.has(index),
-			}));
+			const positions = segments.map(
+				(segment, index) => ({
+					segment,
+					index,
+					ws: isWhitespace(segment),
+					rev: revealed.has(index),
+				}),
+			);
 			const scrambled = shuffleArray(
 				positions.filter((p) => !p.ws && !p.rev).map((p) => p.segment),
 			);
@@ -158,20 +161,20 @@ export function ScrambleHover({
 	});
 
 	<>
-	<span
-		class={cn('inline-block whitespace-pre-wrap', className)}
-		onMouseEnter={() => (isHovering.value = true)}
-		onMouseLeave={() => {
-			isHovering.value = false;
-		}}
-		{...props}
-	>
-		<span class="sr-only">{text}</span>
-		<span aria-hidden="true">
-			@for (const segment of rendered.value; index i) {
-				<span class={isCharacterScrambled(i) ? scrambledClass : undefined}>{segment}</span>
-			}
+		<span
+			class={cn('inline-block whitespace-pre-wrap', className)}
+			onMouseEnter={() => (isHovering.value = true)}
+			onMouseLeave={() => {
+				isHovering.value = false;
+			}}
+			{...props}
+		>
+			<span class="sr-only">{text}</span>
+			<span aria-hidden="true">
+				@for (const segment of rendered.value; index i) {
+					<span class={isCharacterScrambled(i) ? scrambledClass : undefined}>{segment}</span>
+				}
+			</span>
 		</span>
-	</span>
 	</>
 }

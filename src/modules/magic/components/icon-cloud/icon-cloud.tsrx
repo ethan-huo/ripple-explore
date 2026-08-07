@@ -17,10 +17,7 @@ interface SphereIcon {
 	id: number;
 }
 
-export function IconCloud({
-	images,
-	class: className,
-}: any) @{
+export function IconCloud({ images, class: className }: any) @{
 	const canvasRef = track<HTMLCanvasElement | null>(null);
 
 	effect(() => {
@@ -85,11 +82,15 @@ export function IconCloud({
 		let mousePos = { x: canvas.width / 2, y: canvas.height / 2 };
 
 		// Animated snap-to-icon target.
-		let snapTarget: {
-			x: number; y: number;
-			startX: number; startY: number;
-			startTime: number; duration: number;
-		} | null = null;
+		let snapTarget: | {
+				x: number;
+				y: number;
+				startX: number;
+				startY: number;
+				startTime: number;
+				duration: number;
+		  }
+		| null = null;
 
 		// --- Event handlers ---
 		function onMouseDown(e: MouseEvent) {
@@ -116,8 +117,10 @@ export function IconCloud({
 						Math.pow(targetX - rotation.x, 2) + Math.pow(targetY - rotation.y, 2),
 					);
 					snapTarget = {
-						x: targetX, y: targetY,
-						startX: rotation.x, startY: rotation.y,
+						x: targetX,
+						y: targetY,
+						startX: rotation.x,
+						startY: rotation.y,
 						startTime: performance.now(),
 						duration: Math.min(2000, Math.max(800, dist * 1000)),
 					};
@@ -139,7 +142,9 @@ export function IconCloud({
 			}
 		}
 
-		function onMouseUp() { isDragging = false; }
+		function onMouseUp() {
+			isDragging = false;
+		}
 
 		canvas.addEventListener('mousedown', onMouseDown);
 		canvas.addEventListener('mousemove', onMouseMove);
@@ -226,12 +231,14 @@ export function IconCloud({
 	});
 
 	<>
-	<canvas
-		ref={(el) => { canvasRef.value = el; }}
-		width={400}
-		height={400}
-		class={cn('rounded-lg cursor-grab active:cursor-grabbing', className)}
-		aria-label="Interactive 3D Icon Cloud"
-	/>
+		<canvas
+			ref={(el) => {
+				canvasRef.value = el;
+			}}
+			width={400}
+			height={400}
+			class={cn('rounded-lg cursor-grab active:cursor-grabbing', className)}
+			aria-label="Interactive 3D Icon Cloud"
+		/>
 	</>
 }

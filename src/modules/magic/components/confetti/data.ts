@@ -23,7 +23,8 @@ export const data: ComponentEntry = {
 			name: 'options',
 			type: 'object',
 			default: '{}',
-			description: 'canvas-confetti options passed through (particleCount, spread, colors, origin, …).',
+			description:
+				'canvas-confetti options passed through (particleCount, spread, colors, origin, …).',
 		},
 		{
 			name: 'class',

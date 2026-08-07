@@ -54,15 +54,18 @@ const NOTIFICATIONS = [
 
 export function Preview() @{
 	<>
-	<div class="relative flex h-80 w-full max-w-sm mx-auto flex-col overflow-hidden rounded-xl border border-border bg-card p-4">
-		<AnimatedList
-			items={NOTIFICATIONS}
-			delay={1200}
-			renderItem={(item: any) => (
-				<div class="flex items-center gap-3 rounded-lg border border-border bg-background px-3 py-2 shadow-sm">
-					<span class={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm ${item.color}`}>
-						{item.icon}
-					</span>
+		<div
+			class="relative flex h-80 w-full max-w-sm mx-auto flex-col overflow-hidden rounded-xl border border-border bg-card p-4"
+		>
+			<AnimatedList
+				items={NOTIFICATIONS}
+				delay={1200}
+				renderItem={(item: any) => <div
+					class="flex items-center gap-3 rounded-lg border border-border bg-background px-3 py-2 shadow-sm"
+				>
+					<span
+						class={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm ${item.color}`}
+					>{item.icon}</span>
 					<div class="flex min-w-0 flex-1 flex-col">
 						<div class="flex items-center justify-between gap-2">
 							<span class="truncate text-sm font-medium text-foreground">{item.title}</span>
@@ -70,9 +73,8 @@ export function Preview() @{
 						</div>
 						<span class="truncate text-xs text-muted-foreground">{item.description}</span>
 					</div>
-				</div>
-			)}
-		/>
-	</div>
+				</div>}
+			/>
+		</div>
 	</>
 }

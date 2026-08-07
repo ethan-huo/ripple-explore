@@ -12,10 +12,29 @@ export const data: ComponentEntry = {
 	previewCode,
 	source: [{ filename: 'pixel-trail.tsrx', code: source, lang: 'tsx' }],
 	props: [
-		{ name: 'pixelSize', type: 'number', default: '20', description: 'Size of each pixel cell in pixels.' },
-		{ name: 'fadeDuration', type: 'number', default: '500', description: 'Time in ms for each pixel to fade out after flashing.' },
-		{ name: 'delay', type: 'number', default: '0', description: 'Delay in ms before the fade starts.' },
+		{
+			name: 'pixelSize',
+			type: 'number',
+			default: '20',
+			description: 'Size of each pixel cell in pixels.',
+		},
+		{
+			name: 'fadeDuration',
+			type: 'number',
+			default: '500',
+			description: 'Time in ms for each pixel to fade out after flashing.',
+		},
+		{
+			name: 'delay',
+			type: 'number',
+			default: '0',
+			description: 'Delay in ms before the fade starts.',
+		},
 		{ name: 'class', type: 'string', description: 'Additional classes for the container.' },
-		{ name: 'pixelClassName', type: 'string', description: 'Classes applied to each individual pixel dot.' },
+		{
+			name: 'pixelClassName',
+			type: 'string',
+			description: 'Classes applied to each individual pixel dot.',
+		},
 	],
 };

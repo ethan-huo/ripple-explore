@@ -11,15 +11,18 @@ export function Backlight({ children, class: className, blur = 10 }: any) @{
 	const filterId = `backlight-${++_counter}`;
 
 	<div class={className}>
-		<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+		<svg
+			width="0"
+			height="0"
+			aria-hidden="true"
+			style="position:absolute;width:0;height:0;overflow:hidden;"
+		>
 			<filter id={filterId} y="-50%" x="-50%" width="200%" height="200%">
 				<feGaussianBlur in="SourceGraphic" stdDeviation={blur} result="blurred" />
 				<feColorMatrix type="saturate" in="blurred" values="4" />
 				<feComposite in="SourceGraphic" operator="over" />
 			</filter>
 		</svg>
-		<div style={`filter: url(#${filterId})`}>
-			{children}
-		</div>
+		<div style={`filter: url(#${filterId})`}>{children}</div>
 	</div>
 }

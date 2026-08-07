@@ -6,7 +6,8 @@ import source from './text-highlighter.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'text-highlighter',
 	title: 'Text Highlighter',
-	description: 'Animates a gradient highlight fill behind text, with configurable direction and trigger.',
+	description:
+		'Animates a gradient highlight fill behind text, with configurable direction and trigger.',
 	group: 'Text Animations',
 	preview: Preview,
 	previewCode,

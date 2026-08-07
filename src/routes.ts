@@ -6,7 +6,12 @@
 // reads (`type`/`path`/`entry`/`before`), so routing + SSR work unchanged.
 type Route = { type: 'render'; path: string; entry: string; layout?: string; before: [] };
 
-const render = (path: string, entry: string): Route => ({ type: 'render', path, entry, before: [] });
+const render = (path: string, entry: string): Route => ({
+	type: 'render',
+	path,
+	entry,
+	before: [],
+});
 
 export const routes = [
 	render('/', '/src/pages/home.tsrx'),

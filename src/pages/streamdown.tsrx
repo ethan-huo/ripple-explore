@@ -6,10 +6,14 @@ import { StreamdownPlayground } from '@/extensions/streamdown-playground.tsrx';
 // client-only so SSR doesn't execute browser-only code at render time.
 export function StreamdownPage() @{
 	<>
-	<Layout>
-		<ClientOnly fallback={<div class="flex min-h-screen items-center justify-center text-muted-foreground">Loading playground…</div>}>
-			<StreamdownPlayground />
-		</ClientOnly>
-	</Layout>
+		<Layout>
+			<ClientOnly
+				fallback={<div class="flex min-h-screen items-center justify-center text-muted-foreground">
+					Loading playground…
+				</div>}
+			>
+				<StreamdownPlayground />
+			</ClientOnly>
+		</Layout>
 	</>
 }

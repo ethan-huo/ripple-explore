@@ -6,12 +6,7 @@ import { cn } from '@/lib/utils';
 // We call canvas-confetti directly inside an effect (client-only) so SSR is safe.
 
 // ---- Confetti (wrapper that fires when `active` flips to true) ----
-export function Confetti({
-	active = false,
-	options = {},
-	class: className = '',
-	children,
-}: any) @{
+export function Confetti({ active = false, options = {}, class: className = '', children }: any) @{
 	// Ref on the outer container; burst fires from horizontal center-top of wrapper.
 	const containerRef = track<HTMLElement | null>(null);
 
@@ -39,12 +34,12 @@ export function Confetti({
 	});
 
 	<>
-	<div
-		class={cn('relative', className)}
-		ref={(el) => { containerRef.value = el; }}
-	>
-		{children}
-	</div>
+		<div
+			class={cn('relative', className)}
+			ref={(el) => {
+				containerRef.value = el;
+			}}
+		>{children}</div>
 	</>
 }
 
@@ -85,19 +80,21 @@ export function ConfettiButton({
 	});
 
 	<>
-	<button
-		class={cn(
-			'rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700',
-			className,
-		)}
-		ref={(el) => { buttonRef.value = el as HTMLButtonElement | null; }}
-		onClick={(e: any) => {
-			clickCount.value += 1;
-			onClick?.(e);
-		}}
-		{...props}
-	>
-		{children ?? 'Click Me!'}
-	</button>
+		<button
+			class={cn(
+				'rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700',
+				className,
+			)}
+			ref={(el) => {
+				buttonRef.value = el as HTMLButtonElement | null;
+			}}
+			onClick={(e: any) => {
+				clickCount.value += 1;
+				onClick?.(e);
+			}}
+			{...props}
+		>
+			{children ?? 'Click Me!'}
+		</button>
 	</>
 }

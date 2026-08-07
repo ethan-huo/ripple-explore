@@ -8,10 +8,7 @@ const mods = import.meta.glob('./components/*/data.ts', { eager: true }) as Reco
 const components = Object.values(mods)
 	.map((m) => m.data)
 	.filter((d): d is ComponentEntry => Boolean(d))
-	.sort(
-		(a, b) =>
-			(a.group ?? '').localeCompare(b.group ?? '') || a.title.localeCompare(b.title),
-	);
+	.sort((a, b) => (a.group ?? '').localeCompare(b.group ?? '') || a.title.localeCompare(b.title));
 
 export const fancy: ModuleDef = {
 	id: 'fancy',

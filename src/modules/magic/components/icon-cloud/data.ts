@@ -6,7 +6,8 @@ import source from './icon-cloud.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'icon-cloud',
 	title: 'Icon Cloud',
-	description: 'An interactive 3D sphere of icons that rotates with the mouse and snaps to any clicked icon.',
+	description:
+		'An interactive 3D sphere of icons that rotates with the mouse and snaps to any clicked icon.',
 	group: 'Effects',
 	preview: Preview,
 	previewCode,
@@ -15,7 +16,8 @@ export const data: ComponentEntry = {
 		{
 			name: 'images',
 			type: 'string[]',
-			description: 'Array of image URLs to display on the sphere. Falls back to numbered circles when omitted.',
+			description:
+				'Array of image URLs to display on the sphere. Falls back to numbered circles when omitted.',
 		},
 		{
 			name: 'class',

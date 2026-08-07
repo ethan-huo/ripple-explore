@@ -78,77 +78,81 @@ export function TextAlongPath({
 			secondary?.setAttribute('startOffset', `${offset - 100}%`);
 		}
 
-		const target = (scrollContainer as HTMLElement | null | undefined) ?? window;
+		const target = scrollContainer as HTMLElement | null | undefined ?? window;
 		update();
 		target.addEventListener('scroll', update, { passive: true });
 		return () => target.removeEventListener('scroll', update);
 	});
 
 	<>
-	<svg
-		xmlns="http://www.w3.org/2000/svg"
-		class={svgClass}
-		width={width}
-		height={height}
-		viewBox={viewBox}
-		preserveAspectRatio={preserveAspectRatio}
-		{...props}
-	>
-		<path
-			id={resolvedPathId}
-			class={pathClass}
-			d={path}
-			stroke={showPath ? 'currentColor' : 'none'}
-			fill="none"
-		/>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			class={svgClass}
+			width={width}
+			height={height}
+			viewBox={viewBox}
+			preserveAspectRatio={preserveAspectRatio}
+			{...props}
+		>
+			<path
+				id={resolvedPathId}
+				class={pathClass}
+				d={path}
+				stroke={showPath ? 'currentColor' : 'none'}
+				fill="none"
+			/>
 
-		<text text-anchor={textAnchor} fill="currentColor">
-			<textPath
-				ref={(el: SVGTextPathElement | null) => { primaryRef.value = el; }}
-				class={textClass}
-				href={`#${resolvedPathId}`}
-				startOffset="0%"
-			>
-				@if (isAuto) {
-					<animate
-						attributeName="startOffset"
-						from="0%"
-						to="100%"
-						begin="0s"
-						dur={autoDuration}
-						repeatCount={repeatCount}
-						calcMode={(easingFunction as any).calcMode}
-						keyTimes={(easingFunction as any).keyTimes}
-						keySplines={(easingFunction as any).keySplines}
-					/>
-				}
-				{text}
-			</textPath>
-		</text>
-
-		@if (isAuto) {
 			<text text-anchor={textAnchor} fill="currentColor">
 				<textPath
-					ref={(el: SVGTextPathElement | null) => { secondaryRef.value = el; }}
+					ref={(el: SVGTextPathElement | null) => {
+						primaryRef.value = el;
+					}}
 					class={textClass}
 					href={`#${resolvedPathId}`}
-					startOffset="-100%"
+					startOffset="0%"
 				>
-					<animate
-						attributeName="startOffset"
-						from="-100%"
-						to="0%"
-						begin="0s"
-						dur={autoDuration}
-						repeatCount={repeatCount}
-						calcMode={(easingFunction as any).calcMode}
-						keyTimes={(easingFunction as any).keyTimes}
-						keySplines={(easingFunction as any).keySplines}
-					/>
+					@if (isAuto) {
+						<animate
+							attributeName="startOffset"
+							from="0%"
+							to="100%"
+							begin="0s"
+							dur={autoDuration}
+							repeatCount={repeatCount}
+							calcMode={(easingFunction as any).calcMode}
+							keyTimes={(easingFunction as any).keyTimes}
+							keySplines={(easingFunction as any).keySplines}
+						/>
+					}
 					{text}
 				</textPath>
 			</text>
-		}
-	</svg>
+
+			@if (isAuto) {
+				<text text-anchor={textAnchor} fill="currentColor">
+					<textPath
+						ref={(el: SVGTextPathElement | null) => {
+							secondaryRef.value = el;
+						}}
+						class={textClass}
+						href={`#${resolvedPathId}`}
+						startOffset="-100%"
+					>
+						<animate
+							attributeName="startOffset"
+							from="-100%"
+							to="0%"
+							begin="0s"
+							dur={autoDuration}
+							repeatCount={repeatCount}
+							calcMode={(easingFunction as any).calcMode}
+							keyTimes={(easingFunction as any).keyTimes}
+							keySplines={(easingFunction as any).keySplines}
+						/>
+						{text}
+					</textPath>
+				</text>
+			}
+		</svg>
 	</>
 }

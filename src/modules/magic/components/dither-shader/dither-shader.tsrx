@@ -87,9 +87,12 @@ function applyDithering(
 	const sourceHeight = imageData.height;
 
 	const effectivePixelSize = Math.max(1, Math.floor(opts.gridSize * opts.pixelRatio));
-	const matrixSize = opts.gridSize <= 4 ? 4 : 8;
-	const bayerMatrix = opts.gridSize <= 4 ? BAYER_4x4 : BAYER_8x8;
-	const matrixScale = matrixSize === 4 ? 16 : 64;
+	const matrixSize =
+		opts.gridSize <= 4 ? 4 : 8;
+	const bayerMatrix =
+		opts.gridSize <= 4 ? BAYER_4x4 : BAYER_8x8;
+	const matrixScale =
+		matrixSize === 4 ? 16 : 64;
 
 	for (let y = 0; y < displayHeight; y += effectivePixelSize) {
 		for (let x = 0; x < displayWidth; x += effectivePixelSize) {
@@ -131,8 +134,10 @@ function applyDithering(
 					break;
 				}
 				case 'crosshatch': {
-					const line1 = (x + y) % (opts.gridSize * 2) < opts.gridSize ? 1 : 0;
-					const line2 = (x - y + opts.gridSize * 4) % (opts.gridSize * 2) < opts.gridSize ? 1 : 0;
+					const line1 =
+						(x + y) % (opts.gridSize * 2) < opts.gridSize ? 1 : 0;
+					const line2 =
+						(x - y + opts.gridSize * 4) % (opts.gridSize * 2) < opts.gridSize ? 1 : 0;
 					ditherThreshold = (line1 + line2) / 2;
 					break;
 				}
@@ -160,9 +165,7 @@ function applyDithering(
 						outputColor = dark ? opts.customPalette[0] : opts.customPalette[1];
 					} else {
 						const adjusted = luminance + (ditherThreshold - 0.5) * 0.5;
-						const idx = Math.floor(
-							clampVal(adjusted, 0, 1) * (opts.customPalette.length - 1),
-						);
+						const idx = Math.floor(clampVal(adjusted, 0, 1) * (opts.customPalette.length - 1));
 						outputColor = opts.customPalette[idx];
 					}
 					break;
@@ -269,17 +272,24 @@ export function DitherShader({
 			let dw = displayWidth, dh = displayHeight, dx = 0, dy = 0;
 			if (objectFit === 'cover') {
 				const s = Math.max(displayWidth / iw, displayHeight / ih);
-				dw = Math.ceil(iw * s); dh = Math.ceil(ih * s);
-				dx = Math.floor((displayWidth - dw) / 2); dy = Math.floor((displayHeight - dh) / 2);
+				dw = Math.ceil(iw * s);
+				dh = Math.ceil(ih * s);
+				dx = Math.floor((displayWidth - dw) / 2);
+				dy = Math.floor((displayHeight - dh) / 2);
 			} else if (objectFit === 'contain') {
 				const s = Math.min(displayWidth / iw, displayHeight / ih);
-				dw = Math.ceil(iw * s); dh = Math.ceil(ih * s);
-				dx = Math.floor((displayWidth - dw) / 2); dy = Math.floor((displayHeight - dh) / 2);
+				dw = Math.ceil(iw * s);
+				dh = Math.ceil(ih * s);
+				dx = Math.floor((displayWidth - dw) / 2);
+				dy = Math.floor((displayHeight - dh) / 2);
 			} else if (objectFit === 'fill') {
-				dw = displayWidth; dh = displayHeight;
+				dw = displayWidth;
+				dh = displayHeight;
 			} else {
-				dw = iw; dh = ih;
-				dx = Math.floor((displayWidth - dw) / 2); dy = Math.floor((displayHeight - dh) / 2);
+				dw = iw;
+				dh = ih;
+				dx = Math.floor((displayWidth - dw) / 2);
+				dy = Math.floor((displayHeight - dh) / 2);
 			}
 			offscreen.width = displayWidth;
 			offscreen.height = displayHeight;
@@ -311,7 +321,8 @@ export function DitherShader({
 		let currentH = 0;
 
 		function repaint(w: number, h: number) {
-			currentW = w; currentH = h;
+			currentW = w;
+			currentH = h;
 			if (currentImg && currentImg.complete) {
 				processImage(currentImg, w, h);
 			} else {
@@ -345,16 +356,20 @@ export function DitherShader({
 	});
 
 	<>
-	<div
-		ref={(el) => { containerRef.value = el; }}
-		class={cn('relative h-full w-full', className)}
-	>
-		<canvas
-			ref={(el) => { canvasRef.value = el; }}
-			class="absolute inset-0 h-full w-full"
-			style="image-rendering: pixelated;"
-			aria-label="Dithered image"
-		/>
-	</div>
+		<div
+			ref={(el) => {
+				containerRef.value = el;
+			}}
+			class={cn('relative h-full w-full', className)}
+		>
+			<canvas
+				ref={(el) => {
+					canvasRef.value = el;
+				}}
+				class="absolute inset-0 h-full w-full"
+				style="image-rendering: pixelated;"
+				aria-label="Dithered image"
+			/>
+		</div>
 	</>
 }

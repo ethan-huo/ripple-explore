@@ -37,48 +37,46 @@ export function OrbitingCircles({
 	});
 
 	<>
-	@if (path) {
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			version="1.1"
-			class="pointer-events-none absolute inset-0 size-full"
-		>
-			<circle
-				class="stroke-1 stroke-black/20 dark:stroke-white/20"
-				cx="50%"
-				cy="50%"
-				r={radius}
-				fill="none"
-				stroke-dasharray="4 4"
-			/>
-		</svg>
-	}
-	<div
-		{...props}
-		style={inlineStyle.value}
-		class={cn(
-			'orbiting-circles absolute flex transform-gpu items-center justify-center rounded-full',
-			'size-(--icon-size)',
-			className,
-		)}
-	>
-		{children}
-	</div>
+		@if (path) {
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				version="1.1"
+				class="pointer-events-none absolute inset-0 size-full"
+			>
+				<circle
+					class="stroke-1 stroke-black/20 dark:stroke-white/20"
+					cx="50%"
+					cy="50%"
+					r={radius}
+					fill="none"
+					stroke-dasharray="4 4"
+				/>
+			</svg>
+		}
+		<div
+			{...props}
+			style={inlineStyle.value}
+			class={cn(
+				'orbiting-circles absolute flex transform-gpu items-center justify-center rounded-full',
+				'size-(--icon-size)',
+				className,
+			)}
+		>{children}</div>
 
-	<style>
-		@keyframes magic-orbit {
-			0% {
-				transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px))
-					rotate(calc(var(--angle) * -1deg));
+		<style>
+			@keyframes magic-orbit {
+				0% {
+					transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px))
+						rotate(calc(var(--angle) * -1deg));
+				}
+				100% {
+					transform: rotate(calc(var(--angle) * 1deg + 360deg))
+						translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg));
+				}
 			}
-			100% {
-				transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px))
-					rotate(calc((var(--angle) * -1deg) - 360deg));
+			.orbiting-circles {
+				animation: magic-orbit calc(var(--duration) * 1s) linear infinite;
 			}
-		}
-		.orbiting-circles {
-			animation: magic-orbit calc(var(--duration) * 1s) linear infinite;
-		}
-	</style>
+		</style>
 	</>
 }

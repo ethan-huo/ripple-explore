@@ -14,9 +14,29 @@ export const data: ComponentEntry = {
 	packages: ['qrcode'],
 	props: [
 		{ name: 'value', type: 'string', required: true, description: 'The text or URL to encode.' },
-		{ name: 'size', type: 'number', default: '268', description: 'Width and height of the SVG in pixels.' },
-		{ name: 'fgColor', type: 'string', default: '"var(--foreground)"', description: 'Color of the QR modules and finder patterns.' },
-		{ name: 'bgColor', type: 'string', default: '"var(--background)"', description: 'Background fill color.' },
-		{ name: 'errorCorrectionLevel', type: '"L" | "M" | "Q" | "H"', default: '"M"', description: 'QR error correction level.' },
+		{
+			name: 'size',
+			type: 'number',
+			default: '268',
+			description: 'Width and height of the SVG in pixels.',
+		},
+		{
+			name: 'fgColor',
+			type: 'string',
+			default: '"var(--foreground)"',
+			description: 'Color of the QR modules and finder patterns.',
+		},
+		{
+			name: 'bgColor',
+			type: 'string',
+			default: '"var(--background)"',
+			description: 'Background fill color.',
+		},
+		{
+			name: 'errorCorrectionLevel',
+			type: '"L" | "M" | "Q" | "H"',
+			default: '"M"',
+			description: 'QR error correction level.',
+		},
 	],
 };

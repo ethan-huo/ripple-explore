@@ -30,19 +30,19 @@ export function BorderBeam({
 	const beamStyle = `width: ${size}px; offset-path: rect(0 auto auto 0 round ${size}px); --color-from: ${colorFrom}; --color-to: ${colorTo};`;
 
 	<>
-	<div
-		class="pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--border-beam-width) border-transparent mask-[linear-gradient(transparent,transparent),linear-gradient(#000,#000)] mask-intersect [mask-clip:padding-box,border-box]"
-		style={`--border-beam-width: ${borderWidth}px;`}
-	>
-		<Motion
-			class={cn(
-				'absolute aspect-square bg-linear-to-l from-(--color-from) via-(--color-to) to-transparent',
-				className,
-			)}
-			style={beamStyle}
-			animate={animateConfig}
-			transition={transitionConfig}
-		/>
-	</div>
+		<div
+			class="pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--border-beam-width) border-transparent mask-[linear-gradient(transparent,transparent),linear-gradient(#000,#000)] mask-intersect [mask-clip:padding-box,border-box]"
+			style={`--border-beam-width: ${borderWidth}px;`}
+		>
+			<Motion
+				class={cn(
+					'absolute aspect-square bg-linear-to-l from-(--color-from) via-(--color-to) to-transparent',
+					className,
+				)}
+				style={beamStyle}
+				animate={animateConfig}
+				transition={transitionConfig}
+			/>
+		</div>
 	</>
 }

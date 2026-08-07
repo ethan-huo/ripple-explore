@@ -10,17 +10,37 @@
 }
 
 @keyframes shiny-text {
-	0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; }
-	30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; }
+	0%,
+	90%,
+	100% {
+		background-position: calc(-100% - var(--shiny-width)) 0;
+	}
+	30%,
+	60% {
+		background-position: calc(100% + var(--shiny-width)) 0;
+	}
 }
 
 @keyframes meteor {
-	0% { transform: rotate(var(--angle)) translateX(0); opacity: 1; }
-	70% { opacity: 1; }
-	100% { transform: rotate(var(--angle)) translateX(-500px); opacity: 0; }
+	0% {
+		transform: rotate(var(--angle)) translateX(0);
+		opacity: 1;
+	}
+	70% {
+		opacity: 1;
+	}
+	100% {
+		transform: rotate(var(--angle)) translateX(-500px);
+		opacity: 0;
+	}
 }
 
 @keyframes ripple {
-	0%, 100% { transform: translate(-50%, -50%) scale(1); }
-	50% { transform: translate(-50%, -50%) scale(0.9); }
+	0%,
+	100% {
+		transform: translate(-50%, -50%) scale(1);
+	}
+	50% {
+		transform: translate(-50%, -50%) scale(0.9);
+	}
 }

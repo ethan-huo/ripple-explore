@@ -30,9 +30,7 @@ export function ScrollAndSwap({
 	// slottedText is read from the invisible probe span when text prop is absent
 	const slottedText = track('');
 
-	const resolvedText = track(() =>
-		text !== undefined ? String(text) : slottedText.value
-	);
+	const resolvedText = track(() => text !== undefined ? String(text) : slottedText.value);
 
 	// Keep scrollContainerRef in sync if the prop changes (e.g. deferred ref resolution)
 	effect(() => {
@@ -63,16 +61,13 @@ export function ScrollAndSwap({
 		const container = scrollContainerRef.value;
 
 		// Attach scroll tracking; returns a cleanup function
-		const stopScroll = scroll(
-			(progress: number) => {
-				rawProgress.set(progress);
-			},
-			{
-				container: container ?? undefined,
-				target: root,
-				offset: offset as any,
-			},
-		);
+		const stopScroll = scroll((progress: number) => {
+			rawProgress.set(progress);
+		}, {
+			container: container ?? undefined,
+			target: root,
+			offset: offset as any,
+		});
 
 		return () => {
 			unsubSpring();
@@ -100,47 +95,46 @@ export function ScrollAndSwap({
 	});
 
 	<>
-	<{Tag}
-		ref={(el: HTMLElement | null) => { rootRef.value = el; }}
-		class={cn(
-			'relative inline-flex items-center justify-center overflow-hidden p-0',
-			className,
-		)}
-		{...props}
-	>
-		{/* Spacer — holds the element's intrinsic dimensions without being visible */}
-		<span class="relative whitespace-pre-wrap text-transparent">{resolvedText.value}</span>
-
-		{/* Top span — visible at rest, slides out upward as element scrolls down */}
-		<span
-			ref={(el: HTMLSpanElement | null) => { topSpanRef.value = el; }}
-			class="absolute whitespace-pre-wrap"
-			style={{ top: '0%' }}
-			aria-hidden="true"
+		<{Tag}
+			ref={(el: HTMLElement | null) => {
+				rootRef.value = el;
+			}}
+			class={cn('relative inline-flex items-center justify-center overflow-hidden p-0', className)}
+			{...props}
 		>
-			{resolvedText.value}
-		</span>
+			{/* Spacer — holds the element's intrinsic dimensions without being visible */}
+			<span class="relative whitespace-pre-wrap text-transparent">{resolvedText.value}</span>
 
-		{/* Bottom span — starts below, slides in as element scrolls down */}
-		<span
-			ref={(el: HTMLSpanElement | null) => { bottomSpanRef.value = el; }}
-			class="absolute whitespace-pre-wrap"
-			style={{ top: '100%' }}
-			aria-hidden="true"
-		>
-			{resolvedText.value}
-		</span>
-
-		{/* Invisible probe to extract text content when children are used instead of text prop */}
-		@if (text === undefined) {
+			{/* Top span — visible at rest, slides out upward as element scrolls down */}
 			<span
-				ref={(el: HTMLSpanElement | null) => { probeRef.value = el; }}
+				ref={(el: HTMLSpanElement | null) => {
+					topSpanRef.value = el;
+				}}
+				class="absolute whitespace-pre-wrap"
+				style={{ top: '0%' }}
 				aria-hidden="true"
-				class="pointer-events-none absolute whitespace-pre-wrap opacity-0"
-			>
-				{children}
-			</span>
-		}
-	</{Tag}>
+			>{resolvedText.value}</span>
+
+			{/* Bottom span — starts below, slides in as element scrolls down */}
+			<span
+				ref={(el: HTMLSpanElement | null) => {
+					bottomSpanRef.value = el;
+				}}
+				class="absolute whitespace-pre-wrap"
+				style={{ top: '100%' }}
+				aria-hidden="true"
+			>{resolvedText.value}</span>
+
+			{/* Invisible probe to extract text content when children are used instead of text prop */}
+			@if (text === undefined) {
+				<span
+					ref={(el: HTMLSpanElement | null) => {
+						probeRef.value = el;
+					}}
+					aria-hidden="true"
+					class="pointer-events-none absolute whitespace-pre-wrap opacity-0"
+				>{children}</span>
+			}
+		</{Tag}>
 	</>
 }

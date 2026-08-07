@@ -72,9 +72,13 @@ export function Globe({ class: className, config = {} }: any) @{
 		}
 
 		function animate(t: number) {
-			if (!globe) { frame = 0; return; }
+			if (!globe) {
+				frame = 0;
+				return;
+			}
 
-			const dt = prevT ? Math.min((t - prevT) / 16, 3) : 1;
+			const dt =
+				prevT ? Math.min((t - prevT) / 16, 3) : 1;
 			prevT = t;
 
 			if (!isDragging.value) {
@@ -163,11 +167,7 @@ export function Globe({ class: className, config = {} }: any) @{
 				const maxVelocity = 0.15;
 				releaseVelocity = {
 					phi: clamp(((event.clientX - lastPointer.x) / dt) * 0.3, -maxVelocity, maxVelocity),
-					theta: clamp(
-						((event.clientY - lastPointer.y) / dt) * 0.08,
-						-maxVelocity,
-						maxVelocity,
-					),
+					theta: clamp(((event.clientY - lastPointer.y) / dt) * 0.08, -maxVelocity, maxVelocity),
 				};
 			}
 			lastPointer = { x: event.clientX, y: event.clientY, t: now };
@@ -203,18 +203,15 @@ export function Globe({ class: className, config = {} }: any) @{
 		canvas.addEventListener('pointerdown', handlePointerDown);
 
 		// Use IntersectionObserver to start/pause the rAF loop off-screen.
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (!entry) return;
-				isVisible = entry.isIntersecting;
-				if (isVisible) {
-					void startGlobe();
-				} else {
-					stopAnimation();
-				}
-			},
-			{ threshold: 0.1 },
-		);
+		const observer = new IntersectionObserver(([entry]) => {
+			if (!entry) return;
+			isVisible = entry.isIntersecting;
+			if (isVisible) {
+				void startGlobe();
+			} else {
+				stopAnimation();
+			}
+		}, { threshold: 0.1 });
 		observer.observe(canvas);
 
 		return () => {
@@ -229,14 +226,21 @@ export function Globe({ class: className, config = {} }: any) @{
 	});
 
 	<>
-	<div class={cn('globe-container absolute inset-0 mx-auto aspect-square w-full max-w-[37.5rem]', className)}>
-		<canvas
-			ref={(el) => { canvasNode.value = el as HTMLCanvasElement | null; }}
+		<div
 			class={cn(
-				'block size-full touch-none select-none contain-[layout_paint_size]',
-				isDragging.value ? 'cursor-grabbing' : 'cursor-grab',
+				'globe-container absolute inset-0 mx-auto aspect-square w-full max-w-[37.5rem]',
+				className,
 			)}
-		/>
-	</div>
+		>
+			<canvas
+				ref={(el) => {
+					canvasNode.value = el as HTMLCanvasElement | null;
+				}}
+				class={cn(
+					'block size-full touch-none select-none contain-[layout_paint_size]',
+					isDragging.value ? 'cursor-grabbing' : 'cursor-grab',
+				)}
+			/>
+		</div>
 	</>
 }

@@ -6,20 +6,20 @@ A minimal Ripple application template with TypeScript and Vite.
 
 1. Install dependencies:
 
-    ```bash
-    bun install
-    ```
+   ```bash
+   bun install
+   ```
 
 2. Start the development server:
 
-    ```bash
-    bun dev
-    ```
+   ```bash
+   bun dev
+   ```
 
 3. Build for production:
-    ```bash
-    bun build
-    ```
+   ```bash
+   bun build
+   ```
 
 ## Code Formatting
 

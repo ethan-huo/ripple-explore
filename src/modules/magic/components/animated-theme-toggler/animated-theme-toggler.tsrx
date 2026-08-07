@@ -45,14 +45,12 @@ export function AnimatedThemeToggler({ class: className, duration = 400, ...rest
 		// The transition `.ready` promise resolves after the new view is captured
 		// but before any CSS transition starts — the right moment to inject the
 		// custom clipPath animation on the pseudo-element.
-		await (document as any)
-			.startViewTransition(() => {
-				const next = !isDark.value;
-				isDark.value = next;
-				document.documentElement.classList.toggle('dark');
-				localStorage.setItem('theme', next ? 'dark' : 'light');
-			})
-			.ready;
+		await (document as any).startViewTransition(() => {
+			const next = !isDark.value;
+			isDark.value = next;
+			document.documentElement.classList.toggle('dark');
+			localStorage.setItem('theme', next ? 'dark' : 'light');
+		}).ready;
 
 		const { top, left, width, height } = btn.getBoundingClientRect();
 		const x = left + width / 2;
@@ -78,20 +76,20 @@ export function AnimatedThemeToggler({ class: className, duration = 400, ...rest
 	};
 
 	<>
-	<button
-		ref={(el) => {
-			buttonRef.value = el;
-		}}
-		onclick={toggleTheme}
-		class={cn('inline-flex items-center justify-center', className)}
-		{...rest}
-	>
-		@if (isDark.value) {
-			<LuSun size={20} />
-		} @else {
-			<LuMoon size={20} />
-		}
-		<span class="sr-only">Toggle theme</span>
-	</button>
+		<button
+			ref={(el) => {
+				buttonRef.value = el;
+			}}
+			onclick={toggleTheme}
+			class={cn('inline-flex items-center justify-center', className)}
+			{...rest}
+		>
+			@if (isDark.value) {
+				<LuSun size={20} />
+			} @else {
+				<LuMoon size={20} />
+			}
+			<span class="sr-only">Toggle theme</span>
+		</button>
 	</>
 }

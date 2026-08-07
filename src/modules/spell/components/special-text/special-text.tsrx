@@ -110,19 +110,15 @@ export function SpecialText({
 			return;
 		}
 
-		const stop = observeInView(
-			el,
-			() => {
-				isInViewport.value = true;
+		const stop = observeInView(el, () => {
+			isInViewport.value = true;
 
-				if (!once) {
-					return () => {
-						isInViewport.value = false;
-					};
-				}
-			},
-			{ margin: '-100px' },
-		);
+			if (!once) {
+				return () => {
+					isInViewport.value = false;
+				};
+			}
+		}, { margin: '-100px' });
 
 		return () => stop();
 	});
@@ -240,22 +236,27 @@ export function SpecialText({
 	});
 
 	<>
-	<span
-		ref={(el: HTMLSpanElement | null) => { containerRef.value = el; }}
-		class={cn('inline-flex h-[1.125rem] font-mono text-sm leading-5 font-medium whitespace-pre', className)}
-		{...props}
-	>
-		<span aria-hidden="true">{displayText.value}</span>
-		<span class="sr-only">{sourceText.value}</span>
+		<span
+			ref={(el: HTMLSpanElement | null) => {
+				containerRef.value = el;
+			}}
+			class={cn(
+				'inline-flex h-[1.125rem] font-mono text-sm leading-5 font-medium whitespace-pre',
+				className,
+			)}
+			{...props}
+		>
+			<span aria-hidden="true">{displayText.value}</span>
+			<span class="sr-only">{sourceText.value}</span>
 
-		@if (!text) {
-			<span
-				ref={(el: HTMLSpanElement | null) => { probeRef.value = el; }}
-				class="sr-only"
-			>
-				{children}
-			</span>
-		}
-	</span>
+			@if (!text) {
+				<span
+					ref={(el: HTMLSpanElement | null) => {
+						probeRef.value = el;
+					}}
+					class="sr-only"
+				>{children}</span>
+			}
+		</span>
 	</>
 }

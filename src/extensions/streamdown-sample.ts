@@ -171,4 +171,4 @@ graph TD
 ## HTML Entities
 
 &copy; 2026 &mdash; Streamdown for Ripple &bull; Built with care.
-`
+`;

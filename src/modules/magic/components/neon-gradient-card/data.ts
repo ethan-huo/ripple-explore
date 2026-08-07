@@ -6,8 +6,7 @@ import source from './neon-gradient-card.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'neon-gradient-card',
 	title: 'Neon Gradient Card',
-	description:
-		'A card with a spinning neon gradient border and a soft glowing halo behind it.',
+	description: 'A card with a spinning neon gradient border and a soft glowing halo behind it.',
 	group: 'Cards',
 	preview: Preview,
 	previewCode,

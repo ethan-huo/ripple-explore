@@ -43,24 +43,25 @@ export function LetterSwap({
 	};
 
 	<>
-	<span
-		ref={(el) => {
-			scope.value = el;
-		}}
-		class={cn('relative flex items-center justify-center overflow-hidden', className)}
-		onMouseEnter={hoverStart}
-		{...props}
-	>
-		<span class="sr-only">{label}</span>
+		<span
+			ref={(el) => {
+				scope.value = el;
+			}}
+			class={cn('relative flex items-center justify-center overflow-hidden', className)}
+			onMouseEnter={hoverStart}
+			{...props}
+		>
+			<span class="sr-only">{label}</span>
 
-		@for (const letter of letters) {
-			<span class="relative flex whitespace-pre" aria-hidden="true">
-				<span class="letter relative" style="top: 0">{letter}</span>
-				<span class="letter-secondary absolute" style={`top: ${reverse ? '-100%' : '100%'}`}>
-					{letter}
+			@for (const letter of letters) {
+				<span class="relative flex whitespace-pre" aria-hidden="true">
+					<span class="letter relative" style="top: 0">{letter}</span>
+					<span
+						class="letter-secondary absolute"
+						style={`top: ${reverse ? '-100%' : '100%'}`}
+					>{letter}</span>
 				</span>
-			</span>
-		}
-	</span>
+			}
+		</span>
 	</>
 }

@@ -17,8 +17,8 @@ export type TreeViewElement = {
 };
 
 export type TreeCtx = {
-	selectedId: ReturnType<typeof track<string | undefined>>;
-	expandedItems: ReturnType<typeof track<string[]>>;
+	selectedId: ReturnType<typeof track>;
+	expandedItems: ReturnType<typeof track>;
 	handleExpand: (id: string) => void;
 	selectItem: (id: string) => void;
 	setExpandedItems: (items: string[]) => void;
@@ -39,7 +39,8 @@ export function Tree({
 }: any) @{
 	const selectedId = track<string | undefined>(initialSelectedId);
 	const expandedItems = track<string[]>(initialExpandedItems);
-	const direction: 'ltr' | 'rtl' = dir === 'rtl' ? 'rtl' : 'ltr';
+	const direction: 'ltr' | 'rtl' =
+		dir === 'rtl' ? 'rtl' : 'ltr';
 
 	const handleExpand = (id: string) => {
 		const current = expandedItems.value;
@@ -69,13 +70,13 @@ export function Tree({
 	};
 
 	<>
-	<div class={cn('size-full', className)} {...rest}>
-		<div class="relative h-full overflow-auto px-2" dir={direction}>
-			<div class="flex flex-col gap-1">
-				{renderChildren ? renderChildren(ctx) : null}
+		<div class={cn('size-full', className)} {...rest}>
+			<div class="relative h-full overflow-auto px-2" dir={direction}>
+				<div class="flex flex-col gap-1">
+					{renderChildren ? renderChildren(ctx) : null}
+				</div>
 			</div>
 		</div>
-	</div>
 	</>
 }
 
@@ -83,16 +84,40 @@ export function Tree({
 // Using a single component with conditional path is SSR-safe.
 function DefaultFolderIcon({ isOpen }: { isOpen: boolean }) @{
 	<>
-	@if (isOpen) {
-		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-			<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
-			<path d="M2 10h20" />
-		</svg>
-	} @else {
-		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-			<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
-		</svg>
-	}
+		@if (isOpen) {
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="16"
+				height="16"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<path
+					d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+				/>
+				<path d="M2 10h20" />
+			</svg>
+		} @else {
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="16"
+				height="16"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<path
+					d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+				/>
+			</svg>
+		}
 	</>
 }
 
@@ -134,11 +159,10 @@ export function Folder({
 			// Exit: animate out then unmount.
 			if (contentEl) {
 				const h = contentEl.getBoundingClientRect().height;
-				animate(
-					contentEl,
-					{ height: [h, 0], opacity: [1, 0] },
-					{ duration: 0.2, ease: 'easeInOut' },
-				).then(() => {
+				animate(contentEl, { height: [h, 0], opacity: [1, 0] }, {
+					duration: 0.2,
+					ease: 'easeInOut',
+				}).then(() => {
 					visible.value = false;
 					treeCtx.handleExpand(value);
 				});
@@ -167,62 +191,74 @@ export function Folder({
 		// Animate open: height 0 -> natural scrollHeight, then release to 'auto'
 		// so the container can grow with dynamic children.
 		const targetH = el.scrollHeight;
-		animate(
-			el,
-			{ height: [0, targetH], opacity: [0, 1] },
-			{ duration: 0.2, ease: 'easeInOut' },
-		).then(() => {
+		animate(el, { height: [0, targetH], opacity: [0, 1] }, {
+			duration: 0.2,
+			ease: 'easeInOut',
+		}).then(() => {
 			if (el) el.style.height = 'auto';
 		});
 	}
 
 	<>
-	<div class="relative h-full overflow-hidden" {...rest}>
-		<button
-			type="button"
-			class={cn('flex w-full items-center gap-1 rounded-md text-left text-sm', className, {
-				'bg-muted rounded-md': isSelected.value && isSelectable,
-				'cursor-pointer': isSelectable,
-				'cursor-not-allowed opacity-50': !isSelectable,
-			})}
-			disabled={!isSelectable}
-			onClick={handleToggle}
-		>
-			<span class="size-4">
-				@if (folderIcon.value) {
-					{folderIcon.value}
-				} @else {
-					<DefaultFolderIcon isOpen={isExpanded.value} />
-				}
-			</span>
-			<span>{element}</span>
-		</button>
-
-		@if (visible.value) {
-			<div
-				ref={onContentMount}
-				class="relative overflow-hidden text-sm"
-				style="height: 0; opacity: 0;"
+		<div class="relative h-full overflow-hidden" {...rest}>
+			<button
+				type="button"
+				class={cn('flex w-full items-center gap-1 rounded-md text-left text-sm', className, {
+					'bg-muted rounded-md': isSelected.value && isSelectable,
+					'cursor-pointer': isSelectable,
+					'cursor-not-allowed opacity-50': !isSelectable,
+				})}
+				disabled={!isSelectable}
+				onClick={handleToggle}
 			>
-				@if (element && treeCtx.indicator) {
+				<span class="size-4">
+					@if (folderIcon.value) {
+						{
+							folderIcon.value;
+						}
+					} @else {
+						<DefaultFolderIcon isOpen={isExpanded.value} />
+					}
+				</span>
+				<span>{element}</span>
+			</button>
+
+			@if (visible.value) {
+				<div
+					ref={onContentMount}
+					class="relative overflow-hidden text-sm"
+					style="height: 0; opacity: 0;"
+				>
+					@if (element && treeCtx.indicator) {
+						<div
+							dir={treeCtx.direction}
+							class="bg-muted absolute left-1.5 h-full w-px rounded-md py-3 duration-300 ease-in-out hover:bg-slate-300 rtl:right-1.5"
+							aria-hidden="true"
+						/>
+					}
 					<div
+						class="ml-5 flex flex-col gap-1 py-1 rtl:mr-5"
 						dir={treeCtx.direction}
-						class="bg-muted absolute left-1.5 h-full w-px rounded-md py-3 duration-300 ease-in-out hover:bg-slate-300 rtl:right-1.5"
-						aria-hidden="true"
-					/>
-				}
-				<div class="ml-5 flex flex-col gap-1 py-1 rtl:mr-5" dir={treeCtx.direction}>
-					{children}
+					>{children}</div>
 				</div>
-			</div>
-		}
-	</div>
+			}
+		</div>
 	</>
 }
 
 // File: a leaf node that selects itself on click.
 function DefaultFileIcon() @{
-	<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		width="16"
+		height="16"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+	>
 		<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
 		<path d="M14 2v4a2 2 0 0 0 2 2h4" />
 	</svg>
@@ -242,28 +278,30 @@ export function File({
 	const isSelected = track(() => isSelect ?? treeCtx.selectedId.value === value);
 
 	<>
-	<button
-		type="button"
-		disabled={!isSelectable}
-		class={cn(
-			'flex w-fit items-center gap-1 rounded-md pr-1 text-sm duration-200 ease-in-out rtl:pr-0 rtl:pl-1',
-			{ 'bg-muted': isSelected.value && isSelectable },
-			isSelectable ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
-			treeCtx.direction === 'rtl' ? 'rtl' : 'ltr',
-			className,
-		)}
-		onClick={() => treeCtx.selectItem(value)}
-		{...rest}
-	>
-		<span class="size-4">
-			@if (fileIcon) {
-				{fileIcon}
-			} @else {
-				<DefaultFileIcon />
-			}
-		</span>
-		{children}
-	</button>
+		<button
+			type="button"
+			disabled={!isSelectable}
+			class={cn(
+				'flex w-fit items-center gap-1 rounded-md pr-1 text-sm duration-200 ease-in-out rtl:pr-0 rtl:pl-1',
+				{ 'bg-muted': isSelected.value && isSelectable },
+				isSelectable ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
+				treeCtx.direction === 'rtl' ? 'rtl' : 'ltr',
+				className,
+			)}
+			onClick={() => treeCtx.selectItem(value)}
+			{...rest}
+		>
+			<span class="size-4">
+				@if (fileIcon) {
+					{
+						fileIcon;
+					}
+				} @else {
+					<DefaultFileIcon />
+				}
+			</span>
+			{children}
+		</button>
 	</>
 }
 
@@ -312,14 +350,14 @@ export function CollapseButton({
 	}
 
 	<>
-	<button
-		type="button"
-		class={cn('hover:bg-muted absolute right-2 bottom-1 h-8 w-fit rounded-md p-1', className)}
-		onClick={handleClick}
-		{...rest}
-	>
-		{children}
-		<span class="sr-only">Toggle</span>
-	</button>
+		<button
+			type="button"
+			class={cn('hover:bg-muted absolute right-2 bottom-1 h-8 w-fit rounded-md p-1', className)}
+			onClick={handleClick}
+			{...rest}
+		>
+			{children}
+			<span class="sr-only">Toggle</span>
+		</button>
 	</>
 }

@@ -3,8 +3,8 @@ import { Page } from '@/Page.tsrx';
 
 export function HomePage() @{
 	<>
-	<Layout>
-		<Page />
-	</Layout>
+		<Layout>
+			<Page />
+		</Layout>
 	</>
 }

@@ -27,9 +27,13 @@ export function ProgressiveBlur({
 		const end = (blurIndex + 2) * step;
 
 		if (position === 'bottom') {
-			return `linear-gradient(to bottom, rgba(0,0,0,0) ${start}%, rgba(0,0,0,1) ${mid}%, rgba(0,0,0,1) ${end}%, rgba(0,0,0,0) ${end + step}%)`;
+			return `linear-gradient(to bottom, rgba(0,0,0,0) ${start}%, rgba(0,0,0,1) ${mid}%, rgba(0,0,0,1) ${end}%, rgba(0,0,0,0) ${
+				end + step
+			}%)`;
 		} else if (position === 'top') {
-			return `linear-gradient(to top, rgba(0,0,0,0) ${start}%, rgba(0,0,0,1) ${mid}%, rgba(0,0,0,1) ${end}%, rgba(0,0,0,0) ${end + step}%)`;
+			return `linear-gradient(to top, rgba(0,0,0,0) ${start}%, rgba(0,0,0,1) ${mid}%, rgba(0,0,0,1) ${end}%, rgba(0,0,0,0) ${
+				end + step
+			}%)`;
 		} else {
 			return `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%)`;
 		}
@@ -37,9 +41,13 @@ export function ProgressiveBlur({
 
 	const getFirstLayerMask = () => {
 		if (position === 'bottom') {
-			return `linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) ${step}%, rgba(0,0,0,1) ${step * 2}%, rgba(0,0,0,0) ${step * 3}%)`;
+			return `linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) ${step}%, rgba(0,0,0,1) ${
+				step * 2
+			}%, rgba(0,0,0,0) ${step * 3}%)`;
 		} else if (position === 'top') {
-			return `linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) ${step}%, rgba(0,0,0,1) ${step * 2}%, rgba(0,0,0,0) ${step * 3}%)`;
+			return `linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) ${step}%, rgba(0,0,0,1) ${
+				step * 2
+			}%, rgba(0,0,0,0) ${step * 3}%)`;
 		} else {
 			return `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%)`;
 		}
@@ -59,34 +67,44 @@ export function ProgressiveBlur({
 	const lastMask = getLastLayerMask();
 
 	<>
-	<div
-		class={cn(
-			'pointer-events-none absolute inset-x-0 z-10',
-			position === 'top' ? 'top-0' : position === 'bottom' ? 'bottom-0' : 'inset-y-0',
-			className,
-		)}
-		style={`height: ${position === 'both' ? '100%' : height};`}
-		{...rest}
-	>
-		{/* First blur layer */}
 		<div
-			class="absolute inset-0"
-			style={`z-index: 1; backdrop-filter: blur(${blurLevels[0]}px); -webkit-backdrop-filter: blur(${blurLevels[0]}px); mask-image: ${firstMask}; -webkit-mask-image: ${firstMask};`}
-		/>
-
-		{/* Middle blur layers */}
-		@for (const index of middleIndices) {
+			class={cn(
+				'pointer-events-none absolute inset-x-0 z-10',
+				position === 'top'
+					? 'top-0'
+					: position === 'bottom'
+						? 'bottom-0'
+						: 'inset-y-0',
+				className,
+			)}
+			style={`height: ${position === 'both' ? '100%' : height};`}
+			{...rest}
+		>
+			{/* First blur layer */}
 			<div
 				class="absolute inset-0"
-				style={`z-index: ${index + 2}; backdrop-filter: blur(${blurLevels[index + 1]}px); -webkit-backdrop-filter: blur(${blurLevels[index + 1]}px); mask-image: ${getMaskGradient(index)}; -webkit-mask-image: ${getMaskGradient(index)};`}
+				style={`z-index: 1; backdrop-filter: blur(${blurLevels[0]}px); -webkit-backdrop-filter: blur(${blurLevels[0]}px); mask-image: ${firstMask}; -webkit-mask-image: ${firstMask};`}
 			/>
-		}
 
-		{/* Last blur layer */}
-		<div
-			class="absolute inset-0"
-			style={`z-index: ${n}; backdrop-filter: blur(${blurLevels[n - 1]}px); -webkit-backdrop-filter: blur(${blurLevels[n - 1]}px); mask-image: ${lastMask}; -webkit-mask-image: ${lastMask};`}
-		/>
-	</div>
+			{/* Middle blur layers */}
+			@for (const index of middleIndices) {
+				<div
+					class="absolute inset-0"
+					style={`z-index: ${index + 2}; backdrop-filter: blur(${blurLevels[index +
+						1]}px); -webkit-backdrop-filter: blur(${blurLevels[index +
+						1]}px); mask-image: ${getMaskGradient(index)}; -webkit-mask-image: ${getMaskGradient(
+						index,
+					)};`}
+				/>
+			}
+
+			{/* Last blur layer */}
+			<div
+				class="absolute inset-0"
+				style={`z-index: ${n}; backdrop-filter: blur(${blurLevels[n -
+					1]}px); -webkit-backdrop-filter: blur(${blurLevels[n -
+					1]}px); mask-image: ${lastMask}; -webkit-mask-image: ${lastMask};`}
+			/>
+		</div>
 	</>
 }

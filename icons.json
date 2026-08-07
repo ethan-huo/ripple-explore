@@ -49,8 +49,6 @@
 		]
 	},
 	"simple-icons": {
-		"icons": [
-			"github"
-		]
+		"icons": ["github"]
 	}
 }

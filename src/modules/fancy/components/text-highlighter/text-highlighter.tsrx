@@ -64,11 +64,16 @@ export function TextHighlighter({
 
 	const shouldAnimate = track(() => {
 		switch (triggerType) {
-			case 'hover':   return isHovered.value;
-			case 'inView':  return visible.value;
-			case 'ref':     return !!animatedProp;
-			case 'auto':    return true;
-			default:        return false;
+			case 'hover':
+				return isHovered.value;
+			case 'inView':
+				return visible.value;
+			case 'ref':
+				return !!animatedProp;
+			case 'auto':
+				return true;
+			default:
+				return false;
 		}
 	});
 
@@ -89,11 +94,10 @@ export function TextHighlighter({
 		// motion/dom supports backgroundSize as a discrete string; we drive it as a
 		// [from, to] pair. Spring bounce=0 maps to a smooth ease-out — approximate
 		// as a 0.6s ease-out so the transition feels natural without true spring math.
-		const controls = animate(
-			el,
-			{ backgroundSize: [from, to] },
-			{ duration: transition?.duration ?? 1, ease: 'easeOut' },
-		);
+		const controls = animate(el, { backgroundSize: [from, to] }, {
+			duration: transition?.duration ?? 1,
+			ease: 'easeOut',
+		});
 		return () => controls.stop();
 	});
 
@@ -109,11 +113,11 @@ export function TextHighlighter({
 	const staticStyle = track(
 		() =>
 			`background-image: linear-gradient(${highlightColor}, ${highlightColor}); ` +
-			`background-repeat: no-repeat; ` +
-			`background-position: ${bgPosition.value}; ` +
-			`background-size: ${getBackgroundSize(false, dir.value)}; ` +
-			`box-decoration-break: clone; ` +
-			`-webkit-box-decoration-break: clone;`,
+				`background-repeat: no-repeat; ` +
+				`background-position: ${bgPosition.value}; ` +
+				`background-size: ${getBackgroundSize(false, dir.value)}; ` +
+				`box-decoration-break: clone; ` +
+				`-webkit-box-decoration-break: clone;`,
 	);
 
 	function handleMouseEnter(e: MouseEvent) {
@@ -127,19 +131,13 @@ export function TextHighlighter({
 	}
 
 	<>
-	<span
-		class={cn(className)}
-		onMouseEnter={handleMouseEnter}
-		onMouseLeave={handleMouseLeave}
-		{...rest}
-	>
 		<span
-			ref={attachRef}
-			class="inline"
-			style={staticStyle.value}
+			class={cn(className)}
+			onMouseEnter={handleMouseEnter}
+			onMouseLeave={handleMouseLeave}
+			{...rest}
 		>
-			{children}
+			<span ref={attachRef} class="inline" style={staticStyle.value}>{children}</span>
 		</span>
-	</span>
 	</>
 }

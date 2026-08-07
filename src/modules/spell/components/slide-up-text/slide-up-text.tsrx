@@ -25,11 +25,15 @@ function buildItems(text: string, split: SplitMode): RenderItem[] {
 	if (!text) return [];
 
 	if (split === 'lines') {
-		return text.split('\n').map((line, index) => ({
-			kind: 'group' as const,
-			id: `line-${index}`,
-			characters: [{ id: `line-${index}-0`, value: line || ' ', index }],
-		}));
+		return text.split('\n').map(
+			(line, index) => ({
+				kind: 'group' as const,
+				id: `line-${index}`,
+				characters: [
+					{ id: `line-${index}-0`, value: line || ' ', index },
+				],
+			}),
+		);
 	}
 
 	const items: RenderItem[] = [];
@@ -44,12 +48,16 @@ function buildItems(text: string, split: SplitMode): RenderItem[] {
 
 		const characters =
 			split === 'characters'
-				? splitGraphemes(token.value).map((value, i) => ({
-						id: `t${tokenIndex}-c${i}`,
-						value,
-						index: cursor + i,
-					}))
-				: [{ id: `t${tokenIndex}-c0`, value: token.value, index: cursor }];
+				? splitGraphemes(token.value).map(
+						(value, i) => ({
+							id: `t${tokenIndex}-c${i}`,
+							value,
+							index: cursor + i,
+						}),
+					)
+				: [
+						{ id: `t${tokenIndex}-c0`, value: token.value, index: cursor },
+					];
 
 		cursor += characters.length;
 		items.push({ kind: 'group', id: `g-${tokenIndex}`, characters });
@@ -95,8 +103,11 @@ export function SlideUpText({
 
 	const items = track(() => buildItems(resolvedText.value, split));
 
-	const totalUnits = track(() =>
-		items.value.reduce((n, item) => n + (item.kind === 'group' ? item.characters.length : 1), 0),
+	const totalUnits = track(
+		() => items.value.reduce(
+			(n, item) => n + (item.kind === 'group' ? item.characters.length : 1),
+			0,
+		),
 	);
 
 	// Root node ref — used both as the viewport anchor (triggerOnView) and to
@@ -109,9 +120,7 @@ export function SlideUpText({
 	// Whether the reveal animation should currently be playing.
 	const isAnimating = track(false);
 
-	const shouldAnimate = track(
-		() => totalUnits.value > 0 && isAnimating.value,
-	);
+	const shouldAnimate = track(() => totalUnits.value > 0 && isAnimating.value);
 
 	// Auto-start (non-view-triggered path).
 	effect(() => {
@@ -153,9 +162,7 @@ export function SlideUpText({
 			nodes.forEach((node) => {
 				const index = Number(node.dataset.index ?? 0);
 				const unitDelay = delay + computeStaggerDelay(index, total, from, staggerStep);
-				promises.push(
-					animate(node, { y: ['100%', '0%'] }, { duration, ease, delay: unitDelay }),
-				);
+				promises.push(animate(node, { y: ['100%', '0%'] }, { duration, ease, delay: unitDelay }));
 			});
 			Promise.all(promises).then(() => onComplete?.());
 		} else {
@@ -166,46 +173,46 @@ export function SlideUpText({
 	});
 
 	<>
-	<span
-		ref={(el: HTMLElement | null) => {
-			root.value = el;
-			if (triggerOnView) inViewHook.ref(el);
-		}}
-		class={cn(
-			split === 'lines' ? 'inline-flex flex-col items-start' : 'whitespace-nowrap',
-			className,
-		)}
-		{...rest}
-	>
-		{/* Screen-reader text — holds original children/text unchanged */}
-		<span class="sr-only">{children ?? text}</span>
+		<span
+			ref={(el: HTMLElement | null) => {
+				root.value = el;
+				if (triggerOnView) inViewHook.ref(el);
+			}}
+			class={cn(
+				split === 'lines' ? 'inline-flex flex-col items-start' : 'whitespace-nowrap',
+				className,
+			)}
+			{...rest}
+		>
+			{/* Screen-reader text — holds original children/text unchanged */}
+			<span class="sr-only">{children ?? text}</span>
 
-		{/* Aria-hidden: the visually animated layer */}
-		<span aria-hidden="true">
-			@for (const item of items.value; ) {
-				@if (item.kind === 'group') {
-					<span class={cn('inline-flex overflow-hidden whitespace-pre-wrap', wordClass)}>
-						@for (const char of item.characters; ) {
-							<span class={cn('relative overflow-hidden whitespace-pre-wrap', charClass)}>
-								<span
-									class="slide-up-text-unit inline-block whitespace-pre-wrap"
-									data-index={String(char.index)}
-									style="transform: translateY(100%)"
-								>{char.value}</span>
-							</span>
-						}
-					</span>
-				} @else {
-					<span class="relative overflow-hidden whitespace-pre-wrap">
-						<span
-							class="slide-up-text-unit inline-block whitespace-pre-wrap"
-							data-index={String(item.index)}
-							style="transform: translateY(100%)"
-						>{item.value}</span>
-					</span>
+			{/* Aria-hidden: the visually animated layer */}
+			<span aria-hidden="true">
+				@for (const item of items.value) {
+					@if (item.kind === 'group') {
+						<span class={cn('inline-flex overflow-hidden whitespace-pre-wrap', wordClass)}>
+							@for (const char of item.characters) {
+								<span class={cn('relative overflow-hidden whitespace-pre-wrap', charClass)}>
+									<span
+										class="slide-up-text-unit inline-block whitespace-pre-wrap"
+										data-index={String(char.index)}
+										style="transform: translateY(100%)"
+									>{char.value}</span>
+								</span>
+							}
+						</span>
+					} @else {
+						<span class="relative overflow-hidden whitespace-pre-wrap">
+							<span
+								class="slide-up-text-unit inline-block whitespace-pre-wrap"
+								data-index={String(item.index)}
+								style="transform: translateY(100%)"
+							>{item.value}</span>
+						</span>
+					}
 				}
-			}
+			</span>
 		</span>
-	</span>
 	</>
 }

@@ -13,7 +13,7 @@ type StyleTarget = Record<string, unknown>;
 // the engine starts from `initial` instead of the computed style.
 export function toKeyframes(
 	initial: StyleTarget | undefined,
-	target: StyleTarget,
+	target: StyleTarget
 ): Record<string, unknown> {
 	const out: Record<string, unknown> = {};
 	for (const key in target) {

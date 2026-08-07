@@ -18,8 +18,7 @@ export function TiltCard({
 	let pointerX = track(0.5);
 	let pointerY = track(0.5);
 
-	const clamp = (value: number, min: number, max: number) =>
-		Math.min(Math.max(value, min), max);
+	const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
 	const buildTransform = (rotateX: number, rotateY: number, scaleValue: number) =>
 		`perspective(${perspective}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${scaleValue}, ${scaleValue}, ${scaleValue})`;
@@ -35,7 +34,8 @@ export function TiltCard({
 
 	const transform = track(() => {
 		if (!isHovered.value) return buildTransform(0, 0, 1);
-		const direction = tiltEffect === 'evade' ? -1 : 1;
+		const direction =
+			tiltEffect === 'evade' ? -1 : 1;
 		const rotateX = (pointerY.value - 0.5) * (tiltLimit * 2) * direction;
 		const rotateY = (pointerX.value - 0.5) * -(tiltLimit * 2) * direction;
 		return buildTransform(rotateX, rotateY, scale);
@@ -43,31 +43,35 @@ export function TiltCard({
 
 	const rootStyle = track(
 		() =>
-			`transform: ${transform.value}; transition: transform 0.2s ease-out; transform-style: preserve-3d; ${style ?? ''}`,
+			`transform: ${transform.value}; transition: transform 0.2s ease-out; transform-style: preserve-3d; ${
+				style ?? ''
+			}`,
 	);
 
 	<>
-	<div
-		class={cn('relative overflow-hidden will-change-transform', className)}
-		style={rootStyle.value}
-		onPointerEnter={() => (isHovered.value = true)}
-		onPointerMove={handlePointerMove}
-		onPointerLeave={() => (isHovered.value = false)}
-		{...restProps}
-	>
-		{children}
+		<div
+			class={cn('relative overflow-hidden will-change-transform', className)}
+			style={rootStyle.value}
+			onPointerEnter={() => (isHovered.value = true)}
+			onPointerMove={handlePointerMove}
+			onPointerLeave={() => (isHovered.value = false)}
+			{...restProps}
+		>
+			{children}
 
-		@if (spotlight) {
-			<div
-				class="pointer-events-none absolute inset-0 z-10 overflow-hidden"
-				style={`opacity: ${isHovered.value ? 1 : 0}; transition: opacity 0.3s;`}
-			>
+			@if (spotlight) {
 				<div
-					class="absolute h-[200%] w-[200%] rounded-full opacity-100 dark:opacity-60"
-					style={`left: ${pointerX.value * 100}%; top: ${pointerY.value * 100}%; transform: translate(-50%, -50%); transition: left 0.2s ease-out, top 0.2s ease-out; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 40%);`}
-				/>
-			</div>
-		}
-	</div>
+					class="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+					style={`opacity: ${isHovered.value ? 1 : 0}; transition: opacity 0.3s;`}
+				>
+					<div
+						class="absolute h-[200%] w-[200%] rounded-full opacity-100 dark:opacity-60"
+						style={`left: ${pointerX.value * 100}%; top: ${
+							pointerY.value * 100
+						}%; transform: translate(-50%, -50%); transition: left 0.2s ease-out, top 0.2s ease-out; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 40%);`}
+					/>
+				</div>
+			}
+		</div>
 	</>
 }

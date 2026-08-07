@@ -8,7 +8,8 @@ type Direction = 'horizontal' | 'vertical';
 type HexPoint = readonly [number, number];
 
 function hexVertexList(cx: number, cy: number, r: number, direction: Direction): HexPoint[] {
-	const startAngle = direction === 'horizontal' ? 0 : 30;
+	const startAngle =
+		direction === 'horizontal' ? 0 : 30;
 	return Array.from({ length: 6 }, (_, i) => {
 		const angle = ((startAngle + i * 60) * Math.PI) / 180;
 		return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)] as const;
@@ -16,13 +17,12 @@ function hexVertexList(cx: number, cy: number, r: number, direction: Direction):
 }
 
 function hexPoints(cx: number, cy: number, r: number, direction: Direction): string {
-	return hexVertexList(cx, cy, r, direction)
-		.map(([px, py]) => `${px},${py}`)
-		.join(' ');
+	return hexVertexList(cx, cy, r, direction).map(([px, py]) => `${px},${py}`).join(' ');
 }
 
 function edgeLexKey(a: HexPoint, b: HexPoint): string {
-	const [p, q] = a[0] < b[0] || (a[0] === b[0] && a[1] <= b[1]) ? [a, b] : [b, a];
+	const [p, q] =
+		a[0] < b[0] || a[0] === b[0] && a[1] <= b[1] ? [a, b] : [b, a];
 	return `${p[0].toFixed(6)},${p[1].toFixed(6)}|${q[0].toFixed(6)},${q[1].toFixed(6)}`;
 }
 
@@ -141,66 +141,65 @@ export function HexagonPattern({
 
 	const tileGeometry = getTileGeometry(radius, direction, gap);
 	const solidStroke = isSolidStrokeDasharray(strokeDasharray);
-	const dashedEdges = solidStroke
-		? null
-		: collectUniqueHexEdges(tileGeometry.centers, radius, direction);
+	const dashedEdges =
+		solidStroke ? null : collectUniqueHexEdges(tileGeometry.centers, radius, direction);
 
 	<>
-	<svg
-		aria-hidden="true"
-		class={cn(
-			'pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30',
-			className,
-		)}
-		{...props}
-	>
-		<defs>
-			<pattern
-				id={patternId}
-				width={tileGeometry.tileW}
-				height={tileGeometry.tileH}
-				patternUnits="userSpaceOnUse"
-				x={x}
-				y={y}
-			>
-				@if (solidStroke) {
-					@for (const center of tileGeometry.centers; index i) {
+		<svg
+			aria-hidden="true"
+			class={cn(
+				'pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30',
+				className,
+			)}
+			{...props}
+		>
+			<defs>
+				<pattern
+					id={patternId}
+					width={tileGeometry.tileW}
+					height={tileGeometry.tileH}
+					patternUnits="userSpaceOnUse"
+					x={x}
+					y={y}
+				>
+					@if (solidStroke) {
+						@for (const center of tileGeometry.centers; index i) {
+							<polygon
+								class="fill-none"
+								points={hexPoints(center[0], center[1], radius, direction)}
+								stroke-dasharray={strokeDasharray}
+							/>
+						}
+					} @else {
+						@for (const edge of dashedEdges ?? []; index i) {
+							<line
+								class="fill-none"
+								x1={edge[0][0]}
+								y1={edge[0][1]}
+								x2={edge[1][0]}
+								y2={edge[1][1]}
+								stroke-dasharray={strokeDasharray}
+							/>
+						}
+					}
+				</pattern>
+			</defs>
+
+			<rect width="100%" height="100%" fill={`url(#${patternId})`} stroke="none" />
+
+			@if (hexagons && hexagons.length > 0) {
+				<svg aria-hidden="true" overflow="visible" x={x} y={y}>
+					@for (const hex of hexagons; index i) {
 						<polygon
-							class="fill-none"
-							points={hexPoints(center[0], center[1], radius, direction)}
-							stroke-dasharray={strokeDasharray}
+							points={(() => {
+								const [cx, cy] = hexCenter(hex[0], hex[1], radius, direction, gap);
+								return hexPoints(cx, cy, radius - 1, direction);
+							})()}
+							stroke-width="0"
 						/>
 					}
-				} @else {
-					@for (const edge of (dashedEdges ?? []); index i) {
-						<line
-							class="fill-none"
-							x1={edge[0][0]}
-							y1={edge[0][1]}
-							x2={edge[1][0]}
-							y2={edge[1][1]}
-							stroke-dasharray={strokeDasharray}
-						/>
-					}
-				}
-			</pattern>
-		</defs>
-
-		<rect width="100%" height="100%" fill={`url(#${patternId})`} stroke="none" />
-
-		@if (hexagons && hexagons.length > 0) {
-			<svg aria-hidden="true" overflow="visible" x={x} y={y}>
-				@for (const hex of hexagons; index i) {
-					<polygon
-						points={(() => {
-							const [cx, cy] = hexCenter(hex[0], hex[1], radius, direction, gap);
-							return hexPoints(cx, cy, radius - 1, direction);
-						})()}
-						stroke-width="0"
-					/>
-				}
-			</svg>
-		}
-	</svg>
+				</svg>
+			}
+		</svg>
 	</>
 }

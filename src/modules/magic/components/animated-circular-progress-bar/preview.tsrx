@@ -20,12 +20,12 @@ export function Preview() @{
 	});
 
 	<>
-	<div class="flex items-center justify-center gap-8 p-8">
-		<AnimatedCircularProgressBar
-			value={value.value}
-			gaugePrimaryColor="rgb(79 70 229)"
-			gaugeSecondaryColor="rgba(79 70 229 / 0.15)"
-		/>
-	</div>
+		<div class="flex items-center justify-center gap-8 p-8">
+			<AnimatedCircularProgressBar
+				value={value.value}
+				gaugePrimaryColor="rgb(79 70 229)"
+				gaugeSecondaryColor="rgba(79 70 229 / 0.15)"
+			/>
+		</div>
 	</>
 }

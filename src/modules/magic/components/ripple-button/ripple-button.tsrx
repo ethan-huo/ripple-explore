@@ -36,35 +36,39 @@ export function RippleButton({
 	}
 
 	<>
-	<button
-		class={cn(
-			'bg-muted text-primary relative flex cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 px-4 py-2 text-center',
-			className,
-		)}
-		onClick={handleClick}
-		{...props}
-	>
-		<div class="relative z-10">
-			{children}
-		</div>
-		<span class="pointer-events-none absolute inset-0">
-			@for (const ripple of ripples.value; index i) {
-				<span
-					class="magic-ripple-button__ripple absolute rounded-full"
-					style={`--duration: ${duration}; width: ${ripple.size}px; height: ${ripple.size}px; top: ${ripple.y}px; left: ${ripple.x}px; background-color: ${rippleColor}; transform: scale(0);`}
-				/>
-			}
-		</span>
-	</button>
+		<button
+			class={cn(
+				'bg-muted text-primary relative flex cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 px-4 py-2 text-center',
+				className,
+			)}
+			onClick={handleClick}
+			{...props}
+		>
+			<div class="relative z-10">{children}</div>
+			<span class="pointer-events-none absolute inset-0">
+				@for (const ripple of ripples.value; index i) {
+					<span
+						class="magic-ripple-button__ripple absolute rounded-full"
+						style={`--duration: ${duration}; width: ${ripple.size}px; height: ${ripple.size}px; top: ${ripple.y}px; left: ${ripple.x}px; background-color: ${rippleColor}; transform: scale(0);`}
+					/>
+				}
+			</span>
+		</button>
 
-	<style>
-		@keyframes magic-ripple-button-rippling {
-			0% { transform: scale(0); opacity: 1; }
-			100% { transform: scale(2); opacity: 0; }
-		}
-		.magic-ripple-button__ripple {
-			animation: magic-ripple-button-rippling var(--duration, 600ms) ease-out forwards;
-		}
-	</style>
+		<style>
+			@keyframes magic-ripple-button-rippling {
+				0% {
+					transform: scale(0);
+					opacity: 1;
+				}
+				100% {
+					transform: scale(2);
+					opacity: 0;
+				}
+			}
+			.magic-ripple-button__ripple {
+				animation: magic-ripple-button-rippling var(--duration, 600ms) ease-out forwards;
+			}
+		</style>
 	</>
 }

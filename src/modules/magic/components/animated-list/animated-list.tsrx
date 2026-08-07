@@ -62,27 +62,26 @@ export function AnimatedList({
 	function animateIn(el: HTMLElement, key: string) {
 		if (!pendingAnimate.has(key)) return;
 		pendingAnimate.delete(key);
-		animate(
-			el,
-			{ opacity: [0, 1], scale: [0, 1], y: [-8, 0] },
-			{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] },
-		);
+		animate(el, { opacity: [0, 1], scale: [0, 1], y: [-8, 0] }, {
+			duration: 0.35,
+			ease: [0.34, 1.56, 0.64, 1],
+		});
 	}
 
 	<>
-	<div class={cn('flex flex-col items-center gap-4', className)}>
-		@for (const item of itemsToShow.value; key stableKey(item)) {
-			const key = stableKey(item);
-			<div
-				class="mx-auto w-full"
-				ref={(el) => {
-					if (!el) return;
-					animateIn(el, key);
-				}}
-			>
-				{renderItem ? renderItem(item) : null}
-			</div>
-		}
-	</div>
+		<div class={cn('flex flex-col items-center gap-4', className)}>
+			@for (const item of itemsToShow.value; key stableKey(item)) {
+				const key = stableKey(item);
+				<div
+					class="mx-auto w-full"
+					ref={(el) => {
+						if (!el) return;
+						animateIn(el, key);
+					}}
+				>
+					{renderItem ? renderItem(item) : null}
+				</div>
+			}
+		</div>
 	</>
 }

@@ -6,7 +6,8 @@ import source from './label-input.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'label-input',
 	title: 'Label Input',
-	description: 'An input with a floating label that animates up on focus or when a value is present.',
+	description:
+		'An input with a floating label that animates up on focus or when a value is present.',
 	group: 'Inputs',
 	preview: Preview,
 	previewCode,
@@ -19,7 +20,11 @@ export const data: ComponentEntry = {
 			default: '"muted"',
 			description: 'Focus ring color.',
 		},
-		{ name: 'type', type: '"text" | "email" | "password" | "search" | "tel" | "url" | "number" | "hidden"', default: '"text"' },
+		{
+			name: 'type',
+			type: '"text" | "email" | "password" | "search" | "tel" | "url" | "number" | "hidden"',
+			default: '"text"',
+		},
 		{ name: 'placeholder', type: 'string', default: '""' },
 		{ name: 'disabled', type: 'boolean', default: 'false' },
 		{ name: 'containerClass', type: 'string', description: 'Extra classes on the wrapper div.' },

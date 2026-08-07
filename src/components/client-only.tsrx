@@ -11,12 +11,16 @@ export function ClientOnly({ children, fallback }: any) @{
 	});
 
 	<>
-	@if (mounted.value) {
-		{children}
-	} @else {
-		@if (fallback) {
-			{fallback}
+		@if (mounted.value) {
+			{
+				children;
+			}
+		} @else {
+			@if (fallback) {
+				{
+					fallback;
+				}
+			}
 		}
-	}
 	</>
 }

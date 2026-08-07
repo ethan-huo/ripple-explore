@@ -15,26 +15,28 @@ export function AnimatedGradientText({
 	const bgSize = `${300 * speed}%`;
 
 	<>
-	<span
-		{...rest}
-		class={cn(
-			'magic-animated-gradient-text inline bg-linear-to-r from-(--color-from) via-(--color-to) to-(--color-from) bg-clip-text text-transparent',
-			className,
-		)}
-		style={`--color-from: ${colorFrom}; --color-to: ${colorTo}; --magic-agt-bg-size: ${bgSize};`}
-	>
-		{children}
-	</span>
+		<span
+			{...rest}
+			class={cn(
+				'magic-animated-gradient-text inline bg-linear-to-r from-(--color-from) via-(--color-to) to-(--color-from) bg-clip-text text-transparent',
+				className,
+			)}
+			style={`--color-from: ${colorFrom}; --color-to: ${colorTo}; --magic-agt-bg-size: ${bgSize};`}
+		>{children}</span>
 
-	<style>
-		@keyframes magic-gradient-shift {
-			0% { background-position: 0% 50%; }
-			100% { background-position: 100% 50%; }
-		}
-		.magic-animated-gradient-text {
-			background-size: var(--magic-agt-bg-size, 300%) 100%;
-			animation: magic-gradient-shift 8s linear infinite;
-		}
-	</style>
+		<style>
+			@keyframes magic-gradient-shift {
+				0% {
+					background-position: 0% 50%;
+				}
+				100% {
+					background-position: 100% 50%;
+				}
+			}
+			.magic-animated-gradient-text {
+				background-size: var(--magic-agt-bg-size, 300%) 100%;
+				animation: magic-gradient-shift 8s linear infinite;
+			}
+		</style>
 	</>
 }

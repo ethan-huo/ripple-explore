@@ -123,7 +123,8 @@ export function TextAnimate({
 		const preset = presets[animation] ?? presets.fadeIn;
 		const safeDelay = Math.max(delay ?? 0, 0);
 		// Distribute total `duration` evenly as stagger across segments.
-		const segStagger = segments.value.length > 1 ? duration / segments.value.length : 0;
+		const segStagger =
+			segments.value.length > 1 ? duration / segments.value.length : 0;
 
 		if (active) {
 			// Snap every segment to its "hidden" start so there's no flash before
@@ -150,30 +151,28 @@ export function TextAnimate({
 	});
 
 	<>
-	<p
-		ref={(el: HTMLElement | null) => {
-			root.value = el;
-			if (startOnView) inViewState.ref(el);
-		}}
-		class={cn('whitespace-pre-wrap', className)}
-		aria-label={accessible ? content : undefined}
-	>
-		@if (accessible) {
-			<span class="sr-only">{content}</span>
-		}
-		<span aria-hidden={accessible ? true : undefined}>
-			@for (const segment of segments.value; ) {
-				<span
-					class={cn(
-						'text-animate-seg',
-						by === 'line' ? 'block' : 'inline-block whitespace-pre',
-						segmentClass
-					)}
-				>
-					{segment}
-				</span>
+		<p
+			ref={(el: HTMLElement | null) => {
+				root.value = el;
+				if (startOnView) inViewState.ref(el);
+			}}
+			class={cn('whitespace-pre-wrap', className)}
+			aria-label={accessible ? content : undefined}
+		>
+			@if (accessible) {
+				<span class="sr-only">{content}</span>
 			}
-		</span>
-	</p>
+			<span aria-hidden={accessible ? true : undefined}>
+				@for (const segment of segments.value) {
+					<span
+						class={cn(
+							'text-animate-seg',
+							by === 'line' ? 'block' : 'inline-block whitespace-pre',
+							segmentClass,
+						)}
+					>{segment}</span>
+				}
+			</span>
+		</p>
 	</>
 }

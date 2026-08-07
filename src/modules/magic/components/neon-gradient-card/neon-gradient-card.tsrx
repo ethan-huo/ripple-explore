@@ -50,62 +50,68 @@ export function NeonGradientCard({
 	});
 
 	<>
-	<div
-		ref={(el) => { containerRef.value = el; }}
-		style={containerStyle.value}
-		class={cn('ngc-root relative z-10 size-full', className)}
-		{...props}
-	>
-		<div class="ngc-inner relative size-full min-h-[inherit] bg-gray-100 p-6 dark:bg-neutral-900 break-words">
-			{children}
+		<div
+			ref={(el) => {
+				containerRef.value = el;
+			}}
+			style={containerStyle.value}
+			class={cn('ngc-root relative z-10 size-full', className)}
+			{...props}
+		>
+			<div
+				class="ngc-inner relative size-full min-h-[inherit] bg-gray-100 p-6 dark:bg-neutral-900 break-words"
+			>{children}</div>
 		</div>
-	</div>
 
-	<style>
-		@keyframes ngc-bg-spin {
-			0%   { background-position: 0% 0%; }
-			100% { background-position: 0% 200%; }
-		}
+		<style>
+			@keyframes ngc-bg-spin {
+				0% {
+					background-position: 0% 0%;
+				}
+				100% {
+					background-position: 0% 200%;
+				}
+			}
 
-		.ngc-root {
-			border-radius: var(--ngc-border-radius);
-		}
+			.ngc-root {
+				border-radius: var(--ngc-border-radius);
+			}
 
-		.ngc-inner {
-			border-radius: var(--ngc-content-radius);
-		}
+			.ngc-inner {
+				border-radius: var(--ngc-content-radius);
+			}
 
-		/* Spinning neon gradient border via ::before */
-		.ngc-inner::before {
-			content: '';
-			position: absolute;
-			top: calc(-1 * var(--ngc-border-size));
-			left: calc(-1 * var(--ngc-border-size));
-			width: var(--ngc-pseudo-width);
-			height: var(--ngc-pseudo-height);
-			border-radius: var(--ngc-border-radius);
-			z-index: -10;
-			background-image: linear-gradient(0deg, var(--ngc-first-color), var(--ngc-second-color));
-			background-size: 100% 200%;
-			animation: ngc-bg-spin 3s linear infinite;
-		}
+			/* Spinning neon gradient border via ::before */
+			.ngc-inner::before {
+				content: '';
+				position: absolute;
+				top: calc(-1 * var(--ngc-border-size));
+				left: calc(-1 * var(--ngc-border-size));
+				width: var(--ngc-pseudo-width);
+				height: var(--ngc-pseudo-height);
+				border-radius: var(--ngc-border-radius);
+				z-index: -10;
+				background-image: linear-gradient(0deg, var(--ngc-first-color), var(--ngc-second-color));
+				background-size: 100% 200%;
+				animation: ngc-bg-spin 3s linear infinite;
+			}
 
-		/* Blurred glow layer — identical position/size, rendered below ::before */
-		.ngc-inner::after {
-			content: '';
-			position: absolute;
-			top: calc(-1 * var(--ngc-border-size));
-			left: calc(-1 * var(--ngc-border-size));
-			width: var(--ngc-pseudo-width);
-			height: var(--ngc-pseudo-height);
-			border-radius: var(--ngc-border-radius);
-			z-index: -10;
-			background-image: linear-gradient(0deg, var(--ngc-first-color), var(--ngc-second-color));
-			background-size: 100% 200%;
-			animation: ngc-bg-spin 3s linear infinite;
-			filter: blur(var(--ngc-blur, 0px));
-			opacity: 0.8;
-		}
-	</style>
+			/* Blurred glow layer — identical position/size, rendered below ::before */
+			.ngc-inner::after {
+				content: '';
+				position: absolute;
+				top: calc(-1 * var(--ngc-border-size));
+				left: calc(-1 * var(--ngc-border-size));
+				width: var(--ngc-pseudo-width);
+				height: var(--ngc-pseudo-height);
+				border-radius: var(--ngc-border-radius);
+				z-index: -10;
+				background-image: linear-gradient(0deg, var(--ngc-first-color), var(--ngc-second-color));
+				background-size: 100% 200%;
+				animation: ngc-bg-spin 3s linear infinite;
+				filter: blur(var(--ngc-blur, 0px));
+				opacity: 0.8;
+			}
+		</style>
 	</>
 }

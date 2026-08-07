@@ -17,7 +17,11 @@ export const data: ComponentEntry = {
 		{ name: 'splitBy', type: '"words" | "characters" | "lines" | string', default: '"words"' },
 		{ name: 'reverse', type: 'boolean', default: 'false' },
 		{ name: 'staggerDuration', type: 'number', default: '0.2' },
-		{ name: 'staggerFrom', type: '"first" | "last" | "center" | "random" | number', default: '"first"' },
+		{
+			name: 'staggerFrom',
+			type: '"first" | "last" | "center" | "random" | number',
+			default: '"first"',
+		},
 		{ name: 'autoStart', type: 'boolean', default: 'true' },
 	],
 };

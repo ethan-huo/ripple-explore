@@ -34,15 +34,14 @@ export function PixelImage({
 }: any) @{
 	// Resolve grid dimensions at render — pure math, SSR-safe.
 	const isValidGrid = (g?: Grid) =>
-		g != null &&
-		Number.isInteger(g.rows) &&
-		Number.isInteger(g.cols) &&
-		g.rows >= MIN_GRID &&
-		g.cols >= MIN_GRID &&
-		g.rows <= MAX_GRID &&
-		g.cols <= MAX_GRID;
+		g != null && Number.isInteger(g.rows) && Number.isInteger(g.cols) && g.rows >= MIN_GRID &&
+			g.cols >= MIN_GRID &&
+			g.rows <= MAX_GRID &&
+			g.cols <= MAX_GRID;
 
-	const dimensions: Grid = isValidGrid(customGrid) ? customGrid : DEFAULT_GRIDS[grid] ?? DEFAULT_GRIDS['6x4'];
+	const dimensions: Grid = isValidGrid(customGrid)
+		? customGrid
+		: DEFAULT_GRIDS[grid] ?? DEFAULT_GRIDS['6x4'];
 
 	// Build pieces at render; delays are randomised once here and stay stable.
 	// clip-path polygon tiles the image without needing any DOM measurement.
@@ -52,7 +51,10 @@ export function PixelImage({
 		const pct = (n: number, total: number) => `${(n / total) * 100}%`;
 		const r = dimensions.rows;
 		const c = dimensions.cols;
-		const clipPath = `polygon(${pct(col, c)} ${pct(row, r)}, ${pct(col + 1, c)} ${pct(row, r)}, ${pct(col + 1, c)} ${pct(row + 1, r)}, ${pct(col, c)} ${pct(row + 1, r)})`;
+		const clipPath = `polygon(${pct(col, c)} ${pct(row, r)}, ${pct(col + 1, c)} ${pct(
+			row,
+			r,
+		)}, ${pct(col + 1, c)} ${pct(row + 1, r)}, ${pct(col, c)} ${pct(row + 1, r)})`;
 		const delay = Math.random() * maxAnimationDelay;
 		return { clipPath, delay };
 	});
@@ -80,29 +82,28 @@ export function PixelImage({
 	});
 
 	<>
-	<div
-		ref={inView.ref}
-		class={cn('relative h-72 w-72 select-none md:h-96 md:w-96', className)}
-	>
-		@for (const piece of pieces; index i) {
-			<div
-				class={cn(
-					'absolute inset-0 transition-all ease-out',
-					inView.visible.value ? 'opacity-100' : 'opacity-0',
-				)}
-				style={`clip-path: ${piece.clipPath}; transition-delay: ${piece.delay}ms; transition-duration: ${pixelFadeInDuration}ms;`}
-			>
-				<img
-					src={src}
-					alt={`Pixel image piece ${i + 1}`}
-					class="absolute inset-0 h-full w-full rounded-[2.5rem] object-cover"
-					style={grayscaleAnimation
-						? `filter: ${showColor.value ? 'grayscale(0)' : 'grayscale(1)'}; transition: filter ${pixelFadeInDuration}ms cubic-bezier(0.4, 0, 0.2, 1);`
-						: ''}
-					draggable="false"
-				/>
-			</div>
-		}
-	</div>
+		<div ref={inView.ref} class={cn('relative h-72 w-72 select-none md:h-96 md:w-96', className)}>
+			@for (const piece of pieces; index i) {
+				<div
+					class={cn(
+						'absolute inset-0 transition-all ease-out',
+						inView.visible.value ? 'opacity-100' : 'opacity-0',
+					)}
+					style={`clip-path: ${piece.clipPath}; transition-delay: ${piece.delay}ms; transition-duration: ${pixelFadeInDuration}ms;`}
+				>
+					<img
+						src={src}
+						alt={`Pixel image piece ${i + 1}`}
+						class="absolute inset-0 h-full w-full rounded-[2.5rem] object-cover"
+						style={grayscaleAnimation
+							? `filter: ${
+									showColor.value ? 'grayscale(0)' : 'grayscale(1)'
+								}; transition: filter ${pixelFadeInDuration}ms cubic-bezier(0.4, 0, 0.2, 1);`
+							: ''}
+						draggable="false"
+					/>
+				</div>
+			}
+		</div>
 	</>
 }

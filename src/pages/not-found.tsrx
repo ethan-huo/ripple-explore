@@ -4,9 +4,9 @@ import { NotFound } from '@/NotFound.tsrx';
 
 export function NotFoundPage() @{
 	<>
-	<Layout>
-		<Navigation />
-		<NotFound />
-	</Layout>
+		<Layout>
+			<Navigation />
+			<NotFound />
+		</Layout>
 	</>
 }

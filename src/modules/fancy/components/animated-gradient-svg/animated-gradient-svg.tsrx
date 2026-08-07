@@ -21,9 +21,9 @@ function createSeededRandom(seed: number) {
 	return () => {
 		seed += 0x6d2b79f5;
 		let t = seed;
-		t = Math.imul(t ^ (t >>> 15), t | 1);
-		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+		t = Math.imul(t ^ t >>> 15, t | 1);
+		t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+		return ((t ^ t >>> 14) >>> 0) / 4294967296;
 	};
 }
 
@@ -61,8 +61,8 @@ export function AnimatedGradientSvg({
 }: any) @{
 	// Derived purely from props — safe to compute at render / on the server.
 	const blobConfigs = track(() => buildBlobConfigs(colors as string[]));
-	const blurClass = track(() =>
-		blur === 'light' ? 'blur-2xl' : blur === 'medium' ? 'blur-3xl' : 'blur-[100px]',
+	const blurClass = track(
+		() => blur === 'light' ? 'blur-2xl' : blur === 'medium' ? 'blur-3xl' : 'blur-[100px]',
 	);
 
 	// Start at a reasonable SSR default so the SVGs aren't zero-sized on first paint.
@@ -86,47 +86,60 @@ export function AnimatedGradientSvg({
 	});
 
 	<>
-	<div
-		ref={(el: HTMLElement | null) => { containerRef.value = el; }}
-		class={cn('absolute inset-0 overflow-hidden', className)}
-		{...props}
-	>
-		<div class={cn('absolute inset-0', blurClass.value)}>
-			@for (const blob of blobConfigs.value; index i) {
-				<svg
-					class="absolute"
-					width={circleSize.value * blob.widthFactor}
-					height={circleSize.value * blob.heightFactor}
-					viewBox="0 0 100 100"
-					style={[
-						`top: ${blob.top}`,
-						`left: ${blob.left}`,
-						`animation: ags-blob-move ${speed}s infinite ease-in-out`,
-						`--tx-1: ${blob.tx1}`,
-						`--ty-1: ${blob.ty1}`,
-						`--tx-2: ${blob.tx2}`,
-						`--ty-2: ${blob.ty2}`,
-						`--tx-3: ${blob.tx3}`,
-						`--ty-3: ${blob.ty3}`,
-						`--tx-4: ${blob.tx4}`,
-						`--ty-4: ${blob.ty4}`,
-					].join('; ')}
-					aria-hidden="true"
-				>
-					<circle cx="50" cy="50" r="50" fill={blob.color} />
-				</svg>
-			}
+		<div
+			ref={(el: HTMLElement | null) => {
+				containerRef.value = el;
+			}}
+			class={cn('absolute inset-0 overflow-hidden', className)}
+			{...props}
+		>
+			<div class={cn('absolute inset-0', blurClass.value)}>
+				@for (const blob of blobConfigs.value; index i) {
+					<svg
+						class="absolute"
+						width={circleSize.value * blob.widthFactor}
+						height={circleSize.value * blob.heightFactor}
+						viewBox="0 0 100 100"
+						style={[
+							`top: ${blob.top}`,
+							`left: ${blob.left}`,
+							`animation: ags-blob-move ${speed}s infinite ease-in-out`,
+							`--tx-1: ${blob.tx1}`,
+							`--ty-1: ${blob.ty1}`,
+							`--tx-2: ${blob.tx2}`,
+							`--ty-2: ${blob.ty2}`,
+							`--tx-3: ${blob.tx3}`,
+							`--ty-3: ${blob.ty3}`,
+							`--tx-4: ${blob.tx4}`,
+							`--ty-4: ${blob.ty4}`,
+						].join('; ')}
+						aria-hidden="true"
+					>
+						<circle cx="50" cy="50" r="50" fill={blob.color} />
+					</svg>
+				}
+			</div>
 		</div>
-	</div>
 
-	<style>
-		@keyframes ags-blob-move {
-			0%, 100% { transform: translate(0, 0); }
-			20%  { transform: translate(calc(100% * var(--tx-1, 1)),  calc(100% * var(--ty-1, 1))); }
-			40%  { transform: translate(calc(100% * var(--tx-2, -1)), calc(100% * var(--ty-2, 1))); }
-			60%  { transform: translate(calc(100% * var(--tx-3, 1)),  calc(100% * var(--ty-3, -1))); }
-			80%  { transform: translate(calc(100% * var(--tx-4, -1)), calc(100% * var(--ty-4, -1))); }
-		}
-	</style>
+		<style>
+			@keyframes ags-blob-move {
+				0%,
+				100% {
+					transform: translate(0, 0);
+				}
+				20% {
+					transform: translate(calc(100% * var(--tx-1, 1)), calc(100% * var(--ty-1, 1)));
+				}
+				40% {
+					transform: translate(calc(100% * var(--tx-2, -1)), calc(100% * var(--ty-2, 1)));
+				}
+				60% {
+					transform: translate(calc(100% * var(--tx-3, 1)), calc(100% * var(--ty-3, -1)));
+				}
+				80% {
+					transform: translate(calc(100% * var(--tx-4, -1)), calc(100% * var(--ty-4, -1)));
+				}
+			}
+		</style>
 	</>
 }

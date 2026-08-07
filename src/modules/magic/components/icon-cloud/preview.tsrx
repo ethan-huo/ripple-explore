@@ -26,8 +26,10 @@ const IMAGES = [
 
 export function Preview() @{
 	<>
-	<div class="relative flex h-80 w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-card">
-		<IconCloud images={IMAGES} />
-	</div>
+		<div
+			class="relative flex h-80 w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-card"
+		>
+			<IconCloud images={IMAGES} />
+		</div>
 	</>
 }

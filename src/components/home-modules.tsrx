@@ -1,6 +1,13 @@
 import { components } from '../lib/components';
 import { modules } from '@/modules';
-import { LuBlocks, LuWandSparkles, LuBookOpen, LuShapes, LuTerminal, LuArrowRight } from '../lib/lucide-icons.tsrx';
+import {
+	LuBlocks,
+	LuWandSparkles,
+	LuBookOpen,
+	LuShapes,
+	LuTerminal,
+	LuArrowRight,
+} from '../lib/lucide-icons.tsrx';
 import { cn } from '../lib/utils';
 
 // The module index — the home's centerpiece. Every section of the playground is
@@ -70,47 +77,66 @@ const cards = [
 
 export function HomeModules() @{
 	<>
-	<section class="mx-auto max-w-[89rem] px-6 pb-24">
-		<div class="mb-6 border-t border-border pt-8">
-			<h2 class="text-lg font-semibold">Explore the modules</h2>
-			<p class="text-sm text-muted-foreground">Each section is its own corner of the playground.</p>
-		</div>
+		<section class="mx-auto max-w-[89rem] px-6 pb-24">
+			<div class="mb-6 border-t border-border pt-8">
+				<h2 class="text-lg font-semibold">Explore the modules</h2>
+				<p class="text-sm text-muted-foreground">
+					Each section is its own corner of the playground.
+				</p>
+			</div>
 
-		<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-			@for (const card of cards) {
-				const Icon = card.Icon;
-				<a
-					href={card.href}
-					class={cn(
-						'group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-2)]',
-						card.featured && 'md:col-span-2',
-					)}
-				>
-					<div class={cn('absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-current opacity-70 transition-transform duration-300 group-hover:scale-x-100', card.line)} />
+			<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+				@for (const card of cards) {
+					const Icon = card.Icon;
+					<a
+						href={card.href}
+						class={cn(
+							'group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-2)]',
+							card.featured && 'md:col-span-2',
+						)}
+					>
+						<div
+							class={cn(
+								'absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-current opacity-70 transition-transform duration-300 group-hover:scale-x-100',
+								card.line,
+							)}
+						/>
 
-					<div class="mb-4 flex items-start justify-between gap-3">
-						<div class={cn('flex size-11 items-center justify-center rounded-lg', card.chip)}>
-							<Icon class="size-5" />
+						<div class="mb-4 flex items-start justify-between gap-3">
+							<div class={cn('flex size-11 items-center justify-center rounded-lg', card.chip)}>
+								<Icon class="size-5" />
+							</div>
+							<span
+								class="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
+							>{card.count}</span>
 						</div>
-						<span class="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-							{card.count}
-						</span>
-					</div>
 
-					<h3 class={cn('mb-1.5 font-semibold transition-colors', card.featured ? 'text-xl' : 'text-lg', card.hover)}>
-						{card.label}
-					</h3>
-					<p class={cn('text-sm leading-relaxed text-muted-foreground', card.featured && 'max-w-xl')}>
-						{card.desc}
-					</p>
+						<h3
+							class={cn(
+								'mb-1.5 font-semibold transition-colors',
+								card.featured ? 'text-xl' : 'text-lg',
+								card.hover,
+							)}
+						>{card.label}</h3>
+						<p
+							class={cn(
+								'text-sm leading-relaxed text-muted-foreground',
+								card.featured && 'max-w-xl',
+							)}
+						>{card.desc}</p>
 
-					<div class={cn('mt-4 flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors', card.hover)}>
-						<span>Open</span>
-						<LuArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
-					</div>
-				</a>
-			}
-		</div>
-	</section>
+						<div
+							class={cn(
+								'mt-4 flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors',
+								card.hover,
+							)}
+						>
+							<span>Open</span>
+							<LuArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+						</div>
+					</a>
+				}
+			</div>
+		</section>
 	</>
 }

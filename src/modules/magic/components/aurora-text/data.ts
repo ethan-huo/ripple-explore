@@ -12,7 +12,12 @@ export const data: ComponentEntry = {
 	previewCode,
 	source: [{ filename: 'aurora-text.tsrx', code: source, lang: 'tsx' }],
 	props: [
-		{ name: 'children', type: 'ReactNode', required: true, description: 'Text content to display.' },
+		{
+			name: 'children',
+			type: 'ReactNode',
+			required: true,
+			description: 'Text content to display.',
+		},
 		{
 			name: 'colors',
 			type: 'string[]',

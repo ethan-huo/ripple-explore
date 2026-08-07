@@ -22,7 +22,8 @@ export function LogoCarousel({
 	// groups is a pure derived — no window access, SSR-safe.
 	const groups = track((): any[][] => {
 		if (!items || items.length === 0) return [];
-		const groupSize = count && count > 0 ? count : items.length;
+		const groupSize =
+			count && count > 0 ? count : items.length;
 		const result: any[][] = [];
 		for (let i = 0; i < items.length; i += groupSize) {
 			result.push(items.slice(i, i + groupSize));
@@ -72,7 +73,9 @@ export function LogoCarousel({
 
 		if (animating.value && isVisible && !isCurrent) return 'logo-carousel__item--enter';
 		if (animating.value && isVisible && isCurrent) return 'logo-carousel__item--exit';
-		if ((animating.value && !isVisible) || (!animating.value && !isCurrent)) return 'logo-carousel__item--hidden';
+		if (
+			animating.value && !isVisible || !animating.value && !isCurrent
+		) return 'logo-carousel__item--hidden';
 		return 'logo-carousel__item--static';
 	}
 
@@ -84,39 +87,63 @@ export function LogoCarousel({
 	}
 
 	<>
-	@if (groupsLength.value > 0) {
-		<div class="grid w-full max-w-[720px] place-items-center" {...props}>
-			@for (const group of groups.value; index groupIndex) {
-				<div
-					class={cn('flex w-full justify-center gap-10', className)}
-					style={`grid-area: 1 / 1; pointer-events: ${groupPointerEvents(groupIndex)};`}
-				>
-					@for (const item of group; index itemIndex) {
-						<div
-							class={itemClass(groupIndex, itemIndex)}
-							style={`animation-delay: ${itemIndex * stagger}s; animation-duration: ${duration}ms; animation-fill-mode: both; animation-timing-function: ease;`}
-						>
-							{renderItem(item, itemIndex)}
-						</div>
-					}
-				</div>
-			}
-		</div>
-	}
+		@if (groupsLength.value > 0) {
+			<div class="grid w-full max-w-[720px] place-items-center" {...props}>
+				@for (const group of groups.value; index groupIndex) {
+					<div
+						class={cn('flex w-full justify-center gap-10', className)}
+						style={`grid-area: 1 / 1; pointer-events: ${groupPointerEvents(groupIndex)};`}
+					>
+						@for (const item of group; index itemIndex) {
+							<div
+								class={itemClass(groupIndex, itemIndex)}
+								style={`animation-delay: ${
+									itemIndex * stagger
+								}s; animation-duration: ${duration}ms; animation-fill-mode: both; animation-timing-function: ease;`}
+							>{renderItem(item, itemIndex)}</div>
+						}
+					</div>
+				}
+			</div>
+		}
 
-	<style>
-		@keyframes logo-carousel-enter {
-			0% { transform: translateY(40px); filter: blur(4px); opacity: 0; }
-			100% { transform: translateY(0); filter: blur(0); opacity: 1; }
-		}
-		@keyframes logo-carousel-exit {
-			0% { transform: translateY(0); filter: blur(0); opacity: 1; }
-			100% { transform: translateY(-40px); filter: blur(4px); opacity: 0; }
-		}
-		.logo-carousel__item--enter { animation-name: logo-carousel-enter; }
-		.logo-carousel__item--exit { animation-name: logo-carousel-exit; }
-		.logo-carousel__item--hidden { opacity: 0; }
-		.logo-carousel__item--static { opacity: 1; }
-	</style>
+		<style>
+			@keyframes logo-carousel-enter {
+				0% {
+					transform: translateY(40px);
+					filter: blur(4px);
+					opacity: 0;
+				}
+				100% {
+					transform: translateY(0);
+					filter: blur(0);
+					opacity: 1;
+				}
+			}
+			@keyframes logo-carousel-exit {
+				0% {
+					transform: translateY(0);
+					filter: blur(0);
+					opacity: 1;
+				}
+				100% {
+					transform: translateY(-40px);
+					filter: blur(4px);
+					opacity: 0;
+				}
+			}
+			.logo-carousel__item--enter {
+				animation-name: logo-carousel-enter;
+			}
+			.logo-carousel__item--exit {
+				animation-name: logo-carousel-exit;
+			}
+			.logo-carousel__item--hidden {
+				opacity: 0;
+			}
+			.logo-carousel__item--static {
+				opacity: 1;
+			}
+		</style>
 	</>
 }

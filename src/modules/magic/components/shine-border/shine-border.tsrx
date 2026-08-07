@@ -12,40 +12,46 @@ export function ShineBorder({
 	style,
 	...restProps
 }: any) @{
-	const shineColorValue = Array.isArray(shineColor) ? shineColor.join(',') : shineColor;
+	const shineColorValue =
+		Array.isArray(shineColor) ? shineColor.join(',') : shineColor;
 
 	const computedStyle =
-		`--shine-border-width: ${borderWidth}px;` +
-		`--shine-border-duration: ${duration}s;` +
-		`background-image: radial-gradient(transparent,transparent,${shineColorValue},transparent,transparent);` +
-		`background-size: 300% 300%;` +
-		`mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);` +
-		`-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);` +
-		`-webkit-mask-composite: xor;` +
-		`mask-composite: exclude;` +
-		`padding: var(--shine-border-width);` +
+		`--shine-border-width: ${borderWidth}px;` + `--shine-border-duration: ${duration}s;` +
+			`background-image: radial-gradient(transparent,transparent,${shineColorValue},transparent,transparent);` +
+			`background-size: 300% 300%;` +
+			`mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);` +
+			`-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);` +
+			`-webkit-mask-composite: xor;` +
+			`mask-composite: exclude;` +
+			`padding: var(--shine-border-width);` +
 		(style ? ` ${style}` : '');
 
 	<>
-	<div
-		class={cn(
-			'magic-shine-border pointer-events-none absolute inset-0 size-full rounded-[inherit] will-change-[background-position]',
-			className,
-		)}
-		style={computedStyle}
-		{...restProps}
-	/>
+		<div
+			class={cn(
+				'magic-shine-border pointer-events-none absolute inset-0 size-full rounded-[inherit] will-change-[background-position]',
+				className,
+			)}
+			style={computedStyle}
+			{...restProps}
+		/>
 
-	<style>
-		@keyframes magic-shine-border-spin {
-			0%   { background-position: 0% 0%; }
-			50%  { background-position: 100% 100%; }
-			100% { background-position: 0% 0%; }
-		}
+		<style>
+			@keyframes magic-shine-border-spin {
+				0% {
+					background-position: 0% 0%;
+				}
+				50% {
+					background-position: 100% 100%;
+				}
+				100% {
+					background-position: 0% 0%;
+				}
+			}
 
-		.magic-shine-border {
-			animation: magic-shine-border-spin var(--shine-border-duration, 14s) linear infinite;
-		}
-	</style>
+			.magic-shine-border {
+				animation: magic-shine-border-spin var(--shine-border-duration, 14s) linear infinite;
+			}
+		</style>
 	</>
 }

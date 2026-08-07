@@ -6,7 +6,8 @@ import source from './retro-grid.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'retro-grid',
 	title: 'Retro Grid',
-	description: 'A perspective-scrolling grid background that creates a retro infinite-horizon effect.',
+	description:
+		'A perspective-scrolling grid background that creates a retro infinite-horizon effect.',
 	group: 'Backgrounds',
 	preview: Preview,
 	previewCode,

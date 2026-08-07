@@ -49,13 +49,9 @@ export function TypingAnimation({
 			return;
 		}
 		if (!el) return;
-		const stop = inView(
-			el,
-			() => {
-				isInView.value = true;
-			},
-			{ amount: 0.3 },
-		);
+		const stop = inView(el, () => {
+			isInView.value = true;
+		}, { amount: 0.3 });
 		return stop;
 	});
 
@@ -132,27 +128,24 @@ export function TypingAnimation({
 	});
 
 	// Derived display flags.
-	const currentWordGraphemes = track(() =>
-		splitGraphemes(wordsToAnimate.value[currentWordIndex.value] ?? ''),
+	const currentWordGraphemes = track(
+		() => splitGraphemes(wordsToAnimate.value[currentWordIndex.value] ?? ''),
 	);
 
 	// Animation is "complete" once the last word is fully typed and we're not looping.
 	const isComplete = track(
 		() =>
-			!loop &&
-			currentWordIndex.value === wordsToAnimate.value.length - 1 &&
-			currentCharIndex.value >= currentWordGraphemes.value.length &&
-			phase.value !== 'deleting',
+			!loop && currentWordIndex.value === wordsToAnimate.value.length - 1 &&
+				currentCharIndex.value >= currentWordGraphemes.value.length &&
+				phase.value !== 'deleting',
 	);
 
 	// Show cursor while still animating.
 	const shouldShowCursor = track(
 		() =>
-			showCursor &&
-			!isComplete.value &&
-			(hasMultipleWords.value ||
-				loop ||
-				currentCharIndex.value < currentWordGraphemes.value.length),
+			showCursor && !isComplete.value &&
+				(hasMultipleWords.value || loop ||
+					currentCharIndex.value < currentWordGraphemes.value.length),
 	);
 
 	function getCursorChar() {
@@ -162,23 +155,30 @@ export function TypingAnimation({
 	}
 
 	<>
-	<style>
-		@keyframes ta-blink-cursor {
-			0%, 100% { opacity: 1; }
-			50% { opacity: 0; }
-		}
-		.ta-blink { animation: ta-blink-cursor 1s step-start infinite; }
-	</style>
-	<span
-		ref={(el) => { nodeRef.value = el; }}
-		class={cn('leading-[1.25] tracking-[-0.02em]', className)}
-	>
-		{displayedText.value}
-		@if (shouldShowCursor.value) {
-			<span class={cn('inline-block', blinkCursor && 'ta-blink')}>
-				{getCursorChar()}
-			</span>
-		}
-	</span>
+		<style>
+			@keyframes ta-blink-cursor {
+				0%,
+				100% {
+					opacity: 1;
+				}
+				50% {
+					opacity: 0;
+				}
+			}
+			.ta-blink {
+				animation: ta-blink-cursor 1s step-start infinite;
+			}
+		</style>
+		<span
+			ref={(el) => {
+				nodeRef.value = el;
+			}}
+			class={cn('leading-[1.25] tracking-[-0.02em]', className)}
+		>
+			{displayedText.value}
+			@if (shouldShowCursor.value) {
+				<span class={cn('inline-block', blinkCursor && 'ta-blink')}>{getCursorChar()}</span>
+			}
+		</span>
 	</>
 }

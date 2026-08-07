@@ -1,5 +1,5 @@
 div:has(> [data-scope='progress'][data-part='root']) {
-    @apply mx-auto;
+	@apply mx-auto;
 }
 
 [data-scope='progress'][data-part='root'] {

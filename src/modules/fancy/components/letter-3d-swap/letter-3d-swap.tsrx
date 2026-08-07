@@ -75,7 +75,7 @@ function getStaggerDelay(
 		const r = Math.floor(Math.random() * total);
 		return Math.abs(r - index) * staggerDuration;
 	}
-	return Math.abs((staggerFrom as number) - index) * staggerDuration;
+	return Math.abs(staggerFrom as number - index) * staggerDuration;
 }
 
 // Individual CharBox sub-component (inlined — not a separate file).
@@ -96,23 +96,19 @@ function CharBox({
 	const second = getSecondFaceTransform(dir);
 
 	<>
-	<span
-		class="letter-3d-swap-char-box-item relative align-top"
-		style={`transform: ${outer}; transform-style: preserve-3d;`}
-	>
 		<span
-			class={cn('relative h-lh backface-hidden', frontFaceClass)}
-			style={`transform: ${front};`}
+			class="letter-3d-swap-char-box-item relative align-top"
+			style={`transform: ${outer}; transform-style: preserve-3d;`}
 		>
-			{char}
+			<span
+				class={cn('relative h-lh backface-hidden', frontFaceClass)}
+				style={`transform: ${front};`}
+			>{char}</span>
+			<span
+				class={cn('absolute top-0 left-0 h-lh backface-hidden', secondFaceClass)}
+				style={`transform: ${second};`}
+			>{char}</span>
 		</span>
-		<span
-			class={cn('absolute top-0 left-0 h-lh backface-hidden', secondFaceClass)}
-			style={`transform: ${second};`}
-		>
-			{char}
-		</span>
-	</span>
 	</>
 }
 
@@ -132,18 +128,13 @@ export function Letter3DSwap({
 	const tokens = track(() => segmentText(text ?? ''));
 
 	// Compute per-token character arrays (only for text tokens).
-	const tokenChars = track(() =>
-		tokens.value.map((tok) =>
-			tok.kind === 'text' ? splitGraphemes(tok.value) : null,
-		),
+	const tokenChars = track(
+		() => tokens.value.map((tok) => tok.kind === 'text' ? splitGraphemes(tok.value) : null),
 	);
 
 	// Total grapheme count for stagger index calculation.
-	const totalChars = track(() =>
-		tokenChars.value.reduce(
-			(sum, chars) => sum + (chars ? chars.length : 0),
-			0,
-		),
+	const totalChars = track(
+		() => tokenChars.value.reduce((sum, chars) => sum + (chars ? chars.length : 0), 0),
 	);
 
 	const rotationTransform = track(() => getRotationTransform(rotateDirection));
@@ -159,21 +150,20 @@ export function Letter3DSwap({
 
 		const items = root.querySelectorAll('.letter-3d-swap-char-box-item');
 		const n = totalChars.value;
-		const delays = Array.from({ length: n }, (_, i) =>
-			getStaggerDelay(i, n, staggerFrom, staggerDuration),
+		const delays = Array.from(
+			{ length: n },
+			(_, i) => getStaggerDelay(i, n, staggerFrom, staggerDuration),
 		);
 
 		// motion's NodeList overload doesn't accept a per-index delay fn, so fire
 		// individual animations and wrap each thenable in a real Promise.
-		const wait = (controls: any): Promise<void> =>
-			new Promise((resolve) => controls.then(resolve));
+		const wait = (controls: any): Promise<void> => new Promise((resolve) => controls.then(resolve));
 
-		const animations = Array.from(items).map((el, i) =>
-			animate(
-				el as HTMLElement,
-				{ transform: rotationTransform.value },
-				{ ...transition, delay: delays[i] },
-			),
+		const animations = Array.from(items).map(
+			(el, i) => animate(el as HTMLElement, { transform: rotationTransform.value }, {
+				...transition,
+				delay: delays[i],
+			}),
 		);
 		await Promise.all(animations.map(wait));
 
@@ -190,33 +180,33 @@ export function Letter3DSwap({
 	};
 
 	<>
-	<p
-		ref={(el) => {
-			scope.value = el;
-		}}
-		class={cn('relative flex flex-wrap', mainClass, className)}
-		onMouseEnter={handleHoverStart}
-		onMouseLeave={handleHoverEnd}
-		{...props}
-	>
-		<span class="sr-only">{text}</span>
+		<p
+			ref={(el) => {
+				scope.value = el;
+			}}
+			class={cn('relative flex flex-wrap', mainClass, className)}
+			onMouseEnter={handleHoverStart}
+			onMouseLeave={handleHoverEnd}
+			{...props}
+		>
+			<span class="sr-only">{text}</span>
 
-		@for (const tok of tokens.value; index ti) {
-			@if (tok.kind === 'whitespace') {
-				<span class="whitespace-pre">{tok.value}</span>
-			} @else {
-				<span class="inline-flex">
-					@for (const char of (tokenChars.value[ti] ?? []); index ci) {
-						<CharBox
-							char={char}
-							dir={rotateDirection}
-							frontFaceClass={frontFaceClass}
-							secondFaceClass={secondFaceClass}
-						/>
-					}
-				</span>
+			@for (const tok of tokens.value; index ti) {
+				@if (tok.kind === 'whitespace') {
+					<span class="whitespace-pre">{tok.value}</span>
+				} @else {
+					<span class="inline-flex">
+						@for (const char of tokenChars.value[ti] ?? []; index ci) {
+							<CharBox
+								char={char}
+								dir={rotateDirection}
+								frontFaceClass={frontFaceClass}
+								secondFaceClass={secondFaceClass}
+							/>
+						}
+					</span>
+				}
 			}
-		}
-	</p>
+		</p>
 	</>
 }

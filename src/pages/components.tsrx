@@ -3,8 +3,8 @@ import { Components } from '@/Components.tsrx';
 
 export function ComponentsPage() @{
 	<>
-	<Layout>
-		<Components />
-	</Layout>
+		<Layout>
+			<Components />
+		</Layout>
 	</>
 }

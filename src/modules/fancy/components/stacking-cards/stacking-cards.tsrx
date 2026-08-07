@@ -100,15 +100,30 @@ export function StackingCards({
 	const totalCards = track(() => (Array.isArray(items) ? items.length : 0));
 
 	<>
-	<div
-		ref={(el) => { root.value = el; }}
-		class={cn(scrollable ? 'overflow-y-auto' : '', className)}
-		style={styleAttribute}
-		{...rest}
-	>
-		@if (scrollable) {
-			<div class="relative">
-				@for (const item of (items ?? []); index i) {
+		<div
+			ref={(el) => {
+				root.value = el;
+			}}
+			class={cn(scrollable ? 'overflow-y-auto' : '', className)}
+			style={styleAttribute}
+			{...rest}
+		>
+			@if (scrollable) {
+				<div class="relative">
+					@for (const item of items ?? []; index i) {
+						<StackingCardItem
+							index={item.index ?? i}
+							topPosition={item.topPosition}
+							class={item.class}
+							scrollProgress={scrollYProgress.value}
+							totalCards={totalCards.value}
+							scaleMultiplier={scaleMultiplier}
+						>{item.children}</StackingCardItem>
+					}
+					<div aria-hidden="true" style={`height: ${(totalCards.value) * 200}px;`} />
+				</div>
+			} @else {
+				@for (const item of items ?? []; index i) {
 					<StackingCardItem
 						index={item.index ?? i}
 						topPosition={item.topPosition}
@@ -116,27 +131,10 @@ export function StackingCards({
 						scrollProgress={scrollYProgress.value}
 						totalCards={totalCards.value}
 						scaleMultiplier={scaleMultiplier}
-					>
-						{item.children}
-					</StackingCardItem>
+					>{item.children}</StackingCardItem>
 				}
-				<div aria-hidden="true" style={`height: ${(totalCards.value) * 200}px;`} />
-			</div>
-		} @else {
-			@for (const item of (items ?? []); index i) {
-				<StackingCardItem
-					index={item.index ?? i}
-					topPosition={item.topPosition}
-					class={item.class}
-					scrollProgress={scrollYProgress.value}
-					totalCards={totalCards.value}
-					scaleMultiplier={scaleMultiplier}
-				>
-					{item.children}
-				</StackingCardItem>
 			}
-		}
-	</div>
+		</div>
 	</>
 }
 
@@ -153,18 +151,14 @@ export function StackingCardItem({
 	...rest
 }: any) @{
 	const top = track(() => topPosition ?? `${5 + index * 3}%`);
-	const scale = track(() =>
-		computeCardScale(scrollProgress, index, totalCards, scaleMultiplier),
-	);
+	const scale = track(() => computeCardScale(scrollProgress, index, totalCards, scaleMultiplier));
 
 	<>
-	<div class={cn('sticky top-0', className)} {...rest}>
-		<div
-			class="relative origin-top"
-			style={`top: ${top.value}; transform: scale(${scale.value}); transform-origin: top center;`}
-		>
-			{children}
+		<div class={cn('sticky top-0', className)} {...rest}>
+			<div
+				class="relative origin-top"
+				style={`top: ${top.value}; transform: scale(${scale.value}); transform-origin: top center;`}
+			>{children}</div>
 		</div>
-	</div>
 	</>
 }

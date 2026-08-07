@@ -6,7 +6,8 @@ import source from './rainbow-button.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'rainbow-button',
 	title: 'Rainbow Button',
-	description: 'A button with an animated rainbow gradient border and glow, driven entirely by CSS.',
+	description:
+		'A button with an animated rainbow gradient border and glow, driven entirely by CSS.',
 	group: 'Buttons',
 	preview: Preview,
 	previewCode,

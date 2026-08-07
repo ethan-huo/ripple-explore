@@ -73,15 +73,11 @@ export function WordsStagger({
 			onStart?.();
 			// Snap to hidden first so there's no flash of the rest state before entry.
 			animate(wordEls, { opacity: 0, y: 10, filter: 'blur(10px)' }, { duration: 0 });
-			animate(
-				wordEls,
-				{ opacity: [0, 1], y: [10, 0], filter: ['blur(10px)', 'blur(0px)'] },
-				{
-					delay: stagger(safeStagger, { from: 'first', startDelay: safeDelay } as any),
-					duration: safeSpeed,
-					ease: 'easeOut',
-				},
-			).then(() => onComplete?.());
+			animate(wordEls, { opacity: [0, 1], y: [10, 0], filter: ['blur(10px)', 'blur(0px)'] }, {
+				delay: stagger(safeStagger, { from: 'first', startDelay: safeDelay } as any),
+				duration: safeSpeed,
+				ease: 'easeOut',
+			}).then(() => onComplete?.());
 		} else if (!active) {
 			// Snap back to hidden so a subsequent trigger re-animates from scratch.
 			animate(wordEls, { opacity: 0, y: 10, filter: 'blur(10px)' }, { duration: 0 });
@@ -91,26 +87,26 @@ export function WordsStagger({
 	});
 
 	<>
-	<{Tag}
-		ref={(el: HTMLElement | null) => {
-			root.value = el;
-			if (triggerOnView) inView.ref(el);
-		}}
-		class={cn('whitespace-nowrap', className)}
-		{...rest}
-	>
-		{/* Accessible plain-text for screen readers */}
-		<span class="sr-only">{text}</span>
+		<{Tag}
+			ref={(el: HTMLElement | null) => {
+				root.value = el;
+				if (triggerOnView) inView.ref(el);
+			}}
+			class={cn('whitespace-nowrap', className)}
+			{...rest}
+		>
+			{/* Accessible plain-text for screen readers */}
+			<span class="sr-only">{text}</span>
 
-		<span aria-hidden="true">
-			@for (const token of tokens.value; ) {
-				@if (token.kind === 'word') {
-					<span class="words-stagger-word inline-block">{token.content}</span>
-				} @else {
-					<span class="whitespace-pre-wrap">{token.value}</span>
+			<span aria-hidden="true">
+				@for (const token of tokens.value) {
+					@if (token.kind === 'word') {
+						<span class="words-stagger-word inline-block">{token.content}</span>
+					} @else {
+						<span class="whitespace-pre-wrap">{token.value}</span>
+					}
 				}
-			}
-		</span>
-	</{Tag}>
+			</span>
+		</{Tag}>
 	</>
 }

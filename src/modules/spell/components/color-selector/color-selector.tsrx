@@ -67,33 +67,37 @@ export function ColorSelector({
 	});
 
 	<>
-	<div
-		data-slot="spell-color-selector"
-		role="radiogroup"
-		class={cn('flex gap-2', className)}
-		{...props}
-	>
-		@if (name) {
-			<input type="hidden" name={name} value={selectedColor.value ?? ''} />
-		}
+		<div
+			data-slot="spell-color-selector"
+			role="radiogroup"
+			class={cn('flex gap-2', className)}
+			{...props}
+		>
+			@if (name) {
+				<input type="hidden" name={name} value={selectedColor.value ?? ''} />
+			}
 
-		@for (const color of colorList) {
-			<button
-				type="button"
-				role="radio"
-				class={cn(
-					'cursor-pointer rounded-full border border-transparent transition-transform duration-200',
-					'focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
-					'active:scale-90 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
-					selectedColor.value === color ? 'ring-2 ring-offset-2' : '',
-					sizeClass.value,
-				)}
-				style={`background-color: ${getColorValue(color)};${selectedColor.value === color ? ` box-shadow: inset 0 0 0 2px var(--background), 0 0 0 2px ${getColorValue(color)};` : ''}`}
-				aria-label={`Select ${color} color`}
-				aria-checked={selectedColor.value === color}
-				onclick={() => selectColor(color)}
-			/>
-		}
-	</div>
+			@for (const color of colorList) {
+				<button
+					type="button"
+					role="radio"
+					class={cn(
+						'cursor-pointer rounded-full border border-transparent transition-transform duration-200',
+						'focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+						'active:scale-90 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
+						selectedColor.value === color ? 'ring-2 ring-offset-2' : '',
+						sizeClass.value,
+					)}
+					style={`background-color: ${getColorValue(color)};${
+						selectedColor.value === color
+							? ` box-shadow: inset 0 0 0 2px var(--background), 0 0 0 2px ${getColorValue(color)};`
+							: ''
+					}`}
+					aria-label={`Select ${color} color`}
+					aria-checked={selectedColor.value === color}
+					onclick={() => selectColor(color)}
+				/>
+			}
+		</div>
 	</>
 }

@@ -2,9 +2,7 @@
 // Pure functions — no framework coupling — shared by the text-animation ports
 // (scramble, letter-swap, blur-reveal, vertical-cut-reveal, …).
 
-export type TextToken =
-	| { kind: 'text'; value: string }
-	| { kind: 'whitespace'; value: string };
+export type TextToken = { kind: 'text'; value: string } | { kind: 'whitespace'; value: string };
 
 function createSegmenter(granularity: Intl.SegmenterOptions['granularity']) {
 	if (typeof Intl === 'undefined' || !('Segmenter' in Intl)) {
@@ -34,7 +32,7 @@ export function segmentText(value: string): TextToken[] {
 		return (value.match(/\S+|\s+/g) ?? []).map((segment) =>
 			/^\s+$/.test(segment)
 				? { kind: 'whitespace', value: segment }
-				: { kind: 'text', value: segment },
+				: { kind: 'text', value: segment }
 		);
 	}
 

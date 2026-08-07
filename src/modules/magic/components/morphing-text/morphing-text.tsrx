@@ -90,40 +90,44 @@ export function MorphingText({ texts, class: className }: any) @{
 	});
 
 	<>
-	<div
-		class={cn(
-			'relative mx-auto h-16 w-full max-w-3xl text-center font-sans text-[40pt] font-bold leading-none [filter:url(#morphing-text-threshold)_blur(0.6px)] md:h-24 lg:text-[6rem]',
-			className,
-		)}
-	>
-		<span
-			class="absolute inset-x-0 top-0 m-auto inline-block w-full"
-			ref={(el) => { text1Node.value = el; }}
-		/>
-		<span
-			class="absolute inset-x-0 top-0 m-auto inline-block w-full"
-			ref={(el) => { text2Node.value = el; }}
-		/>
-
-		{/* SVG filter must be in the DOM for `filter: url(#...)` to resolve.
-		    Fixed + zero-size so it contributes no layout. A stable id is used
-		    to avoid conflicts when multiple instances are on the same page. */}
-		<svg
-			id="morphing-text-filters"
-			class="fixed h-0 w-0"
-			aria-hidden="true"
-			preserveAspectRatio="xMidYMid slice"
+		<div
+			class={cn(
+				'relative mx-auto h-16 w-full max-w-3xl text-center font-sans text-[40pt] font-bold leading-none [filter:url(#morphing-text-threshold)_blur(0.6px)] md:h-24 lg:text-[6rem]',
+				className,
+			)}
 		>
-			<defs>
-				<filter id="morphing-text-threshold">
-					<feColorMatrix
-						in="SourceGraphic"
-						type="matrix"
-						values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"
-					/>
-				</filter>
-			</defs>
-		</svg>
-	</div>
+			<span
+				class="absolute inset-x-0 top-0 m-auto inline-block w-full"
+				ref={(el) => {
+					text1Node.value = el;
+				}}
+			/>
+			<span
+				class="absolute inset-x-0 top-0 m-auto inline-block w-full"
+				ref={(el) => {
+					text2Node.value = el;
+				}}
+			/>
+
+			{/* SVG filter must be in the DOM for `filter: url(#...)` to resolve.
+    Fixed + zero-size so it contributes no layout. A stable id is used
+    to avoid conflicts when multiple instances are on the same page. */}
+			<svg
+				id="morphing-text-filters"
+				class="fixed h-0 w-0"
+				aria-hidden="true"
+				preserveAspectRatio="xMidYMid slice"
+			>
+				<defs>
+					<filter id="morphing-text-threshold">
+						<feColorMatrix
+							in="SourceGraphic"
+							type="matrix"
+							values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"
+						/>
+					</filter>
+				</defs>
+			</svg>
+		</div>
 	</>
 }

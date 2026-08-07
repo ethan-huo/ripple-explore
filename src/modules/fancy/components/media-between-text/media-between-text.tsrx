@@ -85,50 +85,50 @@ export function MediaBetweenText({
 	});
 
 	<>
-	<div
-		ref={(el) => {
-			containerNode.value = el;
-		}}
-		class={cn('flex items-center', className)}
-		onMouseEnter={() => {
-			if (triggerType === 'hover') isHovered.value = true;
-		}}
-		onMouseLeave={() => {
-			if (triggerType === 'hover') isHovered.value = false;
-		}}
-		{...props}
-	>
-		<span class={cn(leftTextClass)}>{firstText}</span>
-
-		{/* width starts at 0; animated to natural width via effect */}
 		<div
 			ref={(el) => {
-				mediaNode.value = el;
+				containerNode.value = el;
 			}}
-			class={cn('overflow-hidden', mediaContainerClass)}
-			style="width: 0px;"
+			class={cn('flex items-center', className)}
+			onMouseEnter={() => {
+				if (triggerType === 'hover') isHovered.value = true;
+			}}
+			onMouseLeave={() => {
+				if (triggerType === 'hover') isHovered.value = false;
+			}}
+			{...props}
 		>
-			@if (mediaType === 'video') {
-				<video
-					class="h-full w-full object-cover"
-					autoPlay={autoPlay}
-					loop={loop}
-					muted={muted}
-					playsInline={playsInline}
-					poster={fallbackUrl}
-				>
-					<source src={mediaUrl} type="video/mp4" />
-				</video>
-			} @else {
-				<img
-					src={mediaUrl}
-					alt={alt || `${firstText} ${secondText}`}
-					class="h-full w-full object-cover"
-				/>
-			}
-		</div>
+			<span class={cn(leftTextClass)}>{firstText}</span>
 
-		<span class={cn(rightTextClass)}>{secondText}</span>
-	</div>
+			{/* width starts at 0; animated to natural width via effect */}
+			<div
+				ref={(el) => {
+					mediaNode.value = el;
+				}}
+				class={cn('overflow-hidden', mediaContainerClass)}
+				style="width: 0px;"
+			>
+				@if (mediaType === 'video') {
+					<video
+						class="h-full w-full object-cover"
+						autoPlay={autoPlay}
+						loop={loop}
+						muted={muted}
+						playsInline={playsInline}
+						poster={fallbackUrl}
+					>
+						<source src={mediaUrl} type="video/mp4" />
+					</video>
+				} @else {
+					<img
+						src={mediaUrl}
+						alt={alt || `${firstText} ${secondText}`}
+						class="h-full w-full object-cover"
+					/>
+				}
+			</div>
+
+			<span class={cn(rightTextClass)}>{secondText}</span>
+		</div>
 	</>
 }

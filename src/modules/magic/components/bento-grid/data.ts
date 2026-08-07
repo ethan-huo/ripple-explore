@@ -6,8 +6,7 @@ import source from './bento-grid.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'bento-grid',
 	title: 'Bento Grid',
-	description:
-		'A responsive bento-style grid with hover-animated cards that reveal a CTA link.',
+	description: 'A responsive bento-style grid with hover-animated cards that reveal a CTA link.',
 	group: 'Cards',
 	preview: Preview,
 	previewCode,
@@ -23,7 +22,12 @@ export const data: ComponentEntry = {
 			required: true,
 			description: 'Zero-arg render function for the card background area.',
 		},
-		{ name: 'Icon', type: 'Component', required: true, description: 'Icon component rendered in the card body.' },
+		{
+			name: 'Icon',
+			type: 'Component',
+			required: true,
+			description: 'Icon component rendered in the card body.',
+		},
 		{ name: 'iconClass', type: 'string', default: '""', description: 'Extra classes on the icon.' },
 		{ name: 'description', type: 'string', required: true, description: 'Card body text.' },
 		{ name: 'href', type: 'string', required: true, description: 'CTA link destination.' },

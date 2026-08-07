@@ -22,7 +22,8 @@ export function VideoText({
 	// Build the SVG mask string as a derived so it reacts to prop changes.
 	// Uses `vw` units so text scales with viewport width (same as original).
 	const svgMask = track(() => {
-		const responsiveFontSize = typeof fontSize === 'number' ? `${fontSize}vw` : fontSize;
+		const responsiveFontSize =
+			typeof fontSize === 'number' ? `${fontSize}vw` : fontSize;
 		return `<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'><text x='50%' y='50%' font-size='${responsiveFontSize}' font-weight='${fontWeight}' text-anchor='${textAnchor}' dominant-baseline='${dominantBaseline}' font-family='${fontFamily}'>${content}</text></svg>`;
 	});
 
@@ -59,26 +60,23 @@ export function VideoText({
 	});
 
 	<>
-	<div class={cn('relative size-full', className)}>
-		<div
-			class="absolute inset-0 flex items-center justify-center"
-			style={maskStyle.value}
-		>
-			<video
-				class="h-full w-full object-cover"
-				autoplay={autoPlay}
-				muted={muted}
-				loop={loop}
-				preload={preload}
-				playsinline
-			>
-				<source src={src} />
-				Your browser does not support the video tag.
-			</video>
-		</div>
+		<div class={cn('relative size-full', className)}>
+			<div class="absolute inset-0 flex items-center justify-center" style={maskStyle.value}>
+				<video
+					class="h-full w-full object-cover"
+					autoplay={autoPlay}
+					muted={muted}
+					loop={loop}
+					preload={preload}
+					playsinline
+				>
+					<source src={src} />
+					Your browser does not support the video tag.
+				</video>
+			</div>
 
-		{/* Accessibility: visible text is replaced by mask — keep for SEO/screen readers */}
-		<span class="sr-only">{content}</span>
-	</div>
+			{/* Accessibility: visible text is replaced by mask — keep for SEO/screen readers */}
+			<span class="sr-only">{content}</span>
+		</div>
 	</>
 }

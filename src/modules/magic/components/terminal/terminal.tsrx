@@ -35,12 +35,7 @@ export function createTerminalSequence(): TerminalSequence {
 // Renders a macOS-style terminal window. When `sequence` is provided it starts
 // the sequence once the container enters the viewport (or immediately when
 // `startOnView` is false).
-export function Terminal({
-	children,
-	class: className,
-	sequence,
-	startOnView = true,
-}: any) @{
+export function Terminal({ children, class: className, sequence, startOnView = true }: any) @{
 	let containerNode = track<HTMLElement | null>(null);
 
 	effect(() => {
@@ -54,34 +49,32 @@ export function Terminal({
 
 		// Only start the sequence once the terminal scrolls 30% into view.
 		// Uses the same 0.3 threshold as the Svelte IntersectionObserver source.
-		return inView(
-			el,
-			() => {
-				sequence.sequenceStarted.value = true;
-			},
-			{ amount: 0.3 },
-		) as unknown as () => void;
+		return inView(el, () => {
+			sequence.sequenceStarted.value = true;
+		}, { amount: 0.3 }) as unknown as () => void;
 	});
 
 	<>
-	<div
-		ref={(el) => { containerNode.value = el; }}
-		class={cn(
-			'border-border bg-background z-0 h-full max-h-[400px] w-full max-w-lg rounded-xl border',
-			className,
-		)}
-	>
-		<div class="border-border flex flex-col gap-y-2 border-b p-4">
-			<div class="flex flex-row gap-x-2">
-				<div class="h-2 w-2 rounded-full bg-red-500" />
-				<div class="h-2 w-2 rounded-full bg-yellow-500" />
-				<div class="h-2 w-2 rounded-full bg-green-500" />
+		<div
+			ref={(el) => {
+				containerNode.value = el;
+			}}
+			class={cn(
+				'border-border bg-background z-0 h-full max-h-[400px] w-full max-w-lg rounded-xl border',
+				className,
+			)}
+		>
+			<div class="border-border flex flex-col gap-y-2 border-b p-4">
+				<div class="flex flex-row gap-x-2">
+					<div class="h-2 w-2 rounded-full bg-red-500" />
+					<div class="h-2 w-2 rounded-full bg-yellow-500" />
+					<div class="h-2 w-2 rounded-full bg-green-500" />
+				</div>
 			</div>
+			<pre class="p-4">
+				<code class="grid gap-y-1 overflow-auto">{children}</code>
+			</pre>
 		</div>
-		<pre class="p-4">
-			<code class="grid gap-y-1 overflow-auto">{children}</code>
-		</pre>
-	</div>
 	</>
 }
 
@@ -114,11 +107,9 @@ export function AnimatedSpan({
 
 		if (!sequence && startOnView) {
 			// IntersectionObserver managed inside effect (SSR-safe).
-			return inView(
-				el,
-				() => { isInView.value = true; },
-				{ amount: 0.3 },
-			) as unknown as () => void;
+			return inView(el, () => {
+				isInView.value = true;
+			}, { amount: 0.3 }) as unknown as () => void;
 		}
 
 		if (!sequence && !startOnView) {
@@ -143,16 +134,14 @@ export function AnimatedSpan({
 
 		if (shouldAnimate.value) {
 			const delaySeconds = sequence ? 0 : delay / 1000;
-			animate(
-				el,
-				{ opacity: [0, 1], y: [-5, 0] },
-				{ duration: 0.3, delay: delaySeconds },
-			).then(() => {
-				// Notify Terminal that this item finished so the next one starts.
-				if (sequence && itemIndex !== undefined) {
-					sequence.completeItem(itemIndex);
-				}
-			});
+			animate(el, { opacity: [0, 1], y: [-5, 0] }, { duration: 0.3, delay: delaySeconds }).then(
+				() => {
+					// Notify Terminal that this item finished so the next one starts.
+					if (sequence && itemIndex !== undefined) {
+						sequence.completeItem(itemIndex);
+					}
+				},
+			);
 		} else {
 			// Hold at initial state until the sequence reaches this item.
 			animate(el, { opacity: 0, y: -5 }, { duration: 0 });
@@ -160,14 +149,18 @@ export function AnimatedSpan({
 	});
 
 	<>
-	<div ref={(el) => { containerNode.value = el; }}>
 		<div
-			ref={(el) => { innerNode.value = el; }}
-			class={cn('grid text-sm font-normal tracking-tight', className)}
+			ref={(el) => {
+				containerNode.value = el;
+			}}
 		>
-			{children}
+			<div
+				ref={(el) => {
+					innerNode.value = el;
+				}}
+				class={cn('grid text-sm font-normal tracking-tight', className)}
+			>{children}</div>
 		</div>
-	</div>
 	</>
 }
 
@@ -193,11 +186,9 @@ export function TypingAnimation({
 		const el = containerNode.value;
 		if (!el || sequence || !startOnView) return;
 
-		return inView(
-			el,
-			() => { isInView.value = true; },
-			{ amount: 0.3 },
-		) as unknown as () => void;
+		return inView(el, () => {
+			isInView.value = true;
+		}, { amount: 0.3 }) as unknown as () => void;
 	});
 
 	// Trigger `started` when conditions are met.
@@ -212,13 +203,17 @@ export function TypingAnimation({
 		}
 
 		if (!startOnView) {
-			const t = setTimeout(() => { started.value = true; }, delay);
+			const t = setTimeout(() => {
+				started.value = true;
+			}, delay);
 			return () => clearTimeout(t);
 		}
 
 		if (!isInView.value) return;
 
-		const t = setTimeout(() => { started.value = true; }, delay);
+		const t = setTimeout(() => {
+			started.value = true;
+		}, delay);
 		return () => clearTimeout(t);
 	});
 
@@ -244,10 +239,12 @@ export function TypingAnimation({
 	});
 
 	<>
-	<div ref={(el) => { containerNode.value = el; }}>
-		<span class={cn('text-sm font-normal tracking-tight', className)}>
-			{displayedText.value}
-		</span>
-	</div>
+		<div
+			ref={(el) => {
+				containerNode.value = el;
+			}}
+		>
+			<span class={cn('text-sm font-normal tracking-tight', className)}>{displayedText.value}</span>
+		</div>
 	</>
 }

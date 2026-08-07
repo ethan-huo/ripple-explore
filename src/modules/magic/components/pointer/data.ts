@@ -12,7 +12,15 @@ export const data: ComponentEntry = {
 	previewCode,
 	source: [{ filename: 'pointer.tsrx', code: source, lang: 'tsx' }],
 	props: [
-		{ name: 'children', type: 'Children', description: 'Custom cursor content. Defaults to an arrow SVG.' },
-		{ name: 'class', type: 'string', description: 'Extra classes applied to the default SVG cursor.' },
+		{
+			name: 'children',
+			type: 'Children',
+			description: 'Custom cursor content. Defaults to an arrow SVG.',
+		},
+		{
+			name: 'class',
+			type: 'string',
+			description: 'Extra classes applied to the default SVG cursor.',
+		},
 	],
 };

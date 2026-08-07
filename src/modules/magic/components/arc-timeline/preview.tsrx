@@ -34,11 +34,11 @@ const demoData = [
 
 export function Preview() @{
 	<>
-	<div class="relative w-full overflow-hidden rounded-xl border border-border bg-card">
-		<div class="flex flex-col items-center py-6">
-			<p class="mb-2 text-xs text-muted-foreground">Click a line to navigate</p>
-			<ArcTimeline data={demoData} defaultActiveStep={{ time: '2022', stepIndex: 0 }} />
+		<div class="relative w-full overflow-hidden rounded-xl border border-border bg-card">
+			<div class="flex flex-col items-center py-6">
+				<p class="mb-2 text-xs text-muted-foreground">Click a line to navigate</p>
+				<ArcTimeline data={demoData} defaultActiveStep={{ time: '2022', stepIndex: 0 }} />
+			</div>
 		</div>
-	</div>
 	</>
 }

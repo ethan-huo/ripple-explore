@@ -113,7 +113,6 @@
 	@apply border-0 border-t border-border;
 }
 
-
 /* Swatch Group */
 [data-scope='color-picker'][data-part='swatch-group'] {
 	@apply flex items-center flex-wrap gap-2;

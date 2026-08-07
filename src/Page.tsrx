@@ -4,14 +4,14 @@ import { HomeModules } from './components/home-modules.tsrx';
 
 export function Page() @{
 	<>
-	<head>
-		<title>ZagRipple — Components &amp; animations for Ripple TS</title>
-	</head>
+		<head>
+			<title>ZagRipple — Components &amp; animations for Ripple TS</title>
+		</head>
 
-	<Navigation noSearch />
-	<main>
-		<HeroSection />
-		<HomeModules />
-	</main>
+		<Navigation noSearch />
+		<main>
+			<HeroSection />
+			<HomeModules />
+		</main>
 	</>
 }

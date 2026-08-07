@@ -39,7 +39,8 @@ export const data: ComponentEntry = {
 			name: 'children',
 			type: '(ctx: TreeCtx) => JSX.Element',
 			required: true,
-			description: 'Render-prop that receives the tree context; compose Folder/File/CollapseButton inside.',
+			description:
+				'Render-prop that receives the tree context; compose Folder/File/CollapseButton inside.',
 		},
 	],
 };

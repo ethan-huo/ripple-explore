@@ -13,9 +13,23 @@ export const data: ComponentEntry = {
 	source: [{ filename: 'ripple-button.tsrx', code: source, lang: 'tsx' }],
 	props: [
 		{ name: 'children', type: 'ReactNode', required: true },
-		{ name: 'rippleColor', type: 'string', default: '"#ffffff"', description: 'Color of the ripple circle.' },
-		{ name: 'duration', type: 'string', default: '"600ms"', description: 'CSS duration string for the ripple animation.' },
-		{ name: 'onClick', type: '(e: MouseEvent) => void', description: 'Click handler forwarded after the ripple is created.' },
+		{
+			name: 'rippleColor',
+			type: 'string',
+			default: '"#ffffff"',
+			description: 'Color of the ripple circle.',
+		},
+		{
+			name: 'duration',
+			type: 'string',
+			default: '"600ms"',
+			description: 'CSS duration string for the ripple animation.',
+		},
+		{
+			name: 'onClick',
+			type: '(e: MouseEvent) => void',
+			description: 'Click handler forwarded after the ripple is created.',
+		},
 		{ name: 'class', type: 'string' },
 	],
 };

@@ -37,15 +37,13 @@ export function WordRotate({ words, duration = 2500, class: className }: any) @{
 	});
 
 	<>
-	<div class="overflow-hidden py-2">
-		<h1
-			ref={(el) => {
-				node.value = el;
-			}}
-			class={cn('inline-block', className)}
-		>
-			{words[index.value]}
-		</h1>
-	</div>
+		<div class="overflow-hidden py-2">
+			<h1
+				ref={(el) => {
+					node.value = el;
+				}}
+				class={cn('inline-block', className)}
+			>{words[index.value]}</h1>
+		</div>
 	</>
 }

@@ -70,21 +70,22 @@ export function MotionGrid({
 		return () => clearInterval(id);
 	});
 
-	const gridStyle = `display: grid; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); grid-auto-rows: 1fr;${style ? ' ' + style : ''}`;
+	const gridStyle = `display: grid; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); grid-auto-rows: 1fr;${
+		style ? ' ' + style : ''
+	}`;
 
 	<>
-	<div
-		class={className}
-		style={gridStyle}
-		data-animate={shouldAnimate}
-		{...rest}
-	>
-		@if (renderCells) {
-			{renderCells({ frameIndex, cols, rows, frames, transitionDuration: duration / 1000 })}
-		} @else {
-			{children}
-		}
-	</div>
+		<div class={className} style={gridStyle} data-animate={shouldAnimate} {...rest}>
+			@if (renderCells) {
+				{
+					renderCells({ frameIndex, cols, rows, frames, transitionDuration: duration / 1000 });
+				}
+			} @else {
+				{
+					children;
+				}
+			}
+		</div>
 	</>
 }
 
@@ -115,7 +116,8 @@ export function MotionGridCells({
 
 	// Derive the active set from the current frame.
 	const active = track(() => {
-		const fi = typeof frameIndex === 'object' ? frameIndex.value : frameIndex;
+		const fi =
+			typeof frameIndex === 'object' ? frameIndex.value : frameIndex;
 		const frameData: FrameDot[] = frames[fi] ?? [];
 		return new Set<number>(frameData.map(([x, y]) => y * cols + x));
 	});
@@ -164,20 +166,22 @@ export function MotionGridCells({
 		const merged = { ...base, ...variant };
 		const entries = Object.entries(merged);
 		if (entries.length === 0) return undefined;
-		return entries.map(([k, v]) => `${k.replace(/([A-Z])/g, (m) => `-${m.toLowerCase()}`)}: ${v}`).join('; ');
+		return entries.map(
+			([k, v]) => `${k.replace(/([A-Z])/g, (m) => `-${m.toLowerCase()}`)}: ${v}`,
+		).join('; ');
 	}
 
 	<>
-	@for (const _ of Array.from({ length: totalCells }); index i) {
-		<div
-			ref={(el) => {
-				if (el) cellNodes.set(i, el as HTMLElement);
-				else cellNodes.delete(i);
-			}}
-			class={cellClass(i)}
-			style={cellStyleStr(i)}
-			data-active={active.value.has(i)}
-		/>
-	}
+		@for (const _ of Array.from({ length: totalCells }); index i) {
+			<div
+				ref={(el) => {
+					if (el) cellNodes.set(i, el as HTMLElement);
+					else cellNodes.delete(i);
+				}}
+				class={cellClass(i)}
+				style={cellStyleStr(i)}
+				data-active={active.value.has(i)}
+			/>
+		}
 	</>
 }

@@ -13,8 +13,18 @@ export const data: ComponentEntry = {
 	previewCode,
 	source: [{ filename: 'sparkles-text.tsrx', code: source, lang: 'tsx' }],
 	props: [
-		{ name: 'children', type: 'Component', required: true, description: 'Text or elements to sparkle.' },
-		{ name: 'sparklesCount', type: 'number', default: '10', description: 'Number of sparkle particles.' },
+		{
+			name: 'children',
+			type: 'Component',
+			required: true,
+			description: 'Text or elements to sparkle.',
+		},
+		{
+			name: 'sparklesCount',
+			type: 'number',
+			default: '10',
+			description: 'Number of sparkle particles.',
+		},
 		{
 			name: 'colors',
 			type: '{ first: string; second: string }',

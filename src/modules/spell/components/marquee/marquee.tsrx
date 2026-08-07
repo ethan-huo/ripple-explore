@@ -38,71 +38,119 @@ export function Marquee({
 	});
 
 	<>
-	<div
-		{...props}
-		class={cn('group flex w-full overflow-hidden', isVertical.value && 'flex-col', className)}
-		style={containerStyle.value}
-	>
 		<div
-			class={cn(
-				'spell-marquee__scroller',
-				isVertical.value
-					? 'spell-marquee__scroller--vertical'
-					: 'spell-marquee__scroller--horizontal',
-				`spell-marquee__scroller--${direction}`,
-				pauseOnHover && 'spell-marquee__scroller--pause-on-hover',
-			)}
-			style={`--spell-marquee-duration: ${safeDuration.value}s;`}
+			{...props}
+			class={cn('group flex w-full overflow-hidden', isVertical.value && 'flex-col', className)}
+			style={containerStyle.value}
 		>
 			<div
 				class={cn(
-					'spell-marquee__segment',
+					'spell-marquee__scroller',
 					isVertical.value
-						? 'spell-marquee__segment--vertical'
-						: 'spell-marquee__segment--horizontal',
+						? 'spell-marquee__scroller--vertical'
+						: 'spell-marquee__scroller--horizontal',
+					`spell-marquee__scroller--${direction}`,
+					pauseOnHover && 'spell-marquee__scroller--pause-on-hover',
 				)}
+				style={`--spell-marquee-duration: ${safeDuration.value}s;`}
 			>
-				{children}
-			</div>
-			<div
-				aria-hidden="true"
-				class={cn(
-					'spell-marquee__segment',
-					isVertical.value
-						? 'spell-marquee__segment--vertical'
-						: 'spell-marquee__segment--horizontal',
-				)}
-			>
-				{children}
+				<div
+					class={cn(
+						'spell-marquee__segment',
+						isVertical.value
+							? 'spell-marquee__segment--vertical'
+							: 'spell-marquee__segment--horizontal',
+					)}
+				>{children}</div>
+				<div
+					aria-hidden="true"
+					class={cn(
+						'spell-marquee__segment',
+						isVertical.value
+							? 'spell-marquee__segment--vertical'
+							: 'spell-marquee__segment--horizontal',
+					)}
+				>{children}</div>
 			</div>
 		</div>
-	</div>
 
-	<style>
-		@keyframes spell-marquee-scroll-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-		@keyframes spell-marquee-scroll-x-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-		@keyframes spell-marquee-scroll-y { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-		@keyframes spell-marquee-scroll-y-reverse { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+		<style>
+			@keyframes spell-marquee-scroll-x {
+				from {
+					transform: translateX(0);
+				}
+				to {
+					transform: translateX(-50%);
+				}
+			}
+			@keyframes spell-marquee-scroll-x-reverse {
+				from {
+					transform: translateX(-50%);
+				}
+				to {
+					transform: translateX(0);
+				}
+			}
+			@keyframes spell-marquee-scroll-y {
+				from {
+					transform: translateY(0);
+				}
+				to {
+					transform: translateY(-50%);
+				}
+			}
+			@keyframes spell-marquee-scroll-y-reverse {
+				from {
+					transform: translateY(-50%);
+				}
+				to {
+					transform: translateY(0);
+				}
+			}
 
-		.spell-marquee__scroller {
-			display: flex;
-			flex-shrink: 0;
-			width: max-content;
-			animation-duration: var(--spell-marquee-duration);
-			animation-timing-function: linear;
-			animation-iteration-count: infinite;
-			will-change: transform;
-		}
-		.spell-marquee__scroller--horizontal { flex-direction: row; }
-		.spell-marquee__scroller--vertical { flex-direction: column; height: max-content; }
-		.spell-marquee__scroller--left { animation-name: spell-marquee-scroll-x; }
-		.spell-marquee__scroller--right { animation-name: spell-marquee-scroll-x-reverse; }
-		.spell-marquee__scroller--up { animation-name: spell-marquee-scroll-y; }
-		.spell-marquee__scroller--down { animation-name: spell-marquee-scroll-y-reverse; }
-		.group:hover .spell-marquee__scroller--pause-on-hover { animation-play-state: paused; }
-		.spell-marquee__segment { display: flex; flex-shrink: 0; }
-		.spell-marquee__segment--horizontal { flex-direction: row; align-items: center; }
-		.spell-marquee__segment--vertical { flex-direction: column; width: 100%; }
-	</style>
+			.spell-marquee__scroller {
+				display: flex;
+				flex-shrink: 0;
+				width: max-content;
+				animation-duration: var(--spell-marquee-duration);
+				animation-timing-function: linear;
+				animation-iteration-count: infinite;
+				will-change: transform;
+			}
+			.spell-marquee__scroller--horizontal {
+				flex-direction: row;
+			}
+			.spell-marquee__scroller--vertical {
+				flex-direction: column;
+				height: max-content;
+			}
+			.spell-marquee__scroller--left {
+				animation-name: spell-marquee-scroll-x;
+			}
+			.spell-marquee__scroller--right {
+				animation-name: spell-marquee-scroll-x-reverse;
+			}
+			.spell-marquee__scroller--up {
+				animation-name: spell-marquee-scroll-y;
+			}
+			.spell-marquee__scroller--down {
+				animation-name: spell-marquee-scroll-y-reverse;
+			}
+			.group:hover .spell-marquee__scroller--pause-on-hover {
+				animation-play-state: paused;
+			}
+			.spell-marquee__segment {
+				display: flex;
+				flex-shrink: 0;
+			}
+			.spell-marquee__segment--horizontal {
+				flex-direction: row;
+				align-items: center;
+			}
+			.spell-marquee__segment--vertical {
+				flex-direction: column;
+				width: 100%;
+			}
+		</style>
 	</>
 }

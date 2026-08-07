@@ -51,9 +51,10 @@ for (const { path, expect } of routes) {
 	const ok = snap.mounted && !snap.overlay && hasExpected;
 	if (!ok) failures++;
 	console.log(
-		`${ok ? '✓' : '✗'} ${path.padEnd(30)} mounted=${snap.mounted} overlay=${snap.overlay} expect="${expect}"=${hasExpected}`,
+		`${ok ? '✓' : '✗'} ${path.padEnd(30)} mounted=${snap.mounted} overlay=${snap.overlay} expect="${expect}"=${hasExpected}`
 	);
-	if (!ok) console.log(`    title="${snap.title}" text="${snap.text.slice(0, 200).replace(/\n/g, ' ')}"`);
+	if (!ok)
+		console.log(`    title="${snap.title}" text="${snap.text.slice(0, 200).replace(/\n/g, ' ')}"`);
 }
 
 // Visual capture of a couple of animated pages.

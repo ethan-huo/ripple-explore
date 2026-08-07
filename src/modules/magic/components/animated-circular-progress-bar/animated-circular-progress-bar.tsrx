@@ -33,12 +33,29 @@ export function AnimatedCircularProgressBar({
 	].join('; ');
 
 	<>
-	<div
-		class={cn('relative size-40 text-2xl font-semibold', className)}
-		style={containerStyle}
-	>
-		<svg fill="none" class="size-full" stroke-width="2" viewBox="0 0 100 100">
-			@if (currentPercent.value <= 90 && currentPercent.value >= 0) {
+		<div class={cn('relative size-40 text-2xl font-semibold', className)} style={containerStyle}>
+			<svg fill="none" class="size-full" stroke-width="2" viewBox="0 0 100 100">
+				@if (currentPercent.value <= 90 && currentPercent.value >= 0) {
+					<circle
+						cx="50"
+						cy="50"
+						r="45"
+						stroke-width="10"
+						stroke-dashoffset="0"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="opacity-100"
+						style={[
+							`stroke: ${gaugeSecondaryColor}`,
+							`--stroke-percent: ${90 - currentPercent.value}`,
+							'--offset-factor-secondary: calc(1 - var(--offset-factor))',
+							'stroke-dasharray: calc(var(--stroke-percent) * var(--percent-to-px)) var(--circumference)',
+							'transform: rotate(calc(1turn - 90deg - (var(--gap-percent) * var(--percent-to-deg) * var(--offset-factor-secondary)))) scaleY(-1)',
+							'transition: all var(--transition-length) ease var(--delay)',
+							'transform-origin: calc(var(--circle-size) / 2) calc(var(--circle-size) / 2)',
+						].join('; ')}
+					/>
+				}
 				<circle
 					cx="50"
 					cy="50"
@@ -49,52 +66,34 @@ export function AnimatedCircularProgressBar({
 					stroke-linejoin="round"
 					class="opacity-100"
 					style={[
-						`stroke: ${gaugeSecondaryColor}`,
-						`--stroke-percent: ${90 - currentPercent.value}`,
-						'--offset-factor-secondary: calc(1 - var(--offset-factor))',
+						`stroke: ${gaugePrimaryColor}`,
+						`--stroke-percent: ${currentPercent.value}`,
 						'stroke-dasharray: calc(var(--stroke-percent) * var(--percent-to-px)) var(--circumference)',
-						'transform: rotate(calc(1turn - 90deg - (var(--gap-percent) * var(--percent-to-deg) * var(--offset-factor-secondary)))) scaleY(-1)',
-						'transition: all var(--transition-length) ease var(--delay)',
+						'transition: var(--transition-length) ease var(--delay), stroke var(--transition-length) ease var(--delay)',
+						'transition-property: stroke-dasharray, transform',
+						'transform: rotate(calc(-90deg + var(--gap-percent) * var(--offset-factor) * var(--percent-to-deg)))',
 						'transform-origin: calc(var(--circle-size) / 2) calc(var(--circle-size) / 2)',
 					].join('; ')}
 				/>
-			}
-			<circle
-				cx="50"
-				cy="50"
-				r="45"
-				stroke-width="10"
-				stroke-dashoffset="0"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				class="opacity-100"
-				style={[
-					`stroke: ${gaugePrimaryColor}`,
-					`--stroke-percent: ${currentPercent.value}`,
-					'stroke-dasharray: calc(var(--stroke-percent) * var(--percent-to-px)) var(--circumference)',
-					'transition: var(--transition-length) ease var(--delay), stroke var(--transition-length) ease var(--delay)',
-					'transition-property: stroke-dasharray, transform',
-					'transform: rotate(calc(-90deg + var(--gap-percent) * var(--offset-factor) * var(--percent-to-deg)))',
-					'transform-origin: calc(var(--circle-size) / 2) calc(var(--circle-size) / 2)',
-				].join('; ')}
-			/>
-		</svg>
-		<span
-			data-current-value={currentPercent.value}
-			class="acpb-label absolute inset-0 m-auto size-fit"
-		>
-			{currentPercent.value}
-		</span>
-	</div>
+			</svg>
+			<span
+				data-current-value={currentPercent.value}
+				class="acpb-label absolute inset-0 m-auto size-fit"
+			>{currentPercent.value}</span>
+		</div>
 
-	<style>
-		@keyframes acpb-fade-in {
-			from { opacity: 0; }
-			to   { opacity: 1; }
-		}
-		.acpb-label {
-			animation: acpb-fade-in var(--transition-length, 1s) ease var(--delay, 0s) both;
-		}
-	</style>
+		<style>
+			@keyframes acpb-fade-in {
+				from {
+					opacity: 0;
+				}
+				to {
+					opacity: 1;
+				}
+			}
+			.acpb-label {
+				animation: acpb-fade-in var(--transition-length, 1s) ease var(--delay, 0s) both;
+			}
+		</style>
 	</>
 }

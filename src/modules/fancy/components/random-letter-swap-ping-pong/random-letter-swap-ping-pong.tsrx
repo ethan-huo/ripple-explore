@@ -26,17 +26,24 @@ export function RandomLetterSwapPingPong({
 
 	const letters = label.split('');
 
-	const getShuffledIndices = () =>
-		Array.from({ length: letters.length }, (_, i) => i).sort(() => Math.random() - 0.5);
+	const getShuffledIndices = () => Array.from({ length: letters.length }, (_, i) => i).sort(
+		() => Math.random() - 0.5,
+	);
 
 	const runAnimation = (indices: number[], nextHovered: boolean) => {
 		const root = scope.value;
 		if (!root) return;
 
 		// Primary letters: slide out on hover-enter, return on hover-leave.
-		const primaryTarget = nextHovered ? (reverse ? '100%' : '-100%') : '0%';
+		const primaryTarget =
+			nextHovered ? (reverse ? '100%' : '-100%') : '0%';
 		// Secondary letters: slide in on hover-enter, retreat on hover-leave.
-		const secondaryTarget = nextHovered ? '0%' : reverse ? '-100%' : '100%';
+		const secondaryTarget =
+			nextHovered
+				? '0%'
+				: reverse
+					? '-100%'
+					: '100%';
 
 		const animations: Promise<unknown>[] = [];
 
@@ -49,7 +56,9 @@ export function RandomLetterSwapPingPong({
 			const secondary = root.querySelector(`.letter-secondary-${letterIndex}`);
 
 			if (primary) animations.push(animate(primary as Element, { y: primaryTarget }, t as any));
-			if (secondary) animations.push(animate(secondary as Element, { top: secondaryTarget }, t as any));
+			if (secondary) animations.push(
+				animate(secondary as Element, { top: secondaryTarget }, t as any),
+			);
 		}
 
 		Promise.all(animations).then(() => {
@@ -70,33 +79,32 @@ export function RandomLetterSwapPingPong({
 		hovered.value = false;
 		blocked = true;
 		// Reuse the same shuffle order so the reverse mirrors the entry.
-		const indices = lastShuffle.length === letters.length ? lastShuffle : getShuffledIndices();
+		const indices =
+			lastShuffle.length === letters.length ? lastShuffle : getShuffledIndices();
 		runAnimation(indices, false);
 	};
 
 	<>
-	<span
-		ref={(el) => {
-			scope.value = el;
-		}}
-		class={cn('relative flex items-center justify-center overflow-hidden', className)}
-		onMouseEnter={hoverStart}
-		onMouseLeave={hoverEnd}
-		{...props}
-	>
-		<span class="sr-only">{label}</span>
+		<span
+			ref={(el) => {
+				scope.value = el;
+			}}
+			class={cn('relative flex items-center justify-center overflow-hidden', className)}
+			onMouseEnter={hoverStart}
+			onMouseLeave={hoverEnd}
+			{...props}
+		>
+			<span class="sr-only">{label}</span>
 
-		@for (const letter of letters; index i) {
-			<span class="relative flex whitespace-pre" aria-hidden="true">
-				<span class={`letter-${i} relative`} style="top: 0">{letter}</span>
-				<span
-					class={`letter-secondary-${i} absolute`}
-					style={`top: ${reverse ? '-100%' : '100%'}`}
-				>
-					{letter}
+			@for (const letter of letters; index i) {
+				<span class="relative flex whitespace-pre" aria-hidden="true">
+					<span class={`letter-${i} relative`} style="top: 0">{letter}</span>
+					<span
+						class={`letter-secondary-${i} absolute`}
+						style={`top: ${reverse ? '-100%' : '100%'}`}
+					>{letter}</span>
 				</span>
-			</span>
-		}
-	</span>
+			}
+		</span>
 	</>
 }

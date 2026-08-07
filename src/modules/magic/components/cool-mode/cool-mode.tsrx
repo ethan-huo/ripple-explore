@@ -22,17 +22,14 @@ interface CoolParticle {
 }
 
 export interface CoolParticleOptions {
-	particle?: string;   // 'circle' (default) | emoji/text | image URL
-	size?: number;       // fixed size, otherwise random from [15,20,25,35,45]
+	particle?: string; // 'circle' (default) | emoji/text | image URL
+	size?: number; // fixed size, otherwise random from [15,20,25,35,45]
 	particleCount?: number; // not used directly; limit is 45
 	speedHorz?: number;
 	speedUp?: number;
 }
 
-export function CoolMode({
-	children,
-	options,
-}: any) @{
+export function CoolMode({ children, options }: any) @{
 	let spanRef = track<HTMLSpanElement | null>(null);
 
 	effect(() => {
@@ -76,7 +73,8 @@ export function CoolMode({
 			const speedUp: number = options?.speedUp ?? Math.random() * 25;
 			const spinVal = Math.random() * 360;
 			const spinSpeed = Math.random() * 35 * (Math.random() <= 0.5 ? -1 : 1);
-			const direction = Math.random() <= 0.5 ? -1 : 1;
+			const direction =
+				Math.random() <= 0.5 ? -1 : 1;
 			const top = mouseY - size / 2;
 			const left = mouseX - size / 2;
 
@@ -95,17 +93,30 @@ export function CoolMode({
 				svg.setAttribute('height', String(size));
 				wrapper.appendChild(svg);
 			} else if (particleType.startsWith('http') || particleType.startsWith('/')) {
-				wrapper.innerHTML = `<img src="${particleType}" width="${size}" height="${size}" style="border-radius:50%">`;
+				wrapper.innerHTML =
+					`<img src="${particleType}" width="${size}" height="${size}" style="border-radius:50%">`;
 			} else {
 				// emoji / text: scale it up 3× for visual pop
-				wrapper.innerHTML = `<div style="font-size:${size * 3}px;line-height:1;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;transform:scale(3);transform-origin:center;">${particleType}</div>`;
+				wrapper.innerHTML = `<div style="font-size:${
+					size * 3
+				}px;line-height:1;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;transform:scale(3);transform-origin:center;">${particleType}</div>`;
 			}
 
 			wrapper.style.position = 'absolute';
 			wrapper.style.transform = `translate3d(${left}px,${top}px,0) rotate(${spinVal}deg)`;
 			container.appendChild(wrapper);
 
-			particles.push({ element: wrapper, left, top, size, direction, speedHorz, speedUp, spinSpeed, spinVal });
+			particles.push({
+				element: wrapper,
+				left,
+				top,
+				size,
+				direction,
+				speedHorz,
+				speedUp,
+				spinSpeed,
+				spinVal,
+			});
 		}
 
 		function tick(now: number) {
@@ -155,8 +166,13 @@ export function CoolMode({
 				mouseY = (ev as MouseEvent).clientY;
 			}
 		};
-		const onTap = (e: Event) => { onMove(e); autoAdd = true; };
-		const onRelease = () => { autoAdd = false; };
+		const onTap = (e: Event) => {
+			onMove(e);
+			autoAdd = true;
+		};
+		const onRelease = () => {
+			autoAdd = false;
+		};
 
 		el.addEventListener(evMove, onMove, { passive: true });
 		el.addEventListener(evTap, onTap, { passive: true });
@@ -182,8 +198,10 @@ export function CoolMode({
 	});
 
 	<>
-	<span ref={(el) => { spanRef.value = el; }}>
-		{children}
-	</span>
+		<span
+			ref={(el) => {
+				spanRef.value = el;
+			}}
+		>{children}</span>
 	</>
 }

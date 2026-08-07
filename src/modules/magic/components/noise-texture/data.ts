@@ -6,7 +6,8 @@ import source from './noise-texture.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'noise-texture',
 	title: 'Noise Texture',
-	description: 'An SVG feTurbulence grain overlay that adds film-grain or frosted-glass texture to any container.',
+	description:
+		'An SVG feTurbulence grain overlay that adds film-grain or frosted-glass texture to any container.',
 	group: 'Backgrounds',
 	preview: Preview,
 	previewCode,

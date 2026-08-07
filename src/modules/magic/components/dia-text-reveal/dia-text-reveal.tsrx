@@ -33,7 +33,8 @@ function buildGradient(pos: number, colors: string[], textColor: string): string
 	}
 
 	colors.forEach((color, index) => {
-		const pct = count === 1 ? pos : bandStart + (index / (count - 1)) * BAND_HALF * 2;
+		const pct =
+			count === 1 ? pos : bandStart + (index / (count - 1)) * BAND_HALF * 2;
 		parts.push(`${color} ${pct.toFixed(2)}%`);
 	});
 
@@ -119,25 +120,29 @@ export function DiaTextReveal({
 
 		// animate(value, keyframes, options) — value-animate overload from motion.
 		// onUpdate fires on each rAF; onComplete handles the repeat loop.
-		controls = animate(SWEEP_START, [SWEEP_START, SWEEP_END], {
-			duration,
-			delay,
-			ease: sweepEase,
-			onUpdate(pos: number) {
-				applyGradient(el, pos);
-			},
-			onComplete() {
-				if (!repeat || texts.value.length === 0) return;
-				timerRef = setTimeout(() => {
-					const next = (indexRef + 1) % texts.value.length;
-					indexRef = next;
-					activeIndex.value = next;
-					// Re-read the span after the reactive text swap.
-					const freshEl = spanNode.value;
-					if (freshEl) play(freshEl);
-				}, repeatDelay * 1000);
-			},
-		} as any);
+		controls = animate(
+			SWEEP_START,
+			[SWEEP_START, SWEEP_END],
+			{
+				duration,
+				delay,
+				ease: sweepEase,
+				onUpdate(pos: number) {
+					applyGradient(el, pos);
+				},
+				onComplete() {
+					if (!repeat || texts.value.length === 0) return;
+					timerRef = setTimeout(() => {
+						const next = (indexRef + 1) % texts.value.length;
+						indexRef = next;
+						activeIndex.value = next;
+						// Re-read the span after the reactive text swap.
+						const freshEl = spanNode.value;
+						if (freshEl) play(freshEl);
+					}, repeatDelay * 1000);
+				},
+			} as any,
+		);
 	}
 
 	// Measure widths of all text variants so we can animate the span's width
@@ -200,20 +205,25 @@ export function DiaTextReveal({
 		`background-image: ${buildGradient(SWEEP_START, colors, textColor)}`,
 		'transform: translateY(-2px)',
 		// Multi-text needs block formatting so the element has an explicit width to animate.
-		...(isMulti.value ? ['display: inline-block', 'overflow: hidden', 'white-space: nowrap', 'vertical-align: text-bottom'] : []),
+		...(isMulti.value
+			? [
+					'display: inline-block',
+					'overflow: hidden',
+					'white-space: nowrap',
+					'vertical-align: text-bottom',
+				]
+			: []),
 	].join('; ');
 
 	<>
-	<span
-		ref={(el) => {
-			spanNode.value = el;
-			inViewRef(el);
-		}}
-		class={cn('align-bottom leading-[100%] text-inherit', className)}
-		style={baseStyle}
-		{...props}
-	>
-		{texts.value[activeIndex.value]}
-	</span>
+		<span
+			ref={(el) => {
+				spanNode.value = el;
+				inViewRef(el);
+			}}
+			class={cn('align-bottom leading-[100%] text-inherit', className)}
+			style={baseStyle}
+			{...props}
+		>{texts.value[activeIndex.value]}</span>
 	</>
 }

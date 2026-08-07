@@ -117,18 +117,15 @@ export function FlickeringGrid({
 
 		// Only run the RAF loop while the canvas is visible — saves CPU when
 		// scrolled away.
-		const io = new IntersectionObserver(
-			([entry]) => {
-				isInView = entry.isIntersecting;
-				if (isInView) {
-					lastTime = performance.now();
-					rafId = requestAnimationFrame(tick);
-				} else {
-					cancelAnimationFrame(rafId);
-				}
-			},
-			{ threshold: 0 },
-		);
+		const io = new IntersectionObserver(([entry]) => {
+			isInView = entry.isIntersecting;
+			if (isInView) {
+				lastTime = performance.now();
+				rafId = requestAnimationFrame(tick);
+			} else {
+				cancelAnimationFrame(rafId);
+			}
+		}, { threshold: 0 });
 		io.observe(canvas);
 
 		return () => {
@@ -139,15 +136,19 @@ export function FlickeringGrid({
 	});
 
 	<>
-	<div
-		ref={(el) => { containerRef.value = el; }}
-		class={cn('h-full w-full', className)}
-		{...rest}
-	>
-		<canvas
-			ref={(el) => { canvasRef.value = el; }}
-			class="pointer-events-none"
-		/>
-	</div>
+		<div
+			ref={(el) => {
+				containerRef.value = el;
+			}}
+			class={cn('h-full w-full', className)}
+			{...rest}
+		>
+			<canvas
+				ref={(el) => {
+					canvasRef.value = el;
+				}}
+				class="pointer-events-none"
+			/>
+		</div>
 	</>
 }

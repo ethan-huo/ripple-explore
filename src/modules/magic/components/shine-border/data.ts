@@ -12,13 +12,24 @@ export const data: ComponentEntry = {
 	previewCode,
 	source: [{ filename: 'shine-border.tsrx', code: source, lang: 'tsx' }],
 	props: [
-		{ name: 'borderWidth', type: 'number', default: '1', description: 'Border thickness in pixels.' },
-		{ name: 'duration', type: 'number', default: '14', description: 'Animation cycle duration in seconds.' },
+		{
+			name: 'borderWidth',
+			type: 'number',
+			default: '1',
+			description: 'Border thickness in pixels.',
+		},
+		{
+			name: 'duration',
+			type: 'number',
+			default: '14',
+			description: 'Animation cycle duration in seconds.',
+		},
 		{
 			name: 'shineColor',
 			type: 'string | string[]',
 			default: '"#000000"',
-			description: 'One or more colors for the shine gradient. Pass an array for a multi-color sweep.',
+			description:
+				'One or more colors for the shine gradient. Pass an array for a multi-color sweep.',
 		},
 	],
 };

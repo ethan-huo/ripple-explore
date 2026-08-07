@@ -89,55 +89,71 @@ export function AnimatedBeam({
 		if (!el) return;
 
 		// Start from initial position so the first frame is correct.
-		animate(el, { x1: gradientCoords.x1[0], x2: gradientCoords.x2[0], y1: gradientCoords.y1[0], y2: gradientCoords.y2[0] }, { duration: 0 });
+		animate(
+			el,
+			{
+				x1: gradientCoords.x1[0],
+				x2: gradientCoords.x2[0],
+				y1: gradientCoords.y1[0],
+				y2: gradientCoords.y2[0],
+			},
+			{ duration: 0 },
+		);
 
 		const controls = animate(
 			el,
-			{ x1: gradientCoords.x1, x2: gradientCoords.x2, y1: gradientCoords.y1, y2: gradientCoords.y2 },
+			{
+				x1: gradientCoords.x1,
+				x2: gradientCoords.x2,
+				y1: gradientCoords.y1,
+				y2: gradientCoords.y2,
+			},
 			{ delay, duration, ease: [0.16, 1, 0.3, 1], repeat: Infinity, repeatDelay: 0 },
 		);
 		return () => controls.stop();
 	});
 
 	<>
-	<svg
-		fill="none"
-		width={svgWidth.value || undefined}
-		height={svgHeight.value || undefined}
-		xmlns="http://www.w3.org/2000/svg"
-		class={cn('pointer-events-none absolute top-0 left-0 transform-gpu', className)}
-		viewBox={`0 0 ${svgWidth.value} ${svgHeight.value}`}
-	>
-		<path
-			d={pathD.value}
-			stroke={pathColor}
-			stroke-width={pathWidth}
-			stroke-opacity={pathOpacity}
-			stroke-linecap="round"
-		/>
-		<path
-			d={pathD.value}
-			stroke-width={pathWidth}
-			stroke={`url(#${id})`}
-			stroke-opacity="1"
-			stroke-linecap="round"
-		/>
-		<defs>
-			<linearGradient
-				ref={(el: SVGLinearGradientElement) => { gradientEl.value = el; }}
-				id={id}
-				gradientUnits="userSpaceOnUse"
-				x1="0%"
-				x2="0%"
-				y1="0%"
-				y2="0%"
-			>
-				<stop stop-color={gradientStartColor} stop-opacity="0" />
-				<stop stop-color={gradientStartColor} />
-				<stop offset="32.5%" stop-color={gradientStopColor} />
-				<stop offset="100%" stop-color={gradientStopColor} stop-opacity="0" />
-			</linearGradient>
-		</defs>
-	</svg>
+		<svg
+			fill="none"
+			width={svgWidth.value || undefined}
+			height={svgHeight.value || undefined}
+			xmlns="http://www.w3.org/2000/svg"
+			class={cn('pointer-events-none absolute top-0 left-0 transform-gpu', className)}
+			viewBox={`0 0 ${svgWidth.value} ${svgHeight.value}`}
+		>
+			<path
+				d={pathD.value}
+				stroke={pathColor}
+				stroke-width={pathWidth}
+				stroke-opacity={pathOpacity}
+				stroke-linecap="round"
+			/>
+			<path
+				d={pathD.value}
+				stroke-width={pathWidth}
+				stroke={`url(#${id})`}
+				stroke-opacity="1"
+				stroke-linecap="round"
+			/>
+			<defs>
+				<linearGradient
+					ref={(el: SVGLinearGradientElement) => {
+						gradientEl.value = el;
+					}}
+					id={id}
+					gradientUnits="userSpaceOnUse"
+					x1="0%"
+					x2="0%"
+					y1="0%"
+					y2="0%"
+				>
+					<stop stop-color={gradientStartColor} stop-opacity="0" />
+					<stop stop-color={gradientStartColor} />
+					<stop offset="32.5%" stop-color={gradientStopColor} />
+					<stop offset="100%" stop-color={gradientStopColor} stop-opacity="0" />
+				</linearGradient>
+			</defs>
+		</svg>
 	</>
 }

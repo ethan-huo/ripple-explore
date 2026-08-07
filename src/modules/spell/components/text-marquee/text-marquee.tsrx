@@ -32,75 +32,77 @@ export function TextMarquee({
 	);
 
 	<>
-	<div {...props} class={cn('spell-text-marquee relative flex', className)} style={rootStyle.value}>
-		<div class="spell-text-marquee__content relative flex h-min w-min flex-row items-center gap-1 overflow-hidden">
-			@if (prefix) {
-				<div class="spell-text-marquee__prefix relative size-auto whitespace-pre">
-					{prefix}
-				</div>
-			}
+		<div
+			{...props}
+			class={cn('spell-text-marquee relative flex', className)}
+			style={rootStyle.value}
+		>
+			<div
+				class="spell-text-marquee__content relative flex h-min w-min flex-row items-center gap-1 overflow-hidden"
+			>
+				@if (prefix) {
+					<div class="spell-text-marquee__prefix relative size-auto whitespace-pre">{prefix}</div>
+				}
 
-			@if (count.value > 0) {
-				<div
-					class="spell-text-marquee__viewport relative w-auto overflow-hidden opacity-100"
-					style={viewportStyle.value}
-				>
-					<div class="spell-text-marquee__track relative h-full" style={trackStyle.value}>
-						@for (const item of items as any[]; index i) {
-							<div
-								class="spell-text-marquee__item flex items-center"
-								style={`--spell-text-marquee-index: ${i};`}
-							>
-								{renderItem ? renderItem(item, i) : item}
-							</div>
-						}
+				@if (count.value > 0) {
+					<div
+						class="spell-text-marquee__viewport relative w-auto overflow-hidden opacity-100"
+						style={viewportStyle.value}
+					>
+						<div class="spell-text-marquee__track relative h-full" style={trackStyle.value}>
+							@for (const item of items as any[]; index i) {
+								<div
+									class="spell-text-marquee__item flex items-center"
+									style={`--spell-text-marquee-index: ${i};`}
+								>
+									{renderItem ? renderItem(item, i) : item}
+								</div>
+							}
+						</div>
 					</div>
-				</div>
-			}
+				}
+			</div>
 		</div>
-	</div>
 
-	<style>
-		@keyframes spell-text-marquee-slide-vertical {
-			to {
-				transform: translateY(var(--spell-text-marquee-destination));
+		<style>
+			@keyframes spell-text-marquee-slide-vertical {
+				to {
+					transform: translateY(var(--spell-text-marquee-destination));
+				}
 			}
-		}
 
-		.spell-text-marquee__viewport {
-			mask-image: linear-gradient(
-				rgba(0, 0, 0, 0) 0%,
-				rgb(0, 0, 0) 43.6902%,
-				rgba(0, 0, 0, 0) 100%
-			);
-			-webkit-mask-image: linear-gradient(
-				rgba(0, 0, 0, 0) 0%,
-				rgb(0, 0, 0) 43.6902%,
-				rgba(0, 0, 0, 0) 100%
-			);
-		}
+			.spell-text-marquee__viewport {
+				mask-image: linear-gradient(
+					rgba(0, 0, 0, 0) 0%,
+					rgb(0, 0, 0) 43.6902%,
+					rgba(0, 0, 0, 0) 100%
+				);
+				-webkit-mask-image: linear-gradient(
+					rgba(0, 0, 0, 0) 0%,
+					rgb(0, 0, 0) 43.6902%,
+					rgba(0, 0, 0, 0) 100%
+				);
+			}
 
-		.spell-text-marquee__item {
-			--spell-text-marquee-origin: calc(
-				(var(--spell-text-marquee-count) - var(--spell-text-marquee-index)) * 100%
-			);
-			--spell-text-marquee-destination: calc(
-				(var(--spell-text-marquee-index) + 1) * -100%
-			);
-			--spell-text-marquee-duration: calc(
-				var(--spell-text-marquee-speed) * var(--spell-text-marquee-count) * 1s
-			);
-			--spell-text-marquee-delay: calc(
-				(var(--spell-text-marquee-duration) / var(--spell-text-marquee-count)) *
-					var(--spell-text-marquee-index) - var(--spell-text-marquee-duration)
-			);
+			.spell-text-marquee__item {
+				--spell-text-marquee-origin: calc(
+					(var(--spell-text-marquee-count) - var(--spell-text-marquee-index)) * 100%
+				);
+				--spell-text-marquee-destination: calc((var(--spell-text-marquee-index) + 1) * -100%);
+				--spell-text-marquee-duration: calc(
+					var(--spell-text-marquee-speed) * var(--spell-text-marquee-count) * 1s
+				);
+				--spell-text-marquee-delay: calc(
+					(var(--spell-text-marquee-duration) / var(--spell-text-marquee-count)) *
+						var(--spell-text-marquee-index) - var(--spell-text-marquee-duration)
+				);
 
-			height: var(--spell-text-marquee-item-height);
-			transform: translateY(var(--spell-text-marquee-origin));
-			animation: spell-text-marquee-slide-vertical var(--spell-text-marquee-duration)
-				var(--spell-text-marquee-delay) infinite linear;
-			will-change: transform;
-		}
-	</style>
+				height: var(--spell-text-marquee-item-height);
+				transform: translateY(var(--spell-text-marquee-origin));
+				animation: spell-text-marquee-slide-vertical var(--spell-text-marquee-duration)
+					var(--spell-text-marquee-delay) infinite linear;
+				will-change: transform;
+			}
+		</style>
 	</>
 }

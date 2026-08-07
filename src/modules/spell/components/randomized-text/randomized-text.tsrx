@@ -29,7 +29,8 @@ function normalizedHash(value: string, seed: number): number {
 }
 
 function createStableDelay(signature: string, baseDelay: number): number {
-	return baseDelay + normalizedHash(signature, 2166136261) * 0.2 + normalizedHash(signature, 2654435761) * 0.03;
+	return baseDelay + normalizedHash(signature, 2166136261) * 0.2 +
+		normalizedHash(signature, 2654435761) * 0.03;
 }
 
 // expoOut easing as a cubic-bezier approximation accepted by motion's ease option.
@@ -113,11 +114,11 @@ export function RandomizedText({
 			const el = nodeRefs[token.id];
 			if (!el) continue;
 			animatedSet.add(token.id);
-			animate(
-				el,
-				{ opacity: [0, 1] },
-				{ duration: safeDuration.value, delay: token.delay, ease: expoOut },
-			);
+			animate(el, { opacity: [0, 1] }, {
+				duration: safeDuration.value,
+				delay: token.delay,
+				ease: expoOut,
+			});
 		}
 	});
 
@@ -135,39 +136,34 @@ export function RandomizedText({
 	});
 
 	<>
-	<span
-		ref={(el) => {
-			containerRef.value = el;
-			// Also wire the inView ref so intersection fires when triggerOnView is on.
-			if (triggerOnView) inViewRef(el);
-		}}
-		class={cn('inline-block break-words whitespace-pre-line', className)}
-		style={style}
-	>
-		{/* Hidden accessible copy for screen readers */}
-		<span class="sr-only">{text}</span>
+		<span
+			ref={(el) => {
+				containerRef.value = el;
 
-		{/* Visible animated spans, aria-hidden so SR reads only the copy above */}
-		<span aria-hidden="true" class="inline">
-			@for (const token of tokens.value; index i) {
-				@if (token.kind === 'segment') {
-					<span
-						ref={(el) => {
-							nodeRefs[token.id] = el;
-						}}
-						class={cn(
-							'inline-block',
-							split === 'words' ? 'whitespace-nowrap' : undefined,
-						)}
-						style="opacity: 0;"
-					>
-						{token.content}
-					</span>
-				} @else {
-					<span aria-hidden="true" class="whitespace-nowrap">{token.value}</span>
+				if (triggerOnView) inViewRef(el);
+			}}
+			class={cn('inline-block break-words whitespace-pre-line', className)}
+			style={style}
+		>
+			{}
+			<span class="sr-only">{text}</span>
+
+			{/* Visible animated spans, aria-hidden so SR reads only the copy above */}
+			<span aria-hidden="true" class="inline">
+				@for (const token of tokens.value; index i) {
+					@if (token.kind === 'segment') {
+						<span
+							ref={(el) => {
+								nodeRefs[token.id] = el;
+							}}
+							class={cn('inline-block', split === 'words' ? 'whitespace-nowrap' : undefined)}
+							style="opacity: 0;"
+						>{token.content}</span>
+					} @else {
+						<span aria-hidden="true" class="whitespace-nowrap">{token.value}</span>
+					}
 				}
-			}
+			</span>
 		</span>
-	</span>
 	</>
 }

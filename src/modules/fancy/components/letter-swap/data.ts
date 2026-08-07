@@ -6,7 +6,8 @@ import source from './letter-swap.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'letter-swap',
 	title: 'Letter Swap',
-	description: 'Each letter swaps for a duplicate sliding in from the opposite edge, staggered on hover.',
+	description:
+		'Each letter swaps for a duplicate sliding in from the opposite edge, staggered on hover.',
 	group: 'Text Animations',
 	preview: Preview,
 	previewCode,

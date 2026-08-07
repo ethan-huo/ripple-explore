@@ -26,7 +26,12 @@ function buildRenderGroups(text: string, seed: number, splitBy: string): RenderG
 		let offset = 0;
 		return words.map((word, i) => {
 			const characters = splitGraphemes(word);
-			const g = { characters, needsSpace: i !== words.length - 1, offset, key: `${seed}-${i}-${word}` };
+			const g = {
+				characters,
+				needsSpace: i !== words.length - 1,
+				offset,
+				key: `${seed}-${i}-${word}`,
+			};
 			offset += characters.length;
 			return g;
 		});
@@ -69,7 +74,7 @@ function getStaggerDelay(
 		const r = Math.floor(Math.random() * n);
 		return Math.abs(r - index) * staggerDuration;
 	}
-	return Math.abs((staggerFrom as number) - index) * staggerDuration;
+	return Math.abs(staggerFrom as number - index) * staggerDuration;
 }
 
 // Convert spring params to motion/dom easing options. The `motion` library
@@ -105,8 +110,8 @@ export function TextRotate({
 	// Prevent overlapping transitions.
 	let busy = false;
 
-	const currentGroups = track(() =>
-		buildRenderGroups(texts[displayIndex.value] ?? '', displayIndex.value, splitBy),
+	const currentGroups = track(
+		() => buildRenderGroups(texts[displayIndex.value] ?? '', displayIndex.value, splitBy),
 	);
 
 	// Animate all data-char spans found inside `scope` using the given keyframes.
@@ -119,7 +124,11 @@ export function TextRotate({
 		if (n === 0) return;
 		const waits = Array.from(chars).map((node, i) => {
 			const delay = getStaggerDelay(i, n, fromStagger, staggerDuration);
-			const ctrl = animate(node as HTMLElement, keyframes, makeTransitionOpts(baseTransition, delay));
+			const ctrl = animate(
+				node as HTMLElement,
+				keyframes,
+				makeTransitionOpts(baseTransition, delay),
+			);
 			return new Promise<void>((res) => ctrl.then(res));
 		});
 		await Promise.all(waits);
@@ -176,51 +185,44 @@ export function TextRotate({
 		if (!auto || !texts || texts.length < 2) return;
 		const id = setInterval(() => {
 			const ci = currentIndex.value;
-			const nextRaw = ci === texts.length - 1 ? (loop ? 0 : ci) : ci + 1;
+			const nextRaw =
+				ci === texts.length - 1 ? (loop ? 0 : ci) : ci + 1;
 			if (nextRaw !== ci) advance(nextRaw);
 		}, Math.max(0, rotationInterval));
 		return () => clearInterval(id);
 	});
 
 	<>
-	<span
-		ref={(el: HTMLElement | null) => {
-			scope.value = el;
-		}}
-		class={cn('relative inline-flex flex-wrap whitespace-pre-wrap', mainClassName, className)}
-		{...props}
-	>
-		<span class="sr-only">{texts[displayIndex.value] ?? ''}</span>
-
 		<span
-			aria-hidden="true"
-			class={cn('flex flex-wrap', splitBy === 'lines' && 'w-full flex-col')}
+			ref={(el: HTMLElement | null) => {
+				scope.value = el;
+			}}
+			class={cn('relative inline-flex flex-wrap whitespace-pre-wrap', mainClassName, className)}
+			{...props}
 		>
-			@for (const group of currentGroups.value) {
-				<span
-					class={cn(
-						'inline-flex',
-						splitBy === 'lines' && 'w-full',
-						splitLevelClassName,
-					)}
-				>
-					@for (const char of group.characters) {
-						<span class={cn('overflow-hidden', elementLevelClassName)}>
-							<span
-								data-char
-								class="inline-block"
-								style="will-change: transform, opacity;"
-							>
-								{char}
+			<span class="sr-only">{texts[displayIndex.value] ?? ''}</span>
+
+			<span
+				aria-hidden="true"
+				class={cn('flex flex-wrap', splitBy === 'lines' && 'w-full flex-col')}
+			>
+				@for (const group of currentGroups.value) {
+					<span class={cn('inline-flex', splitBy === 'lines' && 'w-full', splitLevelClassName)}>
+						@for (const char of group.characters) {
+							<span class={cn('overflow-hidden', elementLevelClassName)}>
+								<span
+									data-char
+									class="inline-block"
+									style="will-change: transform, opacity;"
+								>{char}</span>
 							</span>
-						</span>
-					}
-					@if (group.needsSpace) {
-						<span aria-hidden="true" class="whitespace-pre"> </span>
-					}
-				</span>
-			}
+						}
+						@if (group.needsSpace) {
+							<span aria-hidden="true" class="whitespace-pre"></span>
+						}
+					</span>
+				}
+			</span>
 		</span>
-	</span>
 	</>
 }

@@ -25,9 +25,7 @@ export function BlurFade({
 	// useInView is effect-guarded internally — SSR-safe to call at render.
 	const inView = useInView({ once, amount: 0.1, margin: inViewMargin });
 
-	const shouldAnimate = track(() =>
-		triggerOnView ? inView.visible.value : true
-	);
+	const shouldAnimate = track(() => triggerOnView ? inView.visible.value : true);
 
 	// Derive "hidden" and "visible" keyframe shapes from direction + blur + offset.
 	// variant prop can supply custom shapes; the hidden/visible labels are resolved
@@ -39,18 +37,23 @@ export function BlurFade({
 		const isHorizontal = direction === 'left' || direction === 'right';
 		// For "down" and "right" the element starts *above/left* of its rest
 		// position, mirroring the Svelte source's offset sign convention.
-		const sign = direction === 'down' || direction === 'right' ? -1 : 1;
+		const sign =
+			direction === 'down' || direction === 'right' ? -1 : 1;
 
-		const hidden = variant?.hidden ?? {
-			opacity: 0,
-			filter: `blur(${blur})`,
-			...(isHorizontal ? { x: sign * offset } : { y: sign * offset }),
-		};
-		const visible = variant?.visible ?? {
-			opacity: 1,
-			filter: 'blur(0px)',
-			...(isHorizontal ? { x: 0 } : { y: 0 }),
-		};
+		const hidden =
+			variant?.hidden ??
+				{
+					opacity: 0,
+					filter: `blur(${blur})`,
+					...(isHorizontal ? { x: sign * offset } : { y: sign * offset }),
+				};
+		const visible =
+			variant?.visible ??
+				{
+					opacity: 1,
+					filter: 'blur(0px)',
+					...(isHorizontal ? { x: 0 } : { y: 0 }),
+				};
 
 		// Snap to hidden state immediately so the element never flashes at rest
 		// before the entrance animation fires or the viewport threshold is met.
@@ -75,20 +78,18 @@ export function BlurFade({
 	});
 
 	<>
-	<div
-		ref={(el: HTMLElement | null) => {
-			containerRef.value = el;
-			if (triggerOnView) inView.ref(el);
-		}}
-	>
 		<div
 			ref={(el: HTMLElement | null) => {
-				animatedRef.value = el;
+				containerRef.value = el;
+				if (triggerOnView) inView.ref(el);
 			}}
-			class={cn(className)}
 		>
-			{children}
+			<div
+				ref={(el: HTMLElement | null) => {
+					animatedRef.value = el;
+				}}
+				class={cn(className)}
+			>{children}</div>
 		</div>
-	</div>
 	</>
 }

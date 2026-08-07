@@ -78,26 +78,21 @@ export function Signature({
 					const fontOptions = { kerning: true, features: { liga: true, rlig: true } };
 					const nextPaths = [];
 
-					font.forEachGlyph(
-						_text,
-						_hPad,
-						_baseline,
-						_fontSize,
-						fontOptions,
-						(glyph, glyphX, glyphY, glyphFontSize) => {
-							const pathData = glyph
-								.getPath(glyphX, glyphY, glyphFontSize)
-								.toPathData(3)
-								.trim();
-							if (pathData) {
-								nextPaths.push({
-									id: `path-${nextPaths.length}`,
-									d: pathData,
-									delay: _delay + nextPaths.length * 0.2,
-								});
-							}
-						},
-					);
+					font.forEachGlyph(_text, _hPad, _baseline, _fontSize, fontOptions, (
+						glyph,
+						glyphX,
+						glyphY,
+						glyphFontSize,
+					) => {
+						const pathData = glyph.getPath(glyphX, glyphY, glyphFontSize).toPathData(3).trim();
+						if (pathData) {
+							nextPaths.push({
+								id: `path-${nextPaths.length}`,
+								d: pathData,
+								delay: _delay + nextPaths.length * 0.2,
+							});
+						}
+					});
 
 					paths.value = nextPaths;
 					svgWidth.value = Math.max(
@@ -136,16 +131,20 @@ export function Signature({
 				if (len === 0) continue;
 
 				// Stroke draw: dashoffset len → 0 reveals the path progressively.
-				animate(
-					el,
-					{ strokeDashoffset: [len, 0] },
-					{ duration, delay: p.delay, ease: 'easeInOut' },
-				);
+				animate(el, { strokeDashoffset: [len, 0] }, {
+					duration,
+					delay: p.delay,
+					ease: 'easeInOut',
+				});
 
 				// Fill fades in at 65% of stroke duration — creates an ink-wet effect.
 				const fillDelay = p.delay + duration * 0.65;
 				const fillDuration = Math.min(0.25, duration * 0.35);
-				animate(el, { fillOpacity: [0, 1] }, { duration: fillDuration, delay: fillDelay, ease: 'linear' });
+				animate(el, { fillOpacity: [0, 1] }, {
+					duration: fillDuration,
+					delay: fillDelay,
+					ease: 'linear',
+				});
 			}
 		}
 
@@ -160,48 +159,46 @@ export function Signature({
 		}
 
 		if (triggerInView && svgEl) {
-			return inView(
-				svgEl,
-				() => {
-					runAnimation();
-					if (once === false) return undefined;
-				},
-				{ amount: 0.35 },
-			);
+			return inView(svgEl, () => {
+				runAnimation();
+				if (once === false) return undefined;
+			}, { amount: 0.35 });
 		}
 
 		runAnimation();
 	});
 
 	<>
-	<svg
-		ref={(el) => { svgNode.value = el; }}
-		width={svgWidth.value}
-		height={SVG_HEIGHT}
-		viewBox={`0 0 ${svgWidth.value} ${SVG_HEIGHT}`}
-		fill="none"
-		class={cn('overflow-visible', className)}
-		{...rest}
-	>
-		@for (const path of paths.value; index i) {
-			<path
-				ref={(el) => {
-					// Build the refs array slot by slot as each path mounts.
-					// A new array object triggers the animation effect re-check.
-					const next = [...pathRefs.value];
-					next[i] = el;
-					pathRefs.value = next;
-				}}
-				d={path.d}
-				stroke={color}
-				stroke-width={2}
-				fill={color}
-				fill-opacity={0}
-				vector-effect="non-scaling-stroke"
-				stroke-linecap="butt"
-				stroke-linejoin="round"
-			/>
-		}
-	</svg>
+		<svg
+			ref={(el) => {
+				svgNode.value = el;
+			}}
+			width={svgWidth.value}
+			height={SVG_HEIGHT}
+			viewBox={`0 0 ${svgWidth.value} ${SVG_HEIGHT}`}
+			fill="none"
+			class={cn('overflow-visible', className)}
+			{...rest}
+		>
+			@for (const path of paths.value; index i) {
+				<path
+					ref={(el) => {
+						// Build the refs array slot by slot as each path mounts.
+						// A new array object triggers the animation effect re-check.
+						const next = [...pathRefs.value];
+						next[i] = el;
+						pathRefs.value = next;
+					}}
+					d={path.d}
+					stroke={color}
+					stroke-width={2}
+					fill={color}
+					fill-opacity={0}
+					vector-effect="non-scaling-stroke"
+					stroke-linecap="butt"
+					stroke-linejoin="round"
+				/>
+			}
+		</svg>
 	</>
 }

@@ -74,28 +74,32 @@ export function UnderlineToBackground({
 	}
 
 	<>
-	<span
-		ref={(el) => { wrapNode.value = el; }}
-		class={cn('relative inline-block cursor-pointer', className)}
-		style={`--ul-h: ${underlineHeight.value}; --ul-pad: ${underlineBottom.value};`}
-		onMouseEnter={handleEnter}
-		onMouseLeave={handleLeave}
-		{...props}
-	>
-		{/* Background fill bar — starts as an underline, expands to full height on hover */}
 		<span
-			ref={(el) => { bgNode.value = el; }}
-			class="pointer-events-none absolute inset-x-0 bottom-[--ul-pad] z-0 will-change-[height]"
-			style={`height: var(--ul-h, 0px); background-color: ${baseColor.value};`}
-			aria-hidden="true"
-		/>
-		{/* Text sits above the bar and its color transitions on hover */}
-		<span
-			ref={(el) => { textNode.value = el; }}
-			class="relative z-10 inline-block will-change-[color]"
+			ref={(el) => {
+				wrapNode.value = el;
+			}}
+			class={cn('relative inline-block cursor-pointer', className)}
+			style={`--ul-h: ${underlineHeight.value}; --ul-pad: ${underlineBottom.value};`}
+			onMouseEnter={handleEnter}
+			onMouseLeave={handleLeave}
+			{...props}
 		>
-			{children}
+			{/* Background fill bar — starts as an underline, expands to full height on hover */}
+			<span
+				ref={(el) => {
+					bgNode.value = el;
+				}}
+				class="pointer-events-none absolute inset-x-0 bottom-[--ul-pad] z-0 will-change-[height]"
+				style={`height: var(--ul-h, 0px); background-color: ${baseColor.value};`}
+				aria-hidden="true"
+			/>
+			{/* Text sits above the bar and its color transitions on hover */}
+			<span
+				ref={(el) => {
+					textNode.value = el;
+				}}
+				class="relative z-10 inline-block will-change-[color]"
+			>{children}</span>
 		</span>
-	</span>
 	</>
 }

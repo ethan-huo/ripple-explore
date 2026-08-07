@@ -6,7 +6,8 @@ import source from './hero-video-dialog.tsrx?raw';
 export const data: ComponentEntry = {
 	id: 'hero-video-dialog',
 	title: 'Hero Video Dialog',
-	description: 'A thumbnail button that opens a full-screen video overlay with animated enter/exit transitions.',
+	description:
+		'A thumbnail button that opens a full-screen video overlay with animated enter/exit transitions.',
 	group: 'Media',
 	preview: Preview,
 	previewCode,

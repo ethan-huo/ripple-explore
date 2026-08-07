@@ -56,28 +56,29 @@ export function Preview() @{
 	const current = track(() => states[stateIndex.value]!);
 
 	<>
-	<div class="flex flex-col items-center justify-center gap-6 p-8">
-		<div class="inline-flex h-11 items-center justify-center gap-3 rounded-lg bg-primary px-4 shadow-md">
-			<MotionGrid
-				gridSize={[5, 5]}
-				frames={current.value.frames}
-				duration={220}
-				class="gap-0.5"
-				renderCells={(ctx: any) =>
-					<MotionGridCells
-						cols={ctx.cols}
-						rows={ctx.rows}
-						frames={ctx.frames}
-						frameIndex={ctx.frameIndex}
-						transitionDuration={ctx.transitionDuration}
-						class="aspect-square size-[3px] rounded-full bg-primary-foreground/20 data-[active=true]:bg-primary-foreground/80"
-					/>
-				}
-			/>
-			<span class="text-sm font-medium text-primary-foreground">{current.value.label}</span>
-		</div>
+		<div class="flex flex-col items-center justify-center gap-6 p-8">
+			<div
+				class="inline-flex h-11 items-center justify-center gap-3 rounded-lg bg-primary px-4 shadow-md"
+			>
+				<MotionGrid
+					gridSize={[5, 5]}
+					frames={current.value.frames}
+					duration={220}
+					class="gap-0.5"
+					renderCells={(ctx: any) =>
+						<MotionGridCells
+							cols={ctx.cols}
+							rows={ctx.rows}
+							frames={ctx.frames}
+							frameIndex={ctx.frameIndex}
+							transitionDuration={ctx.transitionDuration}
+							class="aspect-square size-[3px] rounded-full bg-primary-foreground/20 data-[active=true]:bg-primary-foreground/80"
+						/>}
+				/>
+				<span class="text-sm font-medium text-primary-foreground">{current.value.label}</span>
+			</div>
 
-		<p class="text-xs text-muted-foreground">Pixel grid animation cycling states</p>
-	</div>
+			<p class="text-xs text-muted-foreground">Pixel grid animation cycling states</p>
+		</div>
 	</>
 }

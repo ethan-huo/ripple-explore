@@ -10,15 +10,15 @@
 	@apply inline-flex w-full rounded-md;
 }
 [data-scope='combobox'][data-part='control'][data-focus] {
-    @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+	@apply ring-2 ring-ring ring-offset-2 ring-offset-background;
 }
 
 [data-scope='combobox'][data-part='input'] {
-	@apply flex-1 px-3 py-2 bg-background border border-border rounded-l-md text-sm placeholder:text-muted-foreground focus:outline-none
+	@apply flex-1 px-3 py-2 bg-background border border-border rounded-l-md text-sm placeholder:text-muted-foreground focus:outline-none;
 }
 
 [data-scope='combobox'][data-part='trigger'] {
-	@apply flex items-center justify-center px-3 py-2 bg-background border border-l-0 border-border rounded-r-md hover:bg-muted transition-colors focus:outline-none; 
+	@apply flex items-center justify-center px-3 py-2 bg-background border border-l-0 border-border rounded-r-md hover:bg-muted transition-colors focus:outline-none;
 }
 
 [data-scope='combobox'][data-part='trigger'] svg {

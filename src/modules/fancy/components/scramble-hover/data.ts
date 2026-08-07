@@ -18,6 +18,10 @@ export const data: ComponentEntry = {
 		{ name: 'sequential', type: 'boolean', default: 'false' },
 		{ name: 'revealDirection', type: '"start" | "end" | "center"', default: '"start"' },
 		{ name: 'useOriginalCharsOnly', type: 'boolean', default: 'false' },
-		{ name: 'scrambledClass', type: 'string', description: 'Class applied to scrambling characters.' },
+		{
+			name: 'scrambledClass',
+			type: 'string',
+			description: 'Class applied to scrambling characters.',
+		},
 	],
 };

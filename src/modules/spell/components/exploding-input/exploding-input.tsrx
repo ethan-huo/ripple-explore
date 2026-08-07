@@ -30,7 +30,13 @@ function clamp(value: number, min: number, max: number): number {
 	return Math.min(max, Math.max(min, value));
 }
 
-function mapLinear(value: number, inMin: number, inMax: number, outMin: number, outMax: number): number {
+function mapLinear(
+	value: number,
+	inMin: number,
+	inMax: number,
+	outMin: number,
+	outMax: number,
+): number {
 	if (inMax === inMin) return outMin;
 	const t = (value - inMin) / (inMax - inMin);
 	return outMin + t * (outMax - outMin);
@@ -40,10 +46,10 @@ function createPRNG(seed: number): () => number {
 	let s = seed;
 	return () => {
 		s |= 0;
-		s = (s + 1831565813) | 0;
-		let t = Math.imul(s ^ (s >>> 15), 1 | s);
-		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+		s = s + 1831565813 | 0;
+		let t = Math.imul(s ^ s >>> 15, 1 | s);
+		t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+		return ((t ^ t >>> 14) >>> 0) / 4294967296;
 	};
 }
 
@@ -75,7 +81,13 @@ export function ExplodingInput({
 	const rootStyle = track(() => {
 		const parts: string[] = [];
 		if (styleAttribute) parts.push(String(styleAttribute));
-		parts.push('position: fixed', 'inset: 0', 'overflow: hidden', 'background-color: transparent', 'pointer-events: none');
+		parts.push(
+			'position: fixed',
+			'inset: 0',
+			'overflow: hidden',
+			'background-color: transparent',
+			'pointer-events: none',
+		);
 		return parts.join('; ');
 	});
 
@@ -84,7 +96,8 @@ export function ExplodingInput({
 		const ctx = canvas.getContext('2d');
 		if (!ctx) return 0;
 		const cs = window.getComputedStyle(input);
-		ctx.font = cs.font || `${cs.fontStyle} ${cs.fontVariant} ${cs.fontWeight} ${cs.fontSize} / ${cs.lineHeight} ${cs.fontFamily}`;
+		ctx.font = cs.font ||
+			`${cs.fontStyle} ${cs.fontVariant} ${cs.fontWeight} ${cs.fontSize} / ${cs.lineHeight} ${cs.fontFamily}`;
 		return ctx.measureText(text).width;
 	}
 
@@ -130,14 +143,25 @@ export function ExplodingInput({
 		const safeDuration = Math.max(0.01, toFiniteNumber(duration, 3));
 		const safeGravity = clamp(toFiniteNumber(gravity, 0.7), -1, 1);
 
-		const hv = dir.horizontal === 'left' ? -0.4 : dir.horizontal === 'right' ? 0.4 : 0;
-		const vv = dir.vertical === 'top' ? -0.7 : dir.vertical === 'bottom' ? 0.7 : 0;
+		const hv =
+			dir.horizontal === 'left'
+				? -0.4
+				: dir.horizontal === 'right'
+					? 0.4
+					: 0;
+		const vv =
+			dir.vertical === 'top'
+				? -0.7
+				: dir.vertical === 'bottom'
+					? 0.7
+					: 0;
 
 		const baseScale = sc.value;
 		const variation = (sc.randomVariation / 100) * baseScale;
-		const pScale = sc.randomize && sc.randomVariation > 0
-			? (baseScale - variation) + rand() * 2 * variation
-			: baseScale;
+		const pScale =
+			sc.randomize && sc.randomVariation > 0
+				? (baseScale - variation) + rand() * 2 * variation
+				: baseScale;
 		const safeScale = clamp(pScale, 0.1, 4);
 
 		let rotStart = rot.value;
@@ -150,7 +174,8 @@ export function ExplodingInput({
 		particleIdCounter += 1;
 		const p: Particle = {
 			id: particleIdCounter,
-			x, y,
+			x,
+			y,
 			scale: safeScale,
 			rotate: rotStart,
 			opacity: 1,
@@ -205,24 +230,34 @@ export function ExplodingInput({
 			lastTime = currentTime;
 			const now = performance.now();
 
-			particles.value = particles.value
-				.map((p) => {
-					const age = now - p.birthTime;
-					if (age >= p.lifeMs) return null;
+			particles.value = particles.value.map((p) => {
+				const age = now - p.birthTime;
+				if (age >= p.lifeMs) return null;
 
-					const progress = age / p.lifeMs;
-					const nextVy = p.vy + p.gravity * dt;
-					const nextX = p.x + p.vx * dt;
-					const nextY = p.y + nextVy * dt;
-					const nextScale = clamp(mapLinear(progress, 0, 1, p.scaleStart, p.scaleEnd), 0.1, 3);
-					const nextRotate = mapLinear(progress, 0, 1, p.rotateStart, p.rotateEnd);
-					const nextOpacity = progress > 0.7 ? mapLinear(progress, 0.7, 1, 1, 0) : 1;
+				const progress = age / p.lifeMs;
+				const nextVy = p.vy + p.gravity * dt;
+				const nextX = p.x + p.vx * dt;
+				const nextY = p.y + nextVy * dt;
+				const nextScale = clamp(mapLinear(progress, 0, 1, p.scaleStart, p.scaleEnd), 0.1, 3);
+				const nextRotate = mapLinear(progress, 0, 1, p.rotateStart, p.rotateEnd);
+				const nextOpacity =
+					progress > 0.7 ? mapLinear(progress, 0.7, 1, 1, 0) : 1;
 
-					if (Number.isNaN(nextX) || Number.isNaN(nextY) || Number.isNaN(nextScale) || Number.isNaN(nextRotate)) return null;
+				if (
+					Number.isNaN(nextX) || Number.isNaN(nextY) || Number.isNaN(nextScale) ||
+						Number.isNaN(nextRotate)
+				) return null;
 
-					return { ...p, x: nextX, y: nextY, vy: nextVy, scale: nextScale, rotate: nextRotate, opacity: nextOpacity };
-				})
-				.filter((p): p is Particle => p !== null);
+				return {
+					...p,
+					x: nextX,
+					y: nextY,
+					vy: nextVy,
+					scale: nextScale,
+					rotate: nextRotate,
+					opacity: nextOpacity,
+				};
+			}).filter((p): p is Particle => p !== null);
 
 			rafId = requestAnimationFrame(updateParticles);
 		};
@@ -241,31 +276,37 @@ export function ExplodingInput({
 	});
 
 	<>
-	<div
-		ref={(el: HTMLDivElement) => { rootRef.value = el; }}
-		data-slot="exploding-input"
-		class={cn('spell-exploding-input', className)}
-		style={rootStyle.value}
-		aria-hidden="true"
-		{...restProps}
-	>
-		@for (const particle of particles.value; key particle.id) {
-			<div
-				data-slot="exploding-input-particle"
-				class="pointer-events-none absolute top-0 left-0 flex items-center justify-center will-change-transform"
-				style={`transform: translate(${particle.x}px, ${particle.y}px) translate(-50%, -50%) scale(${particle.scale}) rotate(${particle.rotate}deg); opacity: ${particle.opacity}; transform-origin: 50% 50%;`}
-			>
-				@if (items.length > 0 && particle.contentIdx >= 0 && items[particle.contentIdx] !== undefined) {
-					@if (itemRenderer) {
-						{itemRenderer(items[particle.contentIdx], particle.contentIdx)}
+		<div
+			ref={(el: HTMLDivElement) => {
+				rootRef.value = el;
+			}}
+			data-slot="exploding-input"
+			class={cn('spell-exploding-input', className)}
+			style={rootStyle.value}
+			aria-hidden="true"
+			{...restProps}
+		>
+			@for (const particle of particles.value; key particle.id) {
+				<div
+					data-slot="exploding-input-particle"
+					class="pointer-events-none absolute top-0 left-0 flex items-center justify-center will-change-transform"
+					style={`transform: translate(${particle.x}px, ${particle.y}px) translate(-50%, -50%) scale(${particle.scale}) rotate(${particle.rotate}deg); opacity: ${particle.opacity}; transform-origin: 50% 50%;`}
+				>
+					@if (
+						items.length > 0 && particle.contentIdx >= 0 && items[particle.contentIdx] !== undefined
+					) {
+						@if (itemRenderer) {
+							{
+								itemRenderer(items[particle.contentIdx], particle.contentIdx);
+							}
+						} @else {
+							<span>{String(items[particle.contentIdx])}</span>
+						}
 					} @else {
-						<span>{String(items[particle.contentIdx])}</span>
+						<div class="h-4 w-4 rounded-[6px] bg-[#6366f1]"></div>
 					}
-				} @else {
-					<div class="h-4 w-4 rounded-[6px] bg-[#6366f1]"></div>
-				}
-			</div>
-		}
-	</div>
+				</div>
+			}
+		</div>
 	</>
 }

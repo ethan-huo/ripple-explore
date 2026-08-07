@@ -13,7 +13,16 @@ export const data: ComponentEntry = {
 	previewCode,
 	source: [{ filename: 'interactive-hover-button.tsrx', code: source, lang: 'tsx' }],
 	props: [
-		{ name: 'children', type: 'ReactNode', required: true, description: 'Button label rendered in both idle and hover states.' },
-		{ name: 'class', type: 'string', description: 'Extra classes forwarded to the <button> element.' },
+		{
+			name: 'children',
+			type: 'ReactNode',
+			required: true,
+			description: 'Button label rendered in both idle and hover states.',
+		},
+		{
+			name: 'class',
+			type: 'string',
+			description: 'Extra classes forwarded to the <button> element.',
+		},
 	],
 };

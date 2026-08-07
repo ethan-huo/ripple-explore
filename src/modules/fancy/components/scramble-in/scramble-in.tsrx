@@ -26,8 +26,8 @@ export function ScrambleIn({
 	const sourceSegments = track(() => splitGraphemes(text));
 	const displaySegments = track(() => splitGraphemes(displayText.value));
 	const scrambleSegments = track(() => splitGraphemes(characters));
-	const revealedText = track(() =>
-		displaySegments.value.slice(0, visibleLetterCount.value).join(''),
+	const revealedText = track(
+		() => displaySegments.value.slice(0, visibleLetterCount.value).join(''),
 	);
 	const scrambledText = track(() => displaySegments.value.slice(visibleLetterCount.value).join(''));
 
@@ -69,8 +69,9 @@ export function ScrambleIn({
 		const totalSegments = sourceSegments.value.length;
 		const maxScrambled = Math.max(0, Math.trunc(scrambledLetterCount));
 		const pool = scrambleSegments.value;
-		const getRandom = () =>
-			pool.length === 0 ? '' : pool[Math.floor(Math.random() * pool.length)] ?? '';
+		const getRandom = () => pool.length === 0
+			? ''
+			: pool[Math.floor(Math.random() * pool.length)] ?? '';
 
 		const id = setInterval(() => {
 			const cv = visibleLetterCount.value;
@@ -94,12 +95,12 @@ export function ScrambleIn({
 	});
 
 	<>
-	<span {...props}>
-		<span class="sr-only">{text}</span>
-		<span class="inline-block whitespace-pre-wrap" aria-hidden="true">
-			<span class={className}>{revealedText.value}</span>
-			<span class={scrambledClass}>{scrambledText.value}</span>
+		<span {...props}>
+			<span class="sr-only">{text}</span>
+			<span class="inline-block whitespace-pre-wrap" aria-hidden="true">
+				<span class={className}>{revealedText.value}</span>
+				<span class={scrambledClass}>{scrambledText.value}</span>
+			</span>
 		</span>
-	</span>
 	</>
 }

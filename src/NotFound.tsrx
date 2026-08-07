@@ -1,9 +1,9 @@
 export function NotFound() @{
 	<>
-	<head>
-		<title>Not Found | ZagRipple</title>
-	</head>
+		<head>
+			<title>Not Found | ZagRipple</title>
+		</head>
 
-	<div class="flex flex-col items-center justify-center h-screen">Not Found</div>
+		<div class="flex flex-col items-center justify-center h-screen">Not Found</div>
 	</>
 }

@@ -38,9 +38,11 @@ export function LetterSwapPingPong({
 		const secondaries = root.querySelectorAll('.letter-secondary');
 
 		// Primary letters: slide out when hovering, return to rest when leaving.
-		const primaryTarget = nextHovered ? (reverse ? '100%' : '-100%') : '0%';
+		const primaryTarget =
+			nextHovered ? (reverse ? '100%' : '-100%') : '0%';
 		// Secondary letters: slide into view when hovering, retreat when leaving.
-		const secondaryTarget = nextHovered ? '0%' : (reverse ? '-100%' : '100%');
+		const secondaryTarget =
+			nextHovered ? '0%' : (reverse ? '-100%' : '100%');
 
 		Promise.all([
 			animate(primaries, { y: primaryTarget }, merge(transition) as any),
@@ -63,28 +65,26 @@ export function LetterSwapPingPong({
 	};
 
 	<>
-	<span
-		ref={(el) => {
-			scope.value = el;
-		}}
-		class={cn('relative flex items-center justify-center overflow-hidden', className)}
-		onMouseEnter={hoverStart}
-		onMouseLeave={hoverEnd}
-		{...props}
-	>
-		<span class="sr-only">{label}</span>
+		<span
+			ref={(el) => {
+				scope.value = el;
+			}}
+			class={cn('relative flex items-center justify-center overflow-hidden', className)}
+			onMouseEnter={hoverStart}
+			onMouseLeave={hoverEnd}
+			{...props}
+		>
+			<span class="sr-only">{label}</span>
 
-		@for (const letter of letters; index i) {
-			<span class="relative flex whitespace-pre" aria-hidden="true">
-				<span class="letter relative" style="top: 0">{letter}</span>
-				<span
-					class="letter-secondary absolute"
-					style={`top: ${reverse ? '-100%' : '100%'}`}
-				>
-					{letter}
+			@for (const letter of letters; index i) {
+				<span class="relative flex whitespace-pre" aria-hidden="true">
+					<span class="letter relative" style="top: 0">{letter}</span>
+					<span
+						class="letter-secondary absolute"
+						style={`top: ${reverse ? '-100%' : '100%'}`}
+					>{letter}</span>
 				</span>
-			</span>
-		}
-	</span>
+			}
+		</span>
 	</>
 }

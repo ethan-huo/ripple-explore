@@ -73,11 +73,12 @@ export function DotPattern({
 	const startGlow = (el: SVGCircleElement, dot: { delay: number; duration: number }) => {
 		// Loop: opacity 0.4 → 1 → 0.4, scale 1 → 1.5 → 1, reversing forever.
 		const loop = () => {
-			animate(
-				el,
-				{ opacity: [0.4, 1, 0.4], scale: [1, 1.5, 1] },
-				{ duration: dot.duration, delay: dot.delay, ease: 'easeInOut', repeat: Infinity },
-			);
+			animate(el, { opacity: [0.4, 1, 0.4], scale: [1, 1.5, 1] }, {
+				duration: dot.duration,
+				delay: dot.delay,
+				ease: 'easeInOut',
+				repeat: Infinity,
+			});
 		};
 		loop();
 	};
@@ -85,36 +86,44 @@ export function DotPattern({
 	const dotKey = (dot: { x: number; y: number }) => `${dot.x}-${dot.y}`;
 
 	<>
-	<svg
-		ref={(el) => { svgRef.value = el; }}
-		aria-hidden="true"
-		class={cn('pointer-events-none absolute inset-0 h-full w-full text-neutral-400/80', className)}
-		{...rest}
-	>
-		@if (glow) {
-			<defs>
-				<radialGradient id={gradientId}>
-					<stop offset="0%" stop-color="currentColor" stop-opacity="1" />
-					<stop offset="100%" stop-color="currentColor" stop-opacity="0" />
-				</radialGradient>
-			</defs>
-		}
-		@for (const dot of dots.value; index i) {
-			<circle
-				cx={dot.x}
-				cy={dot.y}
-				r={cr}
-				fill={glow ? `url(#${gradientId})` : 'currentColor'}
-				opacity={glow ? 0.4 : 1}
-				ref={(el) => {
-					const k = dotKey(dot);
-					if (!el) { circleMap.delete(k); return; }
-					const isNew = !circleMap.has(k);
-					circleMap.set(k, el as SVGCircleElement);
-					if (isNew && glow) startGlow(el as SVGCircleElement, dot);
-				}}
-			/>
-		}
-	</svg>
+		<svg
+			ref={(el) => {
+				svgRef.value = el;
+			}}
+			aria-hidden="true"
+			class={cn(
+				'pointer-events-none absolute inset-0 h-full w-full text-neutral-400/80',
+				className,
+			)}
+			{...rest}
+		>
+			@if (glow) {
+				<defs>
+					<radialGradient id={gradientId}>
+						<stop offset="0%" stop-color="currentColor" stop-opacity="1" />
+						<stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+					</radialGradient>
+				</defs>
+			}
+			@for (const dot of dots.value; index i) {
+				<circle
+					cx={dot.x}
+					cy={dot.y}
+					r={cr}
+					fill={glow ? `url(#${gradientId})` : 'currentColor'}
+					opacity={glow ? 0.4 : 1}
+					ref={(el) => {
+						const k = dotKey(dot);
+						if (!el) {
+							circleMap.delete(k);
+							return;
+						}
+						const isNew = !circleMap.has(k);
+						circleMap.set(k, el as SVGCircleElement);
+						if (isNew && glow) startGlow(el as SVGCircleElement, dot);
+					}}
+				/>
+			}
+		</svg>
 	</>
 }

@@ -4,13 +4,18 @@ import { cn } from '@/lib/utils';
 // Each beam is pre-computed at render time (pure Math.random — SSR-safe).
 // Hue and aspect-ratio vary per beam so the light feels organic and random.
 type BeamData = {
-	x: number;      // cell index along the face
-	delay: number;  // seconds before first travel
-	hue: number;    // HSL hue 0–360
-	ar: number;     // beam aspect ratio (height multiplier)
+	x: number; // cell index along the face
+	delay: number; // seconds before first travel
+	hue: number; // HSL hue 0–360
+	ar: number; // beam aspect ratio (height multiplier)
 };
 
-function makeBeams(beamsPerSide: number, beamSize: number, delayMin: number, delayMax: number): BeamData[] {
+function makeBeams(
+	beamsPerSide: number,
+	beamSize: number,
+	delayMin: number,
+	delayMax: number,
+): BeamData[] {
 	const cellsPerSide = Math.floor(100 / beamSize);
 	const step = cellsPerSide / beamsPerSide;
 	const beams: BeamData[] = [];
@@ -28,12 +33,22 @@ function makeBeams(beamsPerSide: number, beamSize: number, delayMin: number, del
 // Renders the beams for one grid face.
 // `x: '-50%'` is kept constant in both initial and animate so the motion engine
 // doesn't reset it to 0 when composing the unified transform property.
-function FaceBeams({ beams, beamSize, beamDuration }: { beams: BeamData[]; beamSize: number; beamDuration: number }) @{
+function FaceBeams({
+	beams,
+	beamSize,
+	beamDuration,
+}: {
+	beams: BeamData[];
+	beamSize: number;
+	beamDuration: number;
+}) @{
 	<>
 		@for (const beam of beams; index _i) {
 			<Motion
 				class="absolute top-0"
-				style={`left: ${beam.x * beamSize}%; width: ${beamSize}%; aspect-ratio: 1/${beam.ar}; background: linear-gradient(hsl(${beam.hue} 80% 60%), transparent);`}
+				style={`left: ${
+					beam.x * beamSize
+				}%; width: ${beamSize}%; aspect-ratio: 1/${beam.ar}; background: linear-gradient(hsl(${beam.hue} 80% 60%), transparent);`}
 				initial={{ y: '100cqmax', x: '-50%' }}
 				animate={{ y: '-100%', x: '-50%' }}
 				transition={{
@@ -81,65 +96,63 @@ export function WarpBackground({
 	const faceClass = 'warp-grid-face absolute';
 
 	<>
-	<div class={cn('relative rounded border p-20', className)} {...rest}>
-		{/* 3-D perspective stage — container-type:size so the face dimensions
-		    (100cqi, 100cqh, 100cqmax) resolve against this box, not the viewport */}
-		<div
-			class="warp-stage pointer-events-none absolute top-0 left-0 size-full overflow-hidden [clip-path:inset(0)] [transform-style:preserve-3d]"
-			style={`perspective: ${perspective}px;`}
-		>
-			{/* top face — tilted backward from the top edge */}
+		<div class={cn('relative rounded border p-20', className)} {...rest}>
+			{/* 3-D perspective stage — container-type:size so the face dimensions
+    (100cqi, 100cqh, 100cqmax) resolve against this box, not the viewport */}
 			<div
-				class={faceClass}
-				style={`top: 0; left: 0; width: 100cqi; height: 100cqmax; transform-origin: 50% 0%; transform: rotateX(-90deg); background: ${gridBg};`}
+				class="warp-stage pointer-events-none absolute top-0 left-0 size-full overflow-hidden [clip-path:inset(0)] [transform-style:preserve-3d]"
+				style={`perspective: ${perspective}px;`}
 			>
-				<FaceBeams beams={topBeams} beamSize={beamSize} beamDuration={beamDuration} />
+				{/* top face — tilted backward from the top edge */}
+				<div
+					class={faceClass}
+					style={`top: 0; left: 0; width: 100cqi; height: 100cqmax; transform-origin: 50% 0%; transform: rotateX(-90deg); background: ${gridBg};`}
+				>
+					<FaceBeams beams={topBeams} beamSize={beamSize} beamDuration={beamDuration} />
+				</div>
+
+				{/* bottom face — tilted backward from the bottom edge */}
+				<div
+					class={faceClass}
+					style={`top: 100%; left: 0; width: 100cqi; height: 100cqmax; transform-origin: 50% 0%; transform: rotateX(-90deg); background: ${gridBg};`}
+				>
+					<FaceBeams beams={bottomBeams} beamSize={beamSize} beamDuration={beamDuration} />
+				</div>
+
+				{/* left face — rotated 90° then tilted */}
+				<div
+					class={faceClass}
+					style={`top: 0; left: 0; width: 100cqh; height: 100cqmax; transform-origin: 0% 0%; transform: rotate(90deg) rotateX(-90deg); background: ${gridBg};`}
+				>
+					<FaceBeams beams={leftBeams} beamSize={beamSize} beamDuration={beamDuration} />
+				</div>
+
+				{/* right face — rotated -90° then tilted */}
+				<div
+					class={faceClass}
+					style={`top: 0; right: 0; width: 100cqh; height: 100cqmax; transform-origin: 100% 0%; transform: rotate(-90deg) rotateX(-90deg); background: ${gridBg};`}
+				>
+					<FaceBeams beams={rightBeams} beamSize={beamSize} beamDuration={beamDuration} />
+				</div>
 			</div>
 
-			{/* bottom face — tilted backward from the bottom edge */}
-			<div
-				class={faceClass}
-				style={`top: 100%; left: 0; width: 100cqi; height: 100cqmax; transform-origin: 50% 0%; transform: rotateX(-90deg); background: ${gridBg};`}
-			>
-				<FaceBeams beams={bottomBeams} beamSize={beamSize} beamDuration={beamDuration} />
-			</div>
-
-			{/* left face — rotated 90° then tilted */}
-			<div
-				class={faceClass}
-				style={`top: 0; left: 0; width: 100cqh; height: 100cqmax; transform-origin: 0% 0%; transform: rotate(90deg) rotateX(-90deg); background: ${gridBg};`}
-			>
-				<FaceBeams beams={leftBeams} beamSize={beamSize} beamDuration={beamDuration} />
-			</div>
-
-			{/* right face — rotated -90° then tilted */}
-			<div
-				class={faceClass}
-				style={`top: 0; right: 0; width: 100cqh; height: 100cqmax; transform-origin: 100% 0%; transform: rotate(-90deg) rotateX(-90deg); background: ${gridBg};`}
-			>
-				<FaceBeams beams={rightBeams} beamSize={beamSize} beamDuration={beamDuration} />
-			</div>
+			{/* content layer — sits above the 3-D planes */}
+			<div class="relative">{children}</div>
 		</div>
 
-		{/* content layer — sits above the 3-D planes */}
-		<div class="relative">
-			{children}
-		</div>
-	</div>
-
-	<style>
-		/*
+		<style>
+			/*
 		 * The Svelte source sets @container-[size] on the perspective stage so that
 		 * the face dimensions (100cqi / 100cqh / 100cqmax) resolve against it.
 		 * Each face also needs container-type:size so the beams inside can use
 		 * 100cqmax to span the full face height for the travel animation.
 		 */
-		.warp-stage {
-			container-type: size;
-		}
-		.warp-grid-face {
-			container-type: size;
-		}
-	</style>
+			.warp-stage {
+				container-type: size;
+			}
+			.warp-grid-face {
+				container-type: size;
+			}
+		</style>
 	</>
 }

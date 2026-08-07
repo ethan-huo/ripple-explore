@@ -55,15 +55,16 @@ export function BlurReveal({
 	const safeDelay = Math.max(delay ?? 0, 0);
 	const safeSpeedReveal = Math.max(speedReveal ?? 1.5, 0.01);
 	const safeSpeedSegment = Math.max(speedSegment ?? 0.5, 0.01);
-	const resolvedStagger = staggerProp === undefined
-		? 0.03 / safeSpeedReveal
-		: Math.max(staggerProp, 0);
-	const resolvedDuration = durationProp === undefined
-		? 0.3 / safeSpeedSegment
-		: Math.max(durationProp, 0.01);
-	const letterSpacingValue = letterSpacing === undefined
-		? undefined
-		: typeof letterSpacing === 'number' ? `${letterSpacing}px` : String(letterSpacing);
+	const resolvedStagger =
+		staggerProp === undefined ? 0.03 / safeSpeedReveal : Math.max(staggerProp, 0);
+	const resolvedDuration =
+		durationProp === undefined ? 0.3 / safeSpeedSegment : Math.max(durationProp, 0.01);
+	const letterSpacingValue =
+		letterSpacing === undefined
+			? undefined
+			: typeof letterSpacing === 'number'
+				? `${letterSpacing}px`
+				: String(letterSpacing);
 
 	// Tokens computed from plain text — pure, SSR-safe.
 	const tokens = track(() => buildTokens(String(text ?? '')));
@@ -93,15 +94,11 @@ export function BlurReveal({
 
 		if (active) {
 			onStart?.();
-			animate(
-				chars,
-				{ opacity: [0, 1], filter: ['blur(12px)', 'blur(0px)'], y: [10, 0] },
-				{
-					delay: stagger(resolvedStagger, { from: 'first', startDelay: safeDelay } as any),
-					duration: resolvedDuration,
-					ease: 'easeOut',
-				},
-			).then(() => {
+			animate(chars, { opacity: [0, 1], filter: ['blur(12px)', 'blur(0px)'], y: [10, 0] }, {
+				delay: stagger(resolvedStagger, { from: 'first', startDelay: safeDelay } as any),
+				duration: resolvedDuration,
+				ease: 'easeOut',
+			}).then(() => {
 				onComplete?.();
 			});
 		} else {
@@ -111,36 +108,34 @@ export function BlurReveal({
 	});
 
 	<>
-	<{Tag}
-		ref={(el: HTMLElement | null) => {
-			root.value = el;
-			if (triggerOnView) inView.ref(el);
-		}}
-		class={cn('whitespace-pre-wrap', className)}
-		{...rest}
-	>
-		{/* Accessible text for screen readers */}
-		<span class="sr-only">{text}</span>
+		<{Tag}
+			ref={(el: HTMLElement | null) => {
+				root.value = el;
+				if (triggerOnView) inView.ref(el);
+			}}
+			class={cn('whitespace-pre-wrap', className)}
+			{...rest}
+		>
+			{/* Accessible text for screen readers */}
+			<span class="sr-only">{text}</span>
 
-		{/* Aria-hidden character-by-character render */}
-		<span aria-hidden="true">
-			@for (const token of tokens.value; ) {
-				@if (token.kind === 'word') {
-					<span class="inline-block whitespace-nowrap">
-						@for (const char of token.characters; ) {
-							<span
-								class="blur-reveal-char inline-block"
-								style={letterSpacingValue ? `margin-right: ${letterSpacingValue}` : undefined}
-							>{char.value}</span>
-						}
-					</span>
-				} @else {
-					<span
-						class="blur-reveal-char inline-block whitespace-pre"
-					>{token.value}</span>
+			{/* Aria-hidden character-by-character render */}
+			<span aria-hidden="true">
+				@for (const token of tokens.value) {
+					@if (token.kind === 'word') {
+						<span class="inline-block whitespace-nowrap">
+							@for (const char of token.characters) {
+								<span
+									class="blur-reveal-char inline-block"
+									style={letterSpacingValue ? `margin-right: ${letterSpacingValue}` : undefined}
+								>{char.value}</span>
+							}
+						</span>
+					} @else {
+						<span class="blur-reveal-char inline-block whitespace-pre">{token.value}</span>
+					}
 				}
-			}
-		</span>
-	</{Tag}>
+			</span>
+		</{Tag}>
 	</>
 }

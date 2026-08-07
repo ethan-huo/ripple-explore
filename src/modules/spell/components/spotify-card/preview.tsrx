@@ -12,8 +12,8 @@ const mockTrack = {
 
 export function Preview() @{
 	<>
-	<div class="flex w-full max-w-sm flex-col gap-4 p-4">
-		<SpotifyCard initialData={mockTrack} class="w-full" />
-	</div>
+		<div class="flex w-full max-w-sm flex-col gap-4 p-4">
+			<SpotifyCard initialData={mockTrack} class="w-full" />
+		</div>
 	</>
 }

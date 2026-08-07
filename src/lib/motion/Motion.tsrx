@@ -31,14 +31,10 @@ export function Motion({
 		if (initial) animate(el, initial, { duration: 0 });
 
 		if (triggerInView) {
-			return inView(
-				el,
-				() => {
-					animate(el, keyframes, transition);
-					if (once === false) return undefined;
-				},
-				{ amount, margin: margin as never },
-			);
+			return inView(el, () => {
+				animate(el, keyframes, transition);
+				if (once === false) return undefined;
+			}, { amount, margin: margin as never });
 		}
 
 		const controls = animate(el, keyframes, transition);
@@ -46,15 +42,13 @@ export function Motion({
 	});
 
 	<>
-	<div
-		ref={(el) => {
-			node.value = el;
-		}}
-		class={className}
-		style={style}
-		{...rest}
-	>
-		{children}
-	</div>
+		<div
+			ref={(el) => {
+				node.value = el;
+			}}
+			class={className}
+			style={style}
+			{...rest}
+		>{children}</div>
 	</>
 }

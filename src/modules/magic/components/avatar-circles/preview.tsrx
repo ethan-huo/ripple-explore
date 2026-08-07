@@ -21,8 +21,8 @@ const AVATARS = [
 
 export function Preview() @{
 	<>
-	<div class="flex items-center justify-center p-8">
-		<AvatarCircles avatarUrls={AVATARS} numPeople={99} />
-	</div>
+		<div class="flex items-center justify-center p-8">
+			<AvatarCircles avatarUrls={AVATARS} numPeople={99} />
+		</div>
 	</>
 }

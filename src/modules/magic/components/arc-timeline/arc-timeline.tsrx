@@ -34,10 +34,8 @@ export function ArcTimeline({
 			count += timelineItem.steps.length;
 		}
 
-		return (
-			-count * angleBetweenMinorSteps * (lineCountFillBetweenSteps + 1) -
-			angleBetweenMinorSteps * boundaryPlaceholderLinesCount
-		);
+		return -count * angleBetweenMinorSteps * (lineCountFillBetweenSteps + 1) -
+			angleBetweenMinorSteps * boundaryPlaceholderLinesCount;
 	}
 
 	const circleRot = track(getInitialCircleRotation());
@@ -70,8 +68,7 @@ export function ArcTimeline({
 				const isFirstStep = lineIndex === 0 && stepIndex === 0;
 				const isLastStep = lineIndex === data.length - 1 && stepIndex === line.steps.length - 1;
 				const angle =
-					angleBetweenMinorSteps *
-						(lineCountFillBetweenSteps + 1) *
+					angleBetweenMinorSteps * (lineCountFillBetweenSteps + 1) *
 						(stepsBeforeCurrentLine + stepIndex) +
 					angleBetweenMinorSteps * boundaryPlaceholderLinesCount;
 
@@ -86,7 +83,17 @@ export function ArcTimeline({
 				}
 
 				// The step tick itself.
-				result.push({ kind: 'step', id: `step-${lineIndex}-${stepIndex}`, line, step, lineIndex, stepIndex, angle, isFirstStep, isLastStep });
+				result.push({
+					kind: 'step',
+					id: `step-${lineIndex}-${stepIndex}`,
+					line,
+					step,
+					lineIndex,
+					stepIndex,
+					angle,
+					isFirstStep,
+					isLastStep,
+				});
 
 				// Fill / boundary placeholder ticks after this step.
 				const afterCount = isLastStep ? boundaryPlaceholderLinesCount : lineCountFillBetweenSteps;
@@ -120,84 +127,83 @@ export function ArcTimeline({
 	}
 
 	<>
-	<div
-		class={cn('relative h-[380px] w-full overflow-hidden', className)}
-		{...restProps}
-	>
-		<div
-			class="absolute top-28 left-1/2 aspect-square origin-center rounded-full transition-all duration-500 ease-in-out"
-			style={`transform: translateX(-50%) rotate(${circleRot.value}deg); width: ${circleWidth}px;`}
-		>
-			@for (const tick of ticks.value) {
-				@if (tick.kind === 'placeholder') {
-					<div
-						class="absolute top-0 left-1/2 h-[34px] w-[1px] -translate-x-1/2"
-						style={`transform-origin: 50% ${circleWidth / 2}px; transform: rotate(${tick.fillAngle}deg);`}
-					>
+		<div class={cn('relative h-[380px] w-full overflow-hidden', className)} {...restProps}>
+			<div
+				class="absolute top-28 left-1/2 aspect-square origin-center rounded-full transition-all duration-500 ease-in-out"
+				style={`transform: translateX(-50%) rotate(${circleRot.value}deg); width: ${circleWidth}px;`}
+			>
+				@for (const tick of ticks.value) {
+					@if (tick.kind === 'placeholder') {
 						<div
-							class="h-full w-full bg-[var(--placeholder-line-color,#a1a1a1)] dark:bg-[var(--placeholder-line-color,#737373)]"
-							style={`transform-origin: center top; transform: rotate(${-tick.fillAngle - circleRot.value}deg);`}
-						/>
-					</div>
-				} @else {
-					<div
-						class={cn(
-							'absolute top-0 left-1/2 -translate-x-1/2 cursor-pointer transition-all duration-200',
-							isActive(tick.angle) ? 'h-[120px] w-[2px]' : 'h-16 w-[1.5px]',
-						)}
-						role="button"
-						tabindex={0}
-						style={`transform-origin: 50% ${circleWidth / 2}px; transform: rotate(${tick.angle}deg);`}
-						onClick={() => setActiveAngle(tick.angle)}
-						onKeyDown={(event: KeyboardEvent) => handleStepKeydown(event, tick.angle)}
-					>
+							class="absolute top-0 left-1/2 h-[34px] w-[1px] -translate-x-1/2"
+							style={`transform-origin: 50% ${
+								circleWidth / 2
+							}px; transform: rotate(${tick.fillAngle}deg);`}
+						>
+							<div
+								class="h-full w-full bg-[var(--placeholder-line-color,#a1a1a1)] dark:bg-[var(--placeholder-line-color,#737373)]"
+								style={`transform-origin: center top; transform: rotate(${
+									-tick.fillAngle - circleRot.value
+								}deg);`}
+							/>
+						</div>
+					} @else {
 						<div
 							class={cn(
-								'h-full w-full transition-colors duration-200',
-								isActive(tick.angle)
-									? 'bg-[var(--step-line-active-color,#888888)] dark:bg-[var(--step-line-active-color,#9780ff)]'
-									: 'bg-[var(--step-line-inactive-color,#b1b1b1)] dark:bg-[var(--step-line-inactive-color,#737373)]',
+								'absolute top-0 left-1/2 -translate-x-1/2 cursor-pointer transition-all duration-200',
+								isActive(tick.angle) ? 'h-[120px] w-[2px]' : 'h-16 w-[1.5px]',
 							)}
-							style={`transform-origin: center top; transform: rotate(${-tick.angle - circleRot.value}deg);`}
+							role="button"
+							tabindex={0}
+							style={`transform-origin: 50% ${
+								circleWidth / 2
+							}px; transform: rotate(${tick.angle}deg);`}
+							onClick={() => setActiveAngle(tick.angle)}
+							onKeyDown={(event: KeyboardEvent) => handleStepKeydown(event, tick.angle)}
 						>
 							<div
 								class={cn(
-									'absolute bottom-0 left-1/2 aspect-square -translate-x-1/2',
+									'h-full w-full transition-colors duration-200',
 									isActive(tick.angle)
-										? 'translate-y-[calc(100%_+_14px)] scale-[1.2] text-[var(--icon-active-color,#555555)] dark:text-[var(--icon-active-color,#d4d4d4)]'
-										: 'translate-y-[calc(100%_+_4px)] scale-100 text-[var(--icon-inactive-color,#a3a3a3)] dark:text-[var(--icon-inactive-color,#a3a3a3)]',
+										? 'bg-[var(--step-line-active-color,#888888)] dark:bg-[var(--step-line-active-color,#9780ff)]'
+										: 'bg-[var(--step-line-inactive-color,#b1b1b1)] dark:bg-[var(--step-line-inactive-color,#737373)]',
 								)}
+								style={`transform-origin: center top; transform: rotate(${
+									-tick.angle - circleRot.value
+								}deg);`}
 							>
-								{tick.step.icon}
+								<div
+									class={cn(
+										'absolute bottom-0 left-1/2 aspect-square -translate-x-1/2',
+										isActive(tick.angle)
+											? 'translate-y-[calc(100%_+_14px)] scale-[1.2] text-[var(--icon-active-color,#555555)] dark:text-[var(--icon-active-color,#d4d4d4)]'
+											: 'translate-y-[calc(100%_+_4px)] scale-100 text-[var(--icon-inactive-color,#a3a3a3)] dark:text-[var(--icon-inactive-color,#a3a3a3)]',
+									)}
+								>{tick.step.icon}</div>
+
+								<p
+									class={cn(
+										'absolute bottom-0 left-1/2 line-clamp-3 flex w-[240px] -translate-x-1/2 translate-y-[calc(100%_+_42px)] items-center justify-center text-center text-sm transition-opacity duration-300 ease-in',
+										'text-[var(--description-color,#555555)] dark:text-[var(--description-color,#d4d4d4)]',
+										isActive(tick.angle) ? 'opacity-100' : 'opacity-0',
+									)}
+								>{tick.step.content}</p>
 							</div>
 
-							<p
-								class={cn(
-									'absolute bottom-0 left-1/2 line-clamp-3 flex w-[240px] -translate-x-1/2 translate-y-[calc(100%_+_42px)] items-center justify-center text-center text-sm transition-opacity duration-300 ease-in',
-									'text-[var(--description-color,#555555)] dark:text-[var(--description-color,#d4d4d4)]',
-									isActive(tick.angle) ? 'opacity-100' : 'opacity-0',
-								)}
-							>
-								{tick.step.content}
-							</p>
+							@if (tick.stepIndex === 0) {
+								<div
+									class={cn(
+										'absolute top-0 left-1/2 z-10 -translate-x-1/2 translate-y-[calc(-100%-24px)] whitespace-nowrap',
+										isActive(tick.angle)
+											? 'text-[var(--time-active-color,#555555)] dark:text-[var(--time-active-color,#d4d4d4)]'
+											: 'text-[var(--time-inactive-color,#a3a3a3)] dark:text-[var(--time-inactive-color,#a3a3a3)]',
+									)}
+								>{tick.line.time}</div>
+							}
 						</div>
-
-						@if (tick.stepIndex === 0) {
-							<div
-								class={cn(
-									'absolute top-0 left-1/2 z-10 -translate-x-1/2 translate-y-[calc(-100%-24px)] whitespace-nowrap',
-									isActive(tick.angle)
-										? 'text-[var(--time-active-color,#555555)] dark:text-[var(--time-active-color,#d4d4d4)]'
-										: 'text-[var(--time-inactive-color,#a3a3a3)] dark:text-[var(--time-inactive-color,#a3a3a3)]',
-								)}
-							>
-								{tick.line.time}
-							</div>
-						}
-					</div>
+					}
 				}
-			}
+			</div>
 		</div>
-	</div>
 	</>
 }

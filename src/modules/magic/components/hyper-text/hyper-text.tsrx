@@ -46,8 +46,8 @@ export function HyperText({
 			const progress = Math.min(elapsed / duration, 1);
 			const revealCount = progress * maxIterations;
 
-			displayText.value = sourceChars.map((letter, index) =>
-				letter === ' '
+			displayText.value = sourceChars.map(
+				(letter, index) => letter === ' '
 					? letter
 					: index <= revealCount
 						? sourceChars[index]
@@ -74,17 +74,14 @@ export function HyperText({
 		if (!el) return;
 
 		if (startOnView) {
-			const observer = new IntersectionObserver(
-				([entry]) => {
-					if (entry.isIntersecting) {
-						setTimeout(() => {
-							isAnimating.value = true;
-						}, delay);
-						observer.disconnect();
-					}
-				},
-				{ threshold: 0.1, rootMargin: '-30% 0px -30% 0px' },
-			);
+			const observer = new IntersectionObserver(([entry]) => {
+				if (entry.isIntersecting) {
+					setTimeout(() => {
+						isAnimating.value = true;
+					}, delay);
+					observer.disconnect();
+				}
+			}, { threshold: 0.1, rootMargin: '-30% 0px -30% 0px' });
 			observer.observe(el);
 			return () => observer.disconnect();
 		}
@@ -102,22 +99,20 @@ export function HyperText({
 	};
 
 	<>
-	<{Tag}
-		ref={(el: HTMLElement | null) => {
-			containerRef.value = el;
-		}}
-		class={cn('overflow-hidden py-2 text-4xl font-medium', className)}
-		onMouseEnter={handleMouseEnter}
-		{...rest}
-	>
-		<span class="sr-only">{text}</span>
-		<span aria-hidden="true" class="inline-flex">
-			@for (const letter of displayText.value; index i) {
-				<span class={cn('font-mono', letter === ' ' ? 'w-3' : '')}>
-					{letter.toUpperCase()}
-				</span>
-			}
-		</span>
-	</{Tag}>
+		<{Tag}
+			ref={(el: HTMLElement | null) => {
+				containerRef.value = el;
+			}}
+			class={cn('overflow-hidden py-2 text-4xl font-medium', className)}
+			onMouseEnter={handleMouseEnter}
+			{...rest}
+		>
+			<span class="sr-only">{text}</span>
+			<span aria-hidden="true" class="inline-flex">
+				@for (const letter of displayText.value; index i) {
+					<span class={cn('font-mono', letter === ' ' ? 'w-3' : '')}>{letter.toUpperCase()}</span>
+				}
+			</span>
+		</{Tag}>
 	</>
 }

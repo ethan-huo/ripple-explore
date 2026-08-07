@@ -44,19 +44,19 @@ export function Badge({
 	...restProps
 }: any) @{
 	<>
-	@if (href) {
-		<a
-			data-slot="badge"
-			href={href}
-			class={cn(badgeVariants({ variant, size }), className)}
-			{...restProps}
-		>
-			{children}
-		</a>
-	} @else {
-		<span data-slot="badge" class={cn(badgeVariants({ variant, size }), className)} {...restProps}>
-			{children}
-		</span>
-	}
+		@if (href) {
+			<a
+				data-slot="badge"
+				href={href}
+				class={cn(badgeVariants({ variant, size }), className)}
+				{...restProps}
+			>{children}</a>
+		} @else {
+			<span
+				data-slot="badge"
+				class={cn(badgeVariants({ variant, size }), className)}
+				{...restProps}
+			>{children}</span>
+		}
 	</>
 }

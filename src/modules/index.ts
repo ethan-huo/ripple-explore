@@ -11,17 +11,12 @@ export function getModule(id: string): ModuleDef | undefined {
 	return modules[id as ModuleId];
 }
 
-export function getComponent(
-	moduleId: string,
-	componentId: string,
-): ComponentEntry | undefined {
+export function getComponent(moduleId: string, componentId: string): ComponentEntry | undefined {
 	return getModule(moduleId)?.components.find((c) => c.id === componentId);
 }
 
 // Sidebar/landing grouping: preserve registry order within each group.
-export function groupComponents(
-	mod: ModuleDef,
-): { group: string; items: ComponentEntry[] }[] {
+export function groupComponents(mod: ModuleDef): { group: string; items: ComponentEntry[] }[] {
 	const order: string[] = [];
 	const byGroup = new Map<string, ComponentEntry[]>();
 	for (const c of mod.components) {

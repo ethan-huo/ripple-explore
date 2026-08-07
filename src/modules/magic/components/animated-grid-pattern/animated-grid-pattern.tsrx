@@ -45,20 +45,26 @@ export function AnimatedGridPattern({
 		const el = rectMap.get(sq.id);
 		if (!el) return;
 
-		animate(el, { opacity: [0, maxOpacity] }, { duration, delay: sq.id * 0.1, ease: 'easeInOut' })
-			.then(() =>
-				animate(el, { opacity: [maxOpacity, 0] }, { duration, delay: repeatDelay, ease: 'easeInOut' }),
-			)
-			.then(() => {
-				// Reposition square and bump version so the reactive list stays in sync.
-				const list = squares.value.slice();
-				const idx = list.findIndex((s) => s.id === sq.id);
-				if (idx === -1) return;
-				const next: Square = { id: sq.id, pos: randomPos(), version: sq.version + 1 };
-				list[idx] = next;
-				squares.value = list;
-				animateSquare(next);
-			});
+		animate(el, { opacity: [0, maxOpacity] }, {
+			duration,
+			delay: sq.id * 0.1,
+			ease: 'easeInOut',
+		}).then(
+			() => animate(el, { opacity: [maxOpacity, 0] }, {
+				duration,
+				delay: repeatDelay,
+				ease: 'easeInOut',
+			}),
+		).then(() => {
+			// Reposition square and bump version so the reactive list stays in sync.
+			const list = squares.value.slice();
+			const idx = list.findIndex((s) => s.id === sq.id);
+			if (idx === -1) return;
+			const next: Square = { id: sq.id, pos: randomPos(), version: sq.version + 1 };
+			list[idx] = next;
+			squares.value = list;
+			animateSquare(next);
+		});
 	};
 
 	// Observe container size; generate initial squares once we have dimensions.
@@ -86,54 +92,69 @@ export function AnimatedGridPattern({
 		// Clear stale rect refs before rebuilding the square list.
 		rectMap.clear();
 
-		const list: Square[] = Array.from({ length: numSquares }, (_, i) => ({
-			id: i,
-			pos: [
-				Math.floor((Math.random() * w) / width),
-				Math.floor((Math.random() * h) / height),
-			],
-			version: 0,
-		}));
+		const list: Square[] = Array.from(
+			{ length: numSquares },
+			(_, i) => ({
+				id: i,
+				pos: [
+					Math.floor((Math.random() * w) / width),
+					Math.floor((Math.random() * h) / height),
+				],
+				version: 0,
+			}),
+		);
 		squares.value = list;
 		// Animations are started from the ref callback once the rects mount.
 	});
 
 	<>
-	<svg
-		ref={(el) => { svgRef.value = el; }}
-		aria-hidden="true"
-		class={cn(
-			'pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30',
-			className,
-		)}
-		{...rest}
-	>
-		<defs>
-			<pattern id={patternId} width={width} height={height} patternUnits="userSpaceOnUse" x={x} y={y}>
-				<path d={`M.5 ${height}V.5H${width}`} fill="none" strokeDasharray={strokeDasharray} />
-			</pattern>
-		</defs>
-		<rect width="100%" height="100%" fill={`url(#${patternId})`} />
-		<svg x={x} y={y} overflow="visible">
-			@for (const sq of squares.value; index i) {
-				<rect
-					ref={(el) => {
-						if (!el) { rectMap.delete(sq.id); return; }
-						const isNew = !rectMap.has(sq.id);
-						rectMap.set(sq.id, el as SVGRectElement);
-						// Start animation only when the rect is first mounted.
-						if (isNew) animateSquare(sq);
-					}}
-					width={width - 1}
-					height={height - 1}
-					x={sq.pos[0] * width + 1}
-					y={sq.pos[1] * height + 1}
-					fill="currentColor"
-					stroke="none"
-					opacity={0}
-				/>
-			}
+		<svg
+			ref={(el) => {
+				svgRef.value = el;
+			}}
+			aria-hidden="true"
+			class={cn(
+				'pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30',
+				className,
+			)}
+			{...rest}
+		>
+			<defs>
+				<pattern
+					id={patternId}
+					width={width}
+					height={height}
+					patternUnits="userSpaceOnUse"
+					x={x}
+					y={y}
+				>
+					<path d={`M.5 ${height}V.5H${width}`} fill="none" strokeDasharray={strokeDasharray} />
+				</pattern>
+			</defs>
+			<rect width="100%" height="100%" fill={`url(#${patternId})`} />
+			<svg x={x} y={y} overflow="visible">
+				@for (const sq of squares.value; index i) {
+					<rect
+						ref={(el) => {
+							if (!el) {
+								rectMap.delete(sq.id);
+								return;
+							}
+							const isNew = !rectMap.has(sq.id);
+							rectMap.set(sq.id, el as SVGRectElement);
+							// Start animation only when the rect is first mounted.
+							if (isNew) animateSquare(sq);
+						}}
+						width={width - 1}
+						height={height - 1}
+						x={sq.pos[0] * width + 1}
+						y={sq.pos[1] * height + 1}
+						fill="currentColor"
+						stroke="none"
+						opacity={0}
+					/>
+				}
+			</svg>
 		</svg>
-	</svg>
 	</>
 }

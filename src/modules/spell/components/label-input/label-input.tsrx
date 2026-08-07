@@ -64,51 +64,51 @@ export function LabelInput({
 
 	const isVisible = track(false);
 	const isPasswordType = track(() => type === 'password');
-	const inputType = track(() => isPasswordType.value ? (isVisible.value ? 'text' : 'password') : type);
+	const inputType = track(
+		() => isPasswordType.value ? (isVisible.value ? 'text' : 'password') : type,
+	);
 
 	function toggleVisibility() {
 		isVisible.value = !isVisible.value;
 	}
 
 	<>
-	<div class={cn('group relative w-full', className, containerClass)}>
-		<input
-			data-slot="label-input"
-			class={cn(
-				labelInputVariants({ ringColor, hasPasswordToggle: isPasswordType.value }),
-				inputClass,
-				'placeholder:opacity-0 placeholder:transition-opacity focus:placeholder:opacity-100 focus:placeholder:delay-100 focus:placeholder:duration-200',
-			)}
-			placeholder={placeholder}
-			type={inputType.value}
-			disabled={disabled}
-			id={inputId}
-			{...restProps}
-		/>
-
-		<label
-			class="bg-background text-muted-foreground pointer-events-none absolute inset-y-0 left-1.75 my-auto block h-fit origin-top-left -translate-y-[19px] scale-[.8] px-2 text-sm whitespace-nowrap transition-transform duration-200 will-change-transform peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-[19px] peer-focus:scale-[.8] dark:bg-neutral-950"
-			for={inputId}
-		>
-			{label}
-		</label>
-
-		@if (isPasswordType.value) {
-			<button
-				class="text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-md transition-[color,box-shadow] outline-none focus:z-10 focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
-				type="button"
-				onClick={toggleVisibility}
-				aria-label={isVisible.value ? 'Hide password' : 'Show password'}
-				aria-pressed={isVisible.value}
+		<div class={cn('group relative w-full', className, containerClass)}>
+			<input
+				data-slot="label-input"
+				class={cn(
+					labelInputVariants({ ringColor, hasPasswordToggle: isPasswordType.value }),
+					inputClass,
+					'placeholder:opacity-0 placeholder:transition-opacity focus:placeholder:opacity-100 focus:placeholder:delay-100 focus:placeholder:duration-200',
+				)}
+				placeholder={placeholder}
+				type={inputType.value}
 				disabled={disabled}
-			>
-				@if (isVisible.value) {
-					<LuEyeOff size="1rem" aria-hidden="true" />
-				} @else {
-					<LuEye size="1rem" aria-hidden="true" />
-				}
-			</button>
-		}
-	</div>
+				id={inputId}
+				{...restProps}
+			/>
+
+			<label
+				class="bg-background text-muted-foreground pointer-events-none absolute inset-y-0 left-1.75 my-auto block h-fit origin-top-left -translate-y-[19px] scale-[.8] px-2 text-sm whitespace-nowrap transition-transform duration-200 will-change-transform peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-[19px] peer-focus:scale-[.8] dark:bg-neutral-950"
+				for={inputId}
+			>{label}</label>
+
+			@if (isPasswordType.value) {
+				<button
+					class="text-muted-foreground/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 absolute inset-y-0 end-0 flex h-full w-9 items-center justify-center rounded-e-md transition-[color,box-shadow] outline-none focus:z-10 focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+					type="button"
+					onClick={toggleVisibility}
+					aria-label={isVisible.value ? 'Hide password' : 'Show password'}
+					aria-pressed={isVisible.value}
+					disabled={disabled}
+				>
+					@if (isVisible.value) {
+						<LuEyeOff size="1rem" aria-hidden="true" />
+					} @else {
+						<LuEye size="1rem" aria-hidden="true" />
+					}
+				</button>
+			}
+		</div>
 	</>
 }

@@ -104,8 +104,14 @@ export function DockIcon({
 			cancelSpring = springTo(
 				() => displaySize.value,
 				target,
-				{ stiffness: 150, damping: 12, mass: 0.1 },
-				(v) => { displaySize.value = v; },
+				{
+					stiffness: 150,
+					damping: 12,
+					mass: 0.1,
+				},
+				(v) => {
+					displaySize.value = v;
+				},
 			);
 		}
 
@@ -114,7 +120,9 @@ export function DockIcon({
 		mouseX.value;
 		updateTarget();
 
-		return () => { if (cancelSpring) cancelSpring(); };
+		return () => {
+			if (cancelSpring) cancelSpring();
+		};
 	});
 
 	const padding = track(() => Math.max(6, iconSize * 0.2));
@@ -131,30 +139,30 @@ export function DockIcon({
 	);
 
 	<>
-	@if (href) {
-		<a
-			ref={(el: HTMLElement | null) => { node.value = el; }}
-			aria-label={label}
-			class={sharedClass}
-			style={wrapperStyle.value}
-			href={href}
-		>
-			<div class="flex h-full w-full items-center justify-center">
-				{icon}
+		@if (href) {
+			<a
+				ref={(el: HTMLElement | null) => {
+					node.value = el;
+				}}
+				aria-label={label}
+				class={sharedClass}
+				style={wrapperStyle.value}
+				href={href}
+			>
+				<div class="flex h-full w-full items-center justify-center">{icon}</div>
+			</a>
+		} @else {
+			<div
+				ref={(el: HTMLElement | null) => {
+					node.value = el;
+				}}
+				aria-label={label}
+				class={sharedClass}
+				style={wrapperStyle.value}
+			>
+				<div class="flex h-full w-full items-center justify-center">{icon}</div>
 			</div>
-		</a>
-	} @else {
-		<div
-			ref={(el: HTMLElement | null) => { node.value = el; }}
-			aria-label={label}
-			class={sharedClass}
-			style={wrapperStyle.value}
-		>
-			<div class="flex h-full w-full items-center justify-center">
-				{icon}
-			</div>
-		</div>
-	}
+		}
 	</>
 }
 
@@ -185,28 +193,28 @@ export function Dock({
 	});
 
 	<>
-	<div
-		onMouseMove={handleMouseMove}
-		onMouseLeave={handleMouseLeave}
-		class={cn(
-			'mx-auto mt-8 flex h-14 w-max justify-center gap-2 rounded-2xl border p-2 backdrop-blur-md supports-backdrop-blur:bg-white/10 dark:supports-backdrop-blur:bg-black/10',
-			alignClass.value,
-			className,
-		)}
-	>
-		@for (const item of items; index i) {
-			<DockIcon
-				icon={item.icon}
-				label={item.label}
-				href={item.href}
-				class={item.class}
-				mouseX={mouseX}
-				iconSize={iconSize}
-				iconMagnification={iconMagnification}
-				disableMagnification={disableMagnification}
-				iconDistance={iconDistance}
-			/>
-		}
-	</div>
+		<div
+			onMouseMove={handleMouseMove}
+			onMouseLeave={handleMouseLeave}
+			class={cn(
+				'mx-auto mt-8 flex h-14 w-max justify-center gap-2 rounded-2xl border p-2 backdrop-blur-md supports-backdrop-blur:bg-white/10 dark:supports-backdrop-blur:bg-black/10',
+				alignClass.value,
+				className,
+			)}
+		>
+			@for (const item of items; index i) {
+				<DockIcon
+					icon={item.icon}
+					label={item.label}
+					href={item.href}
+					class={item.class}
+					mouseX={mouseX}
+					iconSize={iconSize}
+					iconMagnification={iconMagnification}
+					disableMagnification={disableMagnification}
+					iconDistance={iconDistance}
+				/>
+			}
+		</div>
 	</>
 }
