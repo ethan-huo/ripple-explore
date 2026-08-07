@@ -6,6 +6,7 @@ import { getComponentCode } from '../lib/get-component-code';
 import { toPascalCase } from '../lib/get-component-code';
 import { getComponentStyles } from '../lib/get-component-styles';
 import lucideIcons from '../lib/lucide-icons.tsrx?raw';
+import trackSplit from '../lib/track-split.ts?raw';
 
 export function OpenInStackblitz({ id }: { id: string }) @{
 	<>
@@ -27,6 +28,7 @@ function openInStackblitz(id: string) {
 			files: {
 				[`src/${toPascalCase(id)}.tsrx`]: getComponentCode(id),
 				'src/lib/lucide-icons.tsrx': lucideIcons,
+				'src/lib/track-split.ts': trackSplit,
 				'src/index.ts': getIndexTS(id),
 				'src/styles.css': getStylesCSS(comp.package ?? id),
 				'index.html': indexHtml(comp.label),

@@ -1,4 +1,4 @@
-import * as demos from './demos/index.tsrx';
+import * as demos from '@celados/ripple-ark/demos';
 import { track } from 'ripple';
 
 function toCamelCase(str: string): string {

@@ -31,7 +31,7 @@
 		"vite": "^7.1.4"
 	},
 	"dependencies": {
-		"@celados/ripple-ark": "0.1.1",
+		"@celados/ripple-ark": "0.2.5",
 		"@ripple-ts/adapter-node": "^0.3.118",
 		"@ripple-ts/adapter-vercel": "^0.3.118",
 		"@stackblitz/sdk": "^1.11.0",
