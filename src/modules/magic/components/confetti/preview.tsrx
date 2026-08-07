@@ -16,13 +16,13 @@ export function Preview() @{
 					setTimeout(() => { active.value = true; }, 10);
 				}}
 			>
-				🎉 {'Burst from wrapper'}
+				🎉 Burst from wrapper
 			</button>
 		</Confetti>
 
 		{/* Self-contained button that fires its own burst */}
 		<ConfettiButton>
-			{'🎊 Click for Confetti'}
+			🎊 Click for Confetti
 		</ConfettiButton>
 	</div>
 	</>

@@ -4,7 +4,7 @@ export function Preview() @{
 	<>
 	<div class="flex flex-col items-center justify-center gap-6 py-12">
 		<div class="flex flex-col items-center gap-2">
-			<p class="text-xs uppercase tracking-widest text-muted-foreground">{'On mount'}</p>
+			<p class="text-xs uppercase tracking-widest text-muted-foreground">On mount</p>
 			<SpecialText
 				text="Hello, world!"
 				class="text-lg text-foreground"
@@ -13,9 +13,9 @@ export function Preview() @{
 		</div>
 
 		<div class="flex flex-col items-center gap-2">
-			<p class="text-xs uppercase tracking-widest text-muted-foreground">{'Delayed start'}</p>
+			<p class="text-xs uppercase tracking-widest text-muted-foreground">Delayed start</p>
 			<SpecialText
-				text="ripple-zag"
+				text="ripple-ark"
 				class="text-2xl font-bold text-primary"
 				delay={0.5}
 				speed={25}
@@ -23,9 +23,9 @@ export function Preview() @{
 		</div>
 
 		<div class="flex flex-col items-center gap-2">
-			<p class="text-xs uppercase tracking-widest text-muted-foreground">{'From children'}</p>
+			<p class="text-xs uppercase tracking-widest text-muted-foreground">From children</p>
 			<SpecialText class="text-lg text-foreground" speed={20}>
-				{'special text'}
+				special text
 			</SpecialText>
 		</div>
 	</div>

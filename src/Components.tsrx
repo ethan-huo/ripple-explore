@@ -18,7 +18,7 @@ export function Components() @{
 
   <>
   <head>
-    <title>{"Components | ZagRipple"}</title>
+    <title>Components | ZagRipple</title>
   </head>
 
   <Navigation noSearch section="components" />
@@ -27,11 +27,11 @@ export function Components() @{
     // Header
     <div class="mb-10 max-w-[48rem]">
       <h1 class="mb-4 text-[2.125rem] font-bold leading-tight">
-        <span class="text-primary">{"Components"}</span>
+        <span class="text-primary">Components</span>
       </h1>
       <p class="mb-6 text-[1rem] leading-7 text-muted-foreground">
-        {`Explore our comprehensive collection of accessible, customizable
-        components built with Zag.js for Ripple TS.`}
+        Explore our comprehensive collection of accessible, customizable
+        components built with Zag.js for Ripple TS.
       </p>
 
       // Search
@@ -73,7 +73,7 @@ export function Components() @{
                     variant="secondary"
                     class="border-border bg-card text-xs text-muted-foreground"
                   >
-                    {'Beta'}
+                    Beta
                   </Badge>
                 }
               </div>
@@ -85,7 +85,7 @@ export function Components() @{
 
               // Arrow indicator
               <div class="mt-4 flex items-center text-xs text-muted-foreground transition-colors group-hover:text-primary">
-                <span>{'View docs'}</span>
+                <span>View docs</span>
                 <svg
                   class="w-3 h-3 ml-1 transform group-hover:translate-x-1 transition-transform duration-300"
                   fill="none"
@@ -113,17 +113,17 @@ export function Components() @{
           <div class="text-2xl font-bold text-primary">
             {components.length}
           </div>
-          <div class="text-sm text-muted-foreground">{'Components'}</div>
+          <div class="text-sm text-muted-foreground">Components</div>
         </div>
         <div class="w-px h-8 bg-border" />
         <div>
-          <div class="text-2xl font-bold text-primary">{'100%'}</div>
-          <div class="text-sm text-muted-foreground">{'Accessible'}</div>
+          <div class="text-2xl font-bold text-primary">100%</div>
+          <div class="text-sm text-muted-foreground">Accessible</div>
         </div>
         <div class="w-px h-8 bg-border" />
         <div>
-          <div class="text-2xl font-bold text-primary">{'TypeScript'}</div>
-          <div class="text-sm text-muted-foreground">{'First-class'}</div>
+          <div class="text-2xl font-bold text-primary">TypeScript</div>
+          <div class="text-sm text-muted-foreground">First-class</div>
         </div>
       </div>
     </div>

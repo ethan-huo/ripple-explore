@@ -72,8 +72,8 @@ export function HomeModules() @{
 	<>
 	<section class="mx-auto max-w-[89rem] px-6 pb-24">
 		<div class="mb-6 border-t border-border pt-8">
-			<h2 class="text-lg font-semibold">{'Explore the modules'}</h2>
-			<p class="text-sm text-muted-foreground">{'Each section is its own corner of the playground.'}</p>
+			<h2 class="text-lg font-semibold">Explore the modules</h2>
+			<p class="text-sm text-muted-foreground">Each section is its own corner of the playground.</p>
 		</div>
 
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -105,7 +105,7 @@ export function HomeModules() @{
 					</p>
 
 					<div class={cn('mt-4 flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors', card.hover)}>
-						<span>{'Open'}</span>
+						<span>Open</span>
 						<LuArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
 					</div>
 				</a>

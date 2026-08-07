@@ -319,7 +319,7 @@ export function CollapseButton({
 		{...rest}
 	>
 		{children}
-		<span class="sr-only">{'Toggle'}</span>
+		<span class="sr-only">Toggle</span>
 	</button>
 	</>
 }

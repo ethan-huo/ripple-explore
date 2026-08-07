@@ -10,7 +10,7 @@ export function CSSVariables({id}:any) @{
   <>
   @try {
     <Card class="p-5">
-        <h3 class="text-base font-semibold mb-4">{'CSS Variables'}</h3>
+        <h3 class="text-base font-semibold mb-4">CSS Variables</h3>
         <div class="space-y-6">
           @if(data.value){
             @for(const [part, vars] of Object.entries(data.value)) {
@@ -21,10 +21,10 @@ export function CSSVariables({id}:any) @{
                             <thead>
                                 <tr class="border-b border-border">
                                   <th class="text-left py-2 font-semibold w-48">
-                                    {"Variable"}
+                                    Variable
                                   </th>
                                   <th class="text-left py-2 font-semibold">
-                                    {"Description"}
+                                    Description
                                   </th>
                                 </tr>
                               </thead>

@@ -8,7 +8,7 @@ export function Preview() @{
 			<Kbd keys={['K']} />
 		</div>
 		<div class="flex items-center gap-2 text-sm text-muted-foreground">
-			<span>{'Press and hold'}</span>
+			<span>Press and hold</span>
 			<Kbd keys={['shift']} listenToKeyboard />
 			<Kbd keys={['A']} listenToKeyboard />
 		</div>

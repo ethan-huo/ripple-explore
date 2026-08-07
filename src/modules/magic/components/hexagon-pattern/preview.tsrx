@@ -11,7 +11,7 @@ export function Preview() @{
 			class="fill-primary/20 stroke-primary/40"
 		/>
 		<div class="relative z-10 flex h-full items-center justify-center">
-			<span class="text-sm font-medium text-foreground/60">{'Hexagon Pattern'}</span>
+			<span class="text-sm font-medium text-foreground/60">Hexagon Pattern</span>
 		</div>
 	</div>
 	</>

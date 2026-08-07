@@ -77,7 +77,7 @@ export function Preview() @{
 			<span class="text-sm font-medium text-primary-foreground">{current.value.label}</span>
 		</div>
 
-		<p class="text-xs text-muted-foreground">{'Pixel grid animation cycling states'}</p>
+		<p class="text-xs text-muted-foreground">Pixel grid animation cycling states</p>
 	</div>
 	</>
 }

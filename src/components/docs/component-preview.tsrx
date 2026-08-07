@@ -23,10 +23,10 @@ export function ComponentPreview({
 	<div class="overflow-hidden rounded-lg border border-border bg-card">
 		<div class="flex items-center gap-1 border-b border-border bg-muted/30 px-2 py-1.5">
 			<button type="button" onClick={() => (tab.value = 'preview')} class={tabClass('preview')}>
-				{'Preview'}
+				Preview
 			</button>
 			<button type="button" onClick={() => (tab.value = 'code')} class={tabClass('code')}>
-				{'Code'}
+				Code
 			</button>
 		</div>
 

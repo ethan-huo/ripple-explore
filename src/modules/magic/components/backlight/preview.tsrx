@@ -12,7 +12,7 @@ export function Preview() @{
 		</Backlight>
 		<Backlight blur={8}>
 			<span class="text-2xl font-bold text-primary">
-				{'Backlight'}
+				Backlight
 			</span>
 		</Backlight>
 	</div>

@@ -12,7 +12,7 @@ export function Preview() @{
 			class="text-primary/60 fill-primary/20 stroke-primary/20"
 		/>
 		<div class="relative z-10 flex h-full items-center justify-center">
-			<span class="text-sm font-medium text-foreground/60">{'Animated Grid Pattern'}</span>
+			<span class="text-sm font-medium text-foreground/60">Animated Grid Pattern</span>
 		</div>
 	</div>
 	</>

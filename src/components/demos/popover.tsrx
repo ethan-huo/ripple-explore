@@ -1,38 +1,36 @@
-import * as popover from '@zag-js/popover';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track, Portal } from 'ripple';
+import { usePopover } from '@celados/ripple-ark';
+import { Portal } from 'ripple';
 import { LuX } from '../../lib/lucide-icons.tsrx';
 
 export function Popover() @{
-	let service = useMachine(popover.machine, {
+	let api = usePopover({
 		id: 'popover',
 		portalled: true,
 	});
-	let api = track(() => popover.connect(service, normalizeProps));
 
 	<>
-	<button {...api.value.getTriggerProps()}>{'Click me'}</button>
-	<Portal target={document.body}>
-		<div {...api.value.getPositionerProps()}>
-			<div {...api.value.getContentProps()}>
-				<div {...api.value.getArrowProps()}>
-					<div {...api.value.getArrowTipProps()} />
-				</div>
+		<button {...api.value.getTriggerProps()}>Click me</button>
+		<Portal target={document.body}>
+			<div {...api.value.getPositionerProps()}>
+				<div {...api.value.getContentProps()}>
+					<div {...api.value.getArrowProps()}>
+						<div {...api.value.getArrowTipProps()} />
+					</div>
 
-				<div>
-					<div {...api.value.getTitleProps()}>
-						<b>{'Quick Settings'}</b>
+					<div>
+						<div {...api.value.getTitleProps()}>
+							<b>Quick Settings</b>
+						</div>
+						<div {...api.value.getDescriptionProps()}>
+							Adjust your preferences and account settings from this convenient panel.
+						</div>
+						<button>Update Profile</button>
 					</div>
-					<div {...api.value.getDescriptionProps()}>
-						{'Adjust your preferences and account settings from this convenient panel.'}
-					</div>
-					<button>{'Update Profile'}</button>
+					<button {...api.value.getCloseTriggerProps()}>
+						<LuX />
+					</button>
 				</div>
-				<button {...api.value.getCloseTriggerProps()}>
-					<LuX />
-				</button>
 			</div>
-		</div>
-	</Portal>
+		</Portal>
 	</>
 }

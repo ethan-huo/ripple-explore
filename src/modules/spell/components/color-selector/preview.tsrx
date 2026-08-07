@@ -14,7 +14,7 @@ export function Preview() @{
 			onColorSelect={(color: string) => { selected.value = color; }}
 		/>
 		<p class="text-sm text-muted-foreground">
-			{'Selected: '}
+			Selected:{' '}
 			<span
 				class="font-medium"
 				style={`color: var(--color-${selected.value}-500)`}

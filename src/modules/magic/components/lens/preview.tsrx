@@ -14,8 +14,8 @@ export function Preview() @{
 				class="h-56 w-full object-cover"
 			/>
 			<div class="p-4">
-				<h3 class="font-semibold text-foreground">{'Mountain Vista'}</h3>
-				<p class="text-sm text-muted-foreground">{'Hover to zoom in and explore the detail.'}</p>
+				<h3 class="font-semibold text-foreground">Mountain Vista</h3>
+				<p class="text-sm text-muted-foreground">Hover to zoom in and explore the detail.</p>
 			</div>
 		</div>
 	</Lens>

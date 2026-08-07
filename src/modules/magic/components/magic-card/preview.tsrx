@@ -9,10 +9,10 @@ export function Preview() @{
 			gradientTo="#FE8BBB"
 		>
 			<div class="flex h-full flex-col justify-between">
-				<span class="text-xs uppercase tracking-widest text-muted-foreground">{'Magic'}</span>
+				<span class="text-xs uppercase tracking-widest text-muted-foreground">Magic</span>
 				<div>
-					<h3 class="text-xl font-bold text-foreground">{'Magic Card'}</h3>
-					<p class="mt-1 text-sm text-muted-foreground">{'Move your cursor to reveal the gradient border.'}</p>
+					<h3 class="text-xl font-bold text-foreground">Magic Card</h3>
+					<p class="mt-1 text-sm text-muted-foreground">Move your cursor to reveal the gradient border.</p>
 				</div>
 			</div>
 		</MagicCard>
@@ -23,10 +23,10 @@ export function Preview() @{
 			gradientColor="#1a1a2e"
 		>
 			<div class="flex h-full flex-col justify-between">
-				<span class="text-xs uppercase tracking-widest text-muted-foreground">{'Custom'}</span>
+				<span class="text-xs uppercase tracking-widest text-muted-foreground">Custom</span>
 				<div>
-					<h3 class="text-xl font-bold text-foreground">{'Blue & Red'}</h3>
-					<p class="mt-1 text-sm text-muted-foreground">{'Customisable gradient colors.'}</p>
+					<h3 class="text-xl font-bold text-foreground">Blue &amp; Red</h3>
+					<p class="mt-1 text-sm text-muted-foreground">Customisable gradient colors.</p>
 				</div>
 			</div>
 		</MagicCard>

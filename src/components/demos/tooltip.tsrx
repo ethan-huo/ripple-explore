@@ -1,26 +1,24 @@
-import * as tooltip from '@zag-js/tooltip';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track, Portal } from 'ripple';
+import { useTooltip } from '@celados/ripple-ark';
+import { Portal } from 'ripple';
 
 export function Tooltip() @{
-	let service = useMachine(tooltip.machine, {
+	let api = useTooltip({
 		id: 'tooltip',
 	});
-	let api = track(() => tooltip.connect(service, normalizeProps));
 
 	<>
-	<button {...api.value.getTriggerProps()}>{'Hover me'}</button>
-	<Portal target={document.body}>
-		@if (api.value.open) {
-			<div {...api.value.getPositionerProps()}>
-				<div {...api.value.getContentProps()}>
-					<div {...api.value.getArrowProps()}>
-						<div {...api.value.getArrowTipProps()} />
+		<button {...api.value.getTriggerProps()}>Hover me</button>
+		<Portal target={document.body}>
+			@if (api.value.open) {
+				<div {...api.value.getPositionerProps()}>
+					<div {...api.value.getContentProps()}>
+						<div {...api.value.getArrowProps()}>
+							<div {...api.value.getArrowTipProps()} />
+						</div>
+						Tooltip
 					</div>
-					{'Tooltip'}
 				</div>
-			</div>
-		}
-	</Portal>
+			}
+		</Portal>
 	</>
 }

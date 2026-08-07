@@ -31,7 +31,7 @@ export function ModuleLanding({ module }: { module: ModuleId }) @{
 			<p class="mb-4 text-[1rem] leading-7 text-muted-foreground">{mod.description}</p>
 			@if (mod.credit) {
 				<p class="mb-6 text-sm text-muted-foreground">
-					{'Ported to Ripple from '}
+					Ported to Ripple from{' '}
 					<a
 						href={mod.credit.href}
 						target="_blank"
@@ -57,7 +57,7 @@ export function ModuleLanding({ module }: { module: ModuleId }) @{
 
 		@if (mod.components.length === 0) {
 			<div class="rounded-lg border border-dashed border-border px-6 py-16 text-center text-muted-foreground">
-				{'Components for this module are being ported. Check back soon.'}
+				Components for this module are being ported. Check back soon.
 			</div>
 		} @else {
 			<div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -76,7 +76,7 @@ export function ModuleLanding({ module }: { module: ModuleId }) @{
 								</div>
 								<p class="text-sm leading-relaxed text-muted-foreground">{comp.description}</p>
 								<div class="mt-4 flex items-center text-xs text-muted-foreground transition-colors group-hover:text-primary">
-									<span>{'View docs'}</span>
+									<span>View docs</span>
 									<svg class="ml-1 h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
 									</svg>

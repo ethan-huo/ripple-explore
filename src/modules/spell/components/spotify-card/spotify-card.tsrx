@@ -153,7 +153,7 @@ export function SpotifyCard({
 			)}
 			{...restProps}
 		>
-			<p class="text-sm">{'Failed to load Spotify data'}</p>
+			<p class="text-sm">Failed to load Spotify data</p>
 		</div>
 	} @else {
 		<div

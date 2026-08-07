@@ -29,7 +29,7 @@ const QRCodeLib = QRCodePackage as {
 };
 
 function isInFinderPattern(row: number, col: number, size: number): boolean {
-	return (row < 7 && col < 7) || (row < 7 && col >= size - 7) || (row >= size - 7 && col < 7);
+	return row < 7 && col < 7 || row < 7 && col >= size - 7 || row >= size - 7 && col < 7;
 }
 
 export function QRCode({
@@ -54,11 +54,13 @@ export function QRCode({
 	const moduleSize = track(() => (moduleCount.value ? size / moduleCount.value : 0));
 	const circleRadius = track(() => moduleSize.value / 3);
 
-	const finderPositions = track((): [number, number][] => [
-		[0, 0],
-		[0, moduleCount.value - 7],
-		[moduleCount.value - 7, 0],
-	]);
+	const finderPositions = track(
+		(): [number, number][] => [
+			[0, 0],
+			[0, moduleCount.value - 7],
+			[moduleCount.value - 7, 0],
+		],
+	);
 
 	const finderSize = track(() => 7 * moduleSize.value);
 	const innerPadding = track(() => moduleSize.value);
@@ -82,54 +84,54 @@ export function QRCode({
 	});
 
 	<>
-	@if (qrData.value) {
-		<svg
-			width={size}
-			height={size}
-			viewBox={`0 0 ${size} ${size}`}
-			xmlns="http://www.w3.org/2000/svg"
-			aria-label={`QR code for ${value}`}
-			class={cn('block', className)}
-			{...restProps}
-		>
-			<rect width={size} height={size} fill={bgColor} rx="12" ry="12" />
+		@if (qrData.value) {
+			<svg
+				width={size}
+				height={size}
+				viewBox={`0 0 ${size} ${size}`}
+				xmlns="http://www.w3.org/2000/svg"
+				aria-label={`QR code for ${value}`}
+				class={cn('block', className)}
+				{...restProps}
+			>
+				<rect width={size} height={size} fill={bgColor} rx="12" ry="12" />
 
-			@for (const fp of finderPositions.value; index fi; key fi) {
-				<g>
-					<rect
-						x={fp[1] * moduleSize.value}
-						y={fp[0] * moduleSize.value}
-						width={finderSize.value}
-						height={finderSize.value}
-						fill={fgColor}
-						rx="12"
-						ry="12"
-					/>
-					<rect
-						x={fp[1] * moduleSize.value + innerPadding.value}
-						y={fp[0] * moduleSize.value + innerPadding.value}
-						width={innerWhiteSize.value}
-						height={innerWhiteSize.value}
-						fill={bgColor}
-						rx="8"
-						ry="8"
-					/>
-					<rect
-						x={fp[1] * moduleSize.value + innerPadding.value * 2}
-						y={fp[0] * moduleSize.value + innerPadding.value * 2}
-						width={innerBlackSize.value}
-						height={innerBlackSize.value}
-						fill={fgColor}
-						rx="3"
-						ry="3"
-					/>
-				</g>
-			}
+				@for (const fp of finderPositions.value; key fp) {
+					<g>
+						<rect
+							x={fp[1] * moduleSize.value}
+							y={fp[0] * moduleSize.value}
+							width={finderSize.value}
+							height={finderSize.value}
+							fill={fgColor}
+							rx="12"
+							ry="12"
+						/>
+						<rect
+							x={fp[1] * moduleSize.value + innerPadding.value}
+							y={fp[0] * moduleSize.value + innerPadding.value}
+							width={innerWhiteSize.value}
+							height={innerWhiteSize.value}
+							fill={bgColor}
+							rx="8"
+							ry="8"
+						/>
+						<rect
+							x={fp[1] * moduleSize.value + innerPadding.value * 2}
+							y={fp[0] * moduleSize.value + innerPadding.value * 2}
+							width={innerBlackSize.value}
+							height={innerBlackSize.value}
+							fill={fgColor}
+							rx="3"
+							ry="3"
+						/>
+					</g>
+				}
 
-			@for (const dot of circles.value; index ci; key ci) {
-				<circle cx={dot.cx} cy={dot.cy} r={circleRadius.value} fill={fgColor} />
-			}
-		</svg>
-	}
+				@for (const dot of circles.value; key dot) {
+					<circle cx={dot.cx} cy={dot.cy} r={circleRadius.value} fill={fgColor} />
+				}
+			</svg>
+		}
 	</>
 }

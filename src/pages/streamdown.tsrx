@@ -7,7 +7,7 @@ import { StreamdownPlayground } from '@/extensions/streamdown-playground.tsrx';
 export function StreamdownPage() @{
 	<>
 	<Layout>
-		<ClientOnly fallback={<div class="flex min-h-screen items-center justify-center text-muted-foreground">{'Loading playground…'}</div>}>
+		<ClientOnly fallback={<div class="flex min-h-screen items-center justify-center text-muted-foreground">Loading playground…</div>}>
 			<StreamdownPlayground />
 		</ClientOnly>
 	</Layout>

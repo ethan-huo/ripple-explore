@@ -7,7 +7,7 @@ export function Preview() @{
 		repeat
 		speed={1.2}
 	>
-		{'Gradient Wave'}
+		Gradient Wave
 	</GradientWaveText>
 	</>
 }

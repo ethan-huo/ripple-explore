@@ -1,27 +1,25 @@
-import * as scrollArea from '@zag-js/scroll-area';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track } from 'ripple';
+import { useScrollArea } from '@celados/ripple-ark';
 
 export function ScrollArea() @{
-	let service = useMachine(scrollArea.machine, {
+	let api = useScrollArea({
 		id: 'scroll-area',
 	});
-	let api = track(() => scrollArea.connect(service, normalizeProps));
 
 	<>
-	<div {...api.value.getRootProps()}>
-		<div {...api.value.getViewportProps()}>
-			<div {...api.value.getContentProps()}>
-				@for (const index of Array.from({length: 50}, (_, i) => i)) {
-					<div>
-						{"Item "}{index + 1}
-					</div>
-				}
+		<div {...api.value.getRootProps()}>
+			<div {...api.value.getViewportProps()}>
+				<div {...api.value.getContentProps()}>
+					@for (const index of Array.from({ length: 50 }, (_, i) => i)) {
+						<div>
+							Item
+							{index + 1}
+						</div>
+					}
+				</div>
+			</div>
+			<div {...api.value.getScrollbarProps()}>
+				<div {...api.value.getThumbProps()} />
 			</div>
 		</div>
-		<div {...api.value.getScrollbarProps()}>
-			<div {...api.value.getThumbProps()} />
-		</div>
-	</div>
 	</>
 }

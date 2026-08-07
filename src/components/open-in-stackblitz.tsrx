@@ -9,36 +9,40 @@ import lucideIcons from '../lib/lucide-icons.tsrx?raw';
 
 export function OpenInStackblitz({ id }: { id: string }) @{
 	<>
-	<Button data-id='stackblitz' onClick={() => openInStackblitz(id)} variant='outline' size='sm'>
-		<LuPlay class='h-3 w-3 mr-1.5' />
-		{'Open in StackBlitz'}
-		<LuExternalLink class='h-3 w-3 ml-1.5' />
-	</Button>
+		<Button data-id="stackblitz" onClick={() => openInStackblitz(id)} variant="outline" size="sm">
+			<LuPlay class="h-3 w-3 mr-1.5" />
+			Open in StackBlitz
+			<LuExternalLink class="h-3 w-3 ml-1.5" />
+		</Button>
 	</>
 }
 
 function openInStackblitz(id: string) {
-	const comp = components.find(comp => comp.id === id);
-	sdk.openProject({
-		title: 'Zag Ripple - ' + comp.label,
-		description: comp.description,
-		template: 'node',
-		files: {
-			[`src/${toPascalCase(id)}.tsrx`]: getComponentCode(id),
-			'src/lib/lucide-icons.tsrx': lucideIcons,
-			'src/index.ts': getIndexTS(id),
-			'src/styles.css': getStylesCSS(comp.package ?? id),
-			'index.html': indexHtml(comp.label),
-			'package.json': packageJson(id),
-			'tsrx.d.ts': `declare module '*.tsrx';`,
-			'vite.config.js': viteConfig,
-			'tsconfig.json': JSON.stringify(tsConfig),
+	const comp = components.find((comp) => comp.id === id);
+	sdk.openProject(
+		{
+			title: 'Zag Ripple - ' + comp.label,
+			description: comp.description,
+			template: 'node',
+			files: {
+				[`src/${toPascalCase(id)}.tsrx`]: getComponentCode(id),
+				'src/lib/lucide-icons.tsrx': lucideIcons,
+				'src/index.ts': getIndexTS(id),
+				'src/styles.css': getStylesCSS(comp.package ?? id),
+				'index.html': indexHtml(comp.label),
+				'package.json': packageJson(id),
+				'tsrx.d.ts': `declare module '*.tsrx';`,
+				'vite.config.js': viteConfig,
+				'tsconfig.json': JSON.stringify(tsConfig),
+				'.npmrc': '@celados:registry=https://npm.celados.com',
+			},
 		},
-	}, {
-		openFile: `src/index.ts,src/${toPascalCase(id)}.tsrx`,
-		showSidebar: false,
-		newWindow: true,
-	});
+		{
+			openFile: `src/index.ts,src/${toPascalCase(id)}.tsrx`,
+			showSidebar: false,
+			newWindow: true,
+		},
+	);
 }
 
 const getStylesCSS = (id: string) => {
@@ -51,10 +55,14 @@ const getStylesCSS = (id: string) => {
 };
 
 const getIndexTS = (id: string) => `import { mount } from 'ripple';
-import { ${toPascalCase(id)} } from './${toPascalCase(id)}.tsrx';
+import { ${toPascalCase(
+	id,
+)} } from './${toPascalCase(id)}.tsrx';
 import './styles.css';
 
-mount(${toPascalCase(id)}, {
+mount(${toPascalCase(
+	id,
+)}, {
 	target: document.getElementById('root'),
 });`;
 
@@ -77,53 +85,57 @@ const indexHtml = (label: string) => {
 `;
 };
 
-const packageJson = (id: string) => JSON.stringify({
-	'name': `ripple-zag-${id}-demo`,
-	'version': '0.0.0',
-	'description': '',
-	'type': 'module',
-	'engines': {
-		'node': '>=20.0.0',
+const packageJson = (id: string) => JSON.stringify(
+	{
+		name: `ripple-ark-${id}-demo`,
+		version: '0.0.0',
+		description: '',
+		type: 'module',
+		engines: {
+			node: '>=20.0.0',
+		},
+		scripts: {
+			start: 'vite',
+			dev: 'vite',
+			build: 'vite build',
+			serve: 'vite preview',
+			format: 'prettier --write .',
+			'format:check': 'prettier --check .',
+		},
+		license: 'MIT',
+		devDependencies: {
+			prettier: 'latest',
+			'@tsrx/prettier-plugin': 'latest',
+			typescript: '^5.9.2',
+			vite: '^7.1.4',
+			'@ripple-ts/vite-plugin': 'latest',
+		},
+		dependencies: {
+			'@celados/ripple-ark': 'latest',
+			[`@zag-js/${id}`]: 'latest',
+			'@zag-js/i18n-utils': 'latest',
+			ripple: 'latest',
+			tailwindcss: '^4.1.9',
+			'tw-animate-css': '1.3.3',
+			'@tailwindcss/vite': '^4.1.13',
+		},
 	},
-	'scripts': {
-		'start': 'vite',
-		'dev': 'vite',
-		'build': 'vite build',
-		'serve': 'vite preview',
-		'format': 'prettier --write .',
-		'format:check': 'prettier --check .',
-	},
-	'license': 'MIT',
-	'devDependencies': {
-		'prettier': 'latest',
-		'@tsrx/prettier-plugin': 'latest',
-		'typescript': '^5.9.2',
-		'vite': '^7.1.4',
-		'@ripple-ts/vite-plugin': 'latest',
-	},
-	'dependencies': {
-		[`@zag-js/${id}`]: 'latest',
-		'@zag-js/i18n-utils': 'latest',
-		'ripple': 'latest',
-		'ripple-zag': 'latest',
-		'tailwindcss': '^4.1.9',
-		"tw-animate-css": "1.3.3",
-		"@tailwindcss/vite": "^4.1.13",
-	},
-}, null, 2);
+	null,
+	2,
+);
 
 const tsConfig = {
-	'compilerOptions': {
-		'target': 'ESNext',
-		'module': 'ESNext',
-		'lib': ['ES2022', 'DOM', 'DOM.Iterable'],
-		'allowSyntheticDefaultImports': true,
-		'esModuleInterop': true,
-		'moduleResolution': 'bundler',
-		'jsx': 'preserve',
-		'jsxImportSource': 'ripple',
-		'noEmit': true,
-		'isolatedModules': true,
+	compilerOptions: {
+		target: 'ESNext',
+		module: 'ESNext',
+		lib: ['ES2022', 'DOM', 'DOM.Iterable'],
+		allowSyntheticDefaultImports: true,
+		esModuleInterop: true,
+		moduleResolution: 'bundler',
+		jsx: 'preserve',
+		jsxImportSource: 'ripple',
+		noEmit: true,
+		isolatedModules: true,
 	},
 };
 

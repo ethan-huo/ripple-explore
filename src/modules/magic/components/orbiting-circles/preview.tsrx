@@ -4,7 +4,7 @@ export function Preview() @{
 	<>
 	<div class="relative flex h-72 w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-border bg-card">
 		<span class="pointer-events-none bg-linear-to-b from-foreground to-foreground/40 bg-clip-text text-center text-5xl font-semibold leading-none text-transparent">
-			{'Zag'}
+			Zag
 		</span>
 
 		{/* Inner orbit — two icons, offset by half duration */}

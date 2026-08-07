@@ -16,7 +16,7 @@ export function Preview() @{
 			<FallbackAvatar name="Alice Johnson" size={80} />
 			<FallbackAvatar name="Alice Johnson" size={96} />
 		</div>
-		<p class="text-xs text-muted-foreground">{'Hover an avatar to animate · Same name = same colors'}</p>
+		<p class="text-xs text-muted-foreground">Hover an avatar to animate · Same name = same colors</p>
 	</div>
 	</>
 }

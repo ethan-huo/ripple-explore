@@ -8,14 +8,14 @@ export function Preview() @{
 			colors={{ first: '#9E7AFF', second: '#FE8BBB' }}
 			class="text-5xl font-bold"
 		>
-			{'Sparkles'}
+			Sparkles
 		</SparklesText>
 		<SparklesText
 			sparklesCount={8}
 			colors={{ first: '#FFD700', second: '#FF6B6B' }}
 			class="text-3xl font-semibold text-foreground"
 		>
-			{'Magic Text'}
+			Magic Text
 		</SparklesText>
 	</div>
 	</>

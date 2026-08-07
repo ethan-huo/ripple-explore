@@ -1,26 +1,20 @@
-import * as qrCode from '@zag-js/qr-code';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track } from 'ripple';
+import { useQrCode } from '@celados/ripple-ark';
 
 export function QrCode() @{
-	let service = useMachine(qrCode.machine, {
+	let api = useQrCode({
 		id: 'qr-code',
 		value: 'https://www.tsrxjs.com',
-		encoding: { ecc: "H" },
+		encoding: { ecc: 'H' },
 	});
-	let api = track(() => qrCode.connect(service, normalizeProps));
 
 	<>
-	<div {...api.value.getRootProps()}>
-		<svg {...api.value.getFrameProps()}>
-			<path {...api.value.getPatternProps()} />
-		</svg>
-		<div {...api.value.getOverlayProps()}>
-			<img
-				src="https://www.tsrxjs.com/favicon.svg"
-				alt=""
-			/>
+		<div {...api.value.getRootProps()}>
+			<svg {...api.value.getFrameProps()}>
+				<path {...api.value.getPatternProps()} />
+			</svg>
+			<div {...api.value.getOverlayProps()}>
+				<img src="https://www.tsrxjs.com/favicon.svg" alt="" />
+			</div>
 		</div>
-	</div>
 	</>
 }

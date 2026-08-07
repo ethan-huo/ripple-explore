@@ -11,13 +11,13 @@ export function Preview() @{
 			<span class="text-sm">🎉</span>
 			<hr class="mx-2 h-4 w-px shrink-0 bg-neutral-500" />
 			<AnimatedGradientText class="text-sm font-medium">
-				{'Introducing Magic for Ripple'}
+				Introducing Magic for Ripple
 			</AnimatedGradientText>
 			<LuChevronRight class="ml-1 size-4 text-muted-foreground transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
 		</div>
 
 		<AnimatedGradientText class="text-4xl font-bold tracking-tight">
-			{'Animated Gradient Text'}
+			Animated Gradient Text
 		</AnimatedGradientText>
 	</div>
 

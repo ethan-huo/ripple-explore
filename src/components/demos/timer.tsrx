@@ -1,46 +1,38 @@
-import * as timer from '@zag-js/timer';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track } from 'ripple';
-
+import { parseTimerDuration, useTimer } from '@celados/ripple-ark';
 
 export function Timer() @{
-	let service = useMachine(timer.machine, {
+	let api = useTimer({
 		id: 'timer',
 		countdown: true,
 		autoStart: true,
-		startMs:  timer.parse({ days: 2, seconds: 10 }),
+		startMs: parseTimerDuration({ days: 2, seconds: 10 }),
 		interval: 1000,
 	});
-	let api = track(() => timer.connect(service, normalizeProps));
 
 	<>
-	<div {...api.value.getRootProps()}>
-		<div {...api.value.getAreaProps()}>
-			<div {...api.value.getItemProps({ type: "days" })}>
-				{api.value.formattedTime.days}
+		<div {...api.value.getRootProps()}>
+			<div {...api.value.getAreaProps()}>
+				<div {...api.value.getItemProps({ type: 'days' })}>{api.value.formattedTime.days}</div>
+				<div {...api.value.getSeparatorProps()}>:</div>
+				<div {...api.value.getItemProps({ type: 'hours' })}>{api.value.formattedTime.hours}</div>
+				<div {...api.value.getSeparatorProps()}>:</div>
+				<div
+					{...api.value.getItemProps({ type: 'minutes' })}
+				>{api.value.formattedTime.minutes}</div>
+				<div {...api.value.getSeparatorProps()}>:</div>
+				<div
+					{...api.value.getItemProps({ type: 'seconds' })}
+				>{api.value.formattedTime.seconds}</div>
 			</div>
-			<div {...api.value.getSeparatorProps()}>{":"}</div>
-			<div {...api.value.getItemProps({ type: "hours" })}>
-				{api.value.formattedTime.hours}
-			</div>
-			<div {...api.value.getSeparatorProps()}>{":"}</div>
-			<div {...api.value.getItemProps({ type: "minutes" })}>
-				{api.value.formattedTime.minutes}
-			</div>
-			<div {...api.value.getSeparatorProps()}>{":"}</div>
-			<div {...api.value.getItemProps({ type: "seconds" })}>
-				{api.value.formattedTime.seconds}
-			</div>
-		</div>
 
-		<div {...api.value.getControlProps()}>
-			<button {...api.value.getActionTriggerProps({ action: "pause" })}>
-				{"Pause"}
-			</button>
-			<button {...api.value.getActionTriggerProps({ action: "resume" })}>
-				{"Resume"}
-			</button>
+			<div {...api.value.getControlProps()}>
+				<button {...api.value.getActionTriggerProps({ action: 'pause' })}>
+					Pause
+				</button>
+				<button {...api.value.getActionTriggerProps({ action: 'resume' })}>
+					Resume
+				</button>
+			</div>
 		</div>
-	</div>
 	</>
 }

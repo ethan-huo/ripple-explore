@@ -10,8 +10,8 @@ export function Preview() @{
 			class="text-primary/40 fill-primary/10 stroke-primary/20"
 		/>
 		<div class="relative z-10 flex h-full flex-col items-center justify-center gap-2">
-			<p class="text-xl font-semibold text-foreground">{'Grid Pattern'}</p>
-			<p class="text-sm text-muted-foreground">{'SVG tiling grid with highlighted squares'}</p>
+			<p class="text-xl font-semibold text-foreground">Grid Pattern</p>
+			<p class="text-sm text-muted-foreground">SVG tiling grid with highlighted squares</p>
 		</div>
 	</div>
 	</>

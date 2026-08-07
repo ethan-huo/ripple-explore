@@ -1,30 +1,28 @@
-import * as menu from '@zag-js/menu';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track, Portal } from 'ripple';
+import { useMenu } from '@celados/ripple-ark';
+import { Portal } from 'ripple';
 import { LuChevronDown } from '../../lib/lucide-icons.tsrx';
 
 export function Menu() @{
-	let service = useMachine(menu.machine, {
+	let api = useMenu({
 		id: 'menu',
 	});
-	let api = track(() => menu.connect(service, normalizeProps));
 
 	<>
-	<button {...api.value.getTriggerProps()}>
-		{'Actions'}
-		<span {...api.value.getIndicatorProps()}>
-			<LuChevronDown />
-		</span>
-	</button>
-	<Portal target={document.body}>
-		<div {...api.value.getPositionerProps()}>
-			<ul {...api.value.getContentProps()}>
-				@for (const item of data) {
-					<li {...api.value.getItemProps({ value: item.value })}>{item.label}</li>
-				}
-			</ul>
-		</div>
-	</Portal>
+		<button {...api.value.getTriggerProps()}>
+			Actions
+			<span {...api.value.getIndicatorProps()}>
+				<LuChevronDown />
+			</span>
+		</button>
+		<Portal target={document.body}>
+			<div {...api.value.getPositionerProps()}>
+				<ul {...api.value.getContentProps()}>
+					@for (const item of data) {
+						<li {...api.value.getItemProps({ value: item.value })}>{item.label}</li>
+					}
+				</ul>
+			</div>
+		</Portal>
 	</>
 }
 

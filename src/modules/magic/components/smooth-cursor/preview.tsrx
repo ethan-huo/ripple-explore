@@ -7,8 +7,8 @@ export function Preview() @{
 	<>
 	<div class="relative flex h-64 w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-border bg-card gap-3">
 		<SmoothCursor />
-		<p class="text-sm font-medium text-foreground">{'Move your cursor here'}</p>
-		<p class="text-xs text-muted-foreground">{'Spring-physics cursor with velocity-driven rotation'}</p>
+		<p class="text-sm font-medium text-foreground">Move your cursor here</p>
+		<p class="text-xs text-muted-foreground">Spring-physics cursor with velocity-driven rotation</p>
 	</div>
 	</>
 }

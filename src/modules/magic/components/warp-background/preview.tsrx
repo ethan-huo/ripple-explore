@@ -11,10 +11,10 @@ export function Preview() @{
 	>
 		<div class="flex flex-col items-center gap-3 px-8 py-6">
 			<p class="text-xl font-semibold tracking-tight text-foreground">
-				{'Warp Background'}
+				Warp Background
 			</p>
 			<p class="text-sm text-muted-foreground">
-				{'Perspective grid with animated light beams on all four sides.'}
+				Perspective grid with animated light beams on all four sides.
 			</p>
 		</div>
 	</WarpBackground>

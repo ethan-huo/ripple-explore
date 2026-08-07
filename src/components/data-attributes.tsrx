@@ -9,7 +9,7 @@ export function DataAttributes({id}:any) @{
 
     <>
     <Card class="p-5">
-        <h3 class="text-base font-semibold mb-4">{'Data Attributes'}</h3>
+        <h3 class="text-base font-semibold mb-4">Data Attributes</h3>
         <div class="space-y-6">
        @try {
          @for(const [part, attributes] of Object.entries(data.value)) {
@@ -20,10 +20,10 @@ export function DataAttributes({id}:any) @{
                          <thead>
                             <tr class="border-b border-border">
                               <th class="text-left py-2 font-semibold w-48">
-                                {"Attribute"}
+                                Attribute
                               </th>
                               <th class="text-left py-2 font-semibold">
-                                {"Description"}
+                                Description
                               </th>
                             </tr>
                           </thead>

@@ -36,7 +36,7 @@ export function ComponentDocPage({ module, id }: { module: ModuleId; id: string 
 					// Breadcrumb
 					<div class="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
 						<a href={`/${mod.id}`} class="hover:text-foreground">{mod.tagline}</a>
-						<span>{'/'}</span>
+						<span>/</span>
 						<span class="text-foreground">{entry.title}</span>
 					</div>
 
@@ -45,7 +45,7 @@ export function ComponentDocPage({ module, id }: { module: ModuleId; id: string 
 						<div class="mb-3 flex items-center gap-3">
 							<h1 class="text-[2rem] font-bold leading-tight">{entry.title}</h1>
 							@if (entry.beta) {
-								<Badge variant="secondary" class="text-xs">{'Beta'}</Badge>
+								<Badge variant="secondary" class="text-xs">Beta</Badge>
 							}
 						</div>
 						<p class="text-[1rem] leading-7 text-muted-foreground">{entry.description}</p>
@@ -59,7 +59,7 @@ export function ComponentDocPage({ module, id }: { module: ModuleId; id: string 
 					// Installation
 					@if (installCmd || entry.source) {
 						<section class="mb-12">
-							<h2 class="mb-4 text-[1.3125rem] font-bold">{'Installation'}</h2>
+							<h2 class="mb-4 text-[1.3125rem] font-bold">Installation</h2>
 							@if (installCmd) {
 								<div class="mb-4 rounded-lg border border-border bg-card p-4">
 									<Code code={installCmd} language="bash" />
@@ -85,7 +85,7 @@ export function ComponentDocPage({ module, id }: { module: ModuleId; id: string 
 					// Examples
 					@if (entry.examples) {
 						<section class="mb-12">
-							<h2 class="mb-4 text-[1.3125rem] font-bold">{'Examples'}</h2>
+							<h2 class="mb-4 text-[1.3125rem] font-bold">Examples</h2>
 							<div class="space-y-8">
 								@for (const example of entry.examples) {
 									<div>
@@ -104,7 +104,7 @@ export function ComponentDocPage({ module, id }: { module: ModuleId; id: string 
 					// Props
 					@if (entry.props) {
 						<section class="mb-12">
-							<h2 class="mb-4 text-[1.3125rem] font-bold">{'Props'}</h2>
+							<h2 class="mb-4 text-[1.3125rem] font-bold">Props</h2>
 							<PropsTable rows={entry.props} />
 						</section>
 					}
@@ -112,7 +112,7 @@ export function ComponentDocPage({ module, id }: { module: ModuleId; id: string 
 					// Credit
 					@if (mod.credit) {
 						<p class="mb-10 text-sm text-muted-foreground">
-							{'Inspired by '}
+							Inspired by{' '}
 							<a
 								href={mod.credit.href}
 								target="_blank"
@@ -131,7 +131,7 @@ export function ComponentDocPage({ module, id }: { module: ModuleId; id: string 
 								<Button variant="outline" size="lg" class="h-auto gap-3 px-5 py-3">
 									<LuChevronLeft class="h-5 w-5" />
 									<div class="text-left">
-										<div class="text-xs text-muted-foreground">{'Previous'}</div>
+										<div class="text-xs text-muted-foreground">Previous</div>
 										<div class="font-semibold">{prev.title}</div>
 									</div>
 								</Button>
@@ -141,7 +141,7 @@ export function ComponentDocPage({ module, id }: { module: ModuleId; id: string 
 							<a href={`/${mod.id}/${next.id}`} class="ml-auto">
 								<Button variant="outline" size="lg" class="h-auto gap-3 px-5 py-3">
 									<div class="text-right">
-										<div class="text-xs text-muted-foreground">{'Next'}</div>
+										<div class="text-xs text-muted-foreground">Next</div>
 										<div class="font-semibold">{next.title}</div>
 									</div>
 									<LuChevronRight class="h-5 w-5" />
@@ -157,7 +157,7 @@ export function ComponentDocPage({ module, id }: { module: ModuleId; id: string 
 		<>
 		<Navigation section={mod.id} />
 		<div class="mx-auto max-w-3xl px-6 py-24 text-center">
-			<h1 class="mb-3 text-2xl font-bold">{'Component not found'}</h1>
+			<h1 class="mb-3 text-2xl font-bold">Component not found</h1>
 			<a href={`/${mod.id}`} class="text-primary hover:underline">
 				{`Back to ${mod.tagline}`}
 			</a>

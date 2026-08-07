@@ -12,7 +12,7 @@ export function Preview() @{
 				delay={0}
 				class="text-foreground"
 			/>
-			<span class="text-xs text-muted-foreground">{'Hello World'}</span>
+			<span class="text-xs text-muted-foreground">Hello World</span>
 		</div>
 		<div class="flex flex-col items-center gap-2">
 			<Signature
@@ -22,7 +22,7 @@ export function Preview() @{
 				duration={2}
 				delay={0.2}
 			/>
-			<span class="text-xs text-muted-foreground">{'Signature — indigo'}</span>
+			<span class="text-xs text-muted-foreground">Signature — indigo</span>
 		</div>
 	</div>
 	</>

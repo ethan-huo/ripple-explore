@@ -13,15 +13,15 @@ export function KeyboardInteractions({id}:any) @{
     <Card class="p-5">
       <div class="flex items-center gap-2 mb-4">
         <LuKeyboard class="h-4 w-4 text-primary" />
-        <h3 class="text-base font-semibold">{'Keyboard Interactions'}</h3>
+        <h3 class="text-base font-semibold">Keyboard Interactions</h3>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-border">
-              <th class="text-left py-2 font-semibold">{"Key"}</th>
+              <th class="text-left py-2 font-semibold">Key</th>
               <th class="text-left py-2 font-semibold">
-                {'Description'}
+                Description
               </th>
             </tr>
           </thead>

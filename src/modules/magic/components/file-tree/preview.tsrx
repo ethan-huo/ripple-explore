@@ -36,15 +36,15 @@ const elements: TreeViewElement[] = [
 
 function renderLib(ctx: TreeCtx) @{
 	<>
-	<File ctx={ctx} value="6"><span>{'utils.ts'}</span></File>
-	<File ctx={ctx} value="7"><span>{'cn.ts'}</span></File>
+	<File ctx={ctx} value="6"><span>utils.ts</span></File>
+	<File ctx={ctx} value="7"><span>cn.ts</span></File>
 	</>
 }
 
 function renderComponents(ctx: TreeCtx) @{
 	<>
-	<File ctx={ctx} value="3"><span>{'button.tsx'}</span></File>
-	<File ctx={ctx} value="4"><span>{'card.tsx'}</span></File>
+	<File ctx={ctx} value="3"><span>button.tsx</span></File>
+	<File ctx={ctx} value="4"><span>card.tsx</span></File>
 	</>
 }
 
@@ -52,13 +52,13 @@ function renderSrc(ctx: TreeCtx) @{
 	<>
 	<Folder ctx={ctx} value="2" element="components">{renderComponents(ctx)}</Folder>
 	<Folder ctx={ctx} value="5" element="lib">{renderLib(ctx)}</Folder>
-	<File ctx={ctx} value="8"><span>{'main.tsx'}</span></File>
+	<File ctx={ctx} value="8"><span>main.tsx</span></File>
 	</>
 }
 
 function renderPublic(ctx: TreeCtx) @{
 	<>
-	<File ctx={ctx} value="11"><span>{'favicon.ico'}</span></File>
+	<File ctx={ctx} value="11"><span>favicon.ico</span></File>
 	</>
 }
 
@@ -66,7 +66,7 @@ function renderRoot(ctx: TreeCtx) @{
 	<>
 	<Folder ctx={ctx} value="1" element="src">{renderSrc(ctx)}</Folder>
 	<Folder ctx={ctx} value="10" element="public">{renderPublic(ctx)}</Folder>
-	<File ctx={ctx} value="12"><span>{'package.json'}</span></File>
+	<File ctx={ctx} value="12"><span>package.json</span></File>
 	<CollapseButton ctx={ctx} elements={elements} />
 	</>
 }

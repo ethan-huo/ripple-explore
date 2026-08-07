@@ -1,6 +1,6 @@
-import * as combobox from '@zag-js/combobox';
+import { createComboboxCollection, useCombobox } from '@celados/ripple-ark';
+import { mergeProps } from '@zag-js/core';
 import { createFilter } from '@zag-js/i18n-utils';
-import { normalizeProps, useMachine, mergeProps } from 'ripple-zag';
 import { track, Portal } from 'ripple';
 import { LuChevronsUpDown } from '../../lib/lucide-icons.tsrx';
 
@@ -11,16 +11,14 @@ export function Combobox() @{
 	const filter = createFilter({ sensitivity: 'base' });
 
 	const collection = track(
-		() => combobox.collection(
-			{
-				items: options.value,
-				itemToValue: (item) => item.code,
-				itemToString: (item) => item.label,
-			},
-		),
+		() => createComboboxCollection({
+			items: options.value,
+			itemToValue: (item) => item.code,
+			itemToString: (item) => item.label,
+		}),
 	);
 
-	let service = useMachine(combobox.machine, {
+	let api = useCombobox({
 		id: 'combobox',
 		collection,
 		onInputValueChange(details) {
@@ -28,14 +26,14 @@ export function Combobox() @{
 			if (inputValue === currentInputValue) return;
 			currentInputValue = inputValue;
 			const filtered = comboboxData.filter((item) => filter.contains(item.label, inputValue));
-			const nextOptions = inputValue && filtered.length > 0 ? filtered : comboboxData;
+			const nextOptions =
+				inputValue && filtered.length > 0 ? filtered : comboboxData;
 			queueMicrotask(() => {
 				if (options.value !== nextOptions) options.value = nextOptions;
 			});
 		},
 		placeholder: 'Type or select country',
 	});
-	let api = track(() => combobox.connect(service, normalizeProps));
 
 	const triggerProps = mergeProps(api.value.getTriggerProps(), {
 		onClick() {
@@ -44,26 +42,26 @@ export function Combobox() @{
 	});
 
 	<>
-	<div {...api.value.getRootProps()}>
-		<label {...api.value.getLabelProps()}>{'Nationality'}</label>
-		<div {...api.value.getControlProps()}>
-			<input {...api.value.getInputProps()} />
-			<button {...triggerProps}>
-				<LuChevronsUpDown />
-			</button>
+		<div {...api.value.getRootProps()}>
+			<label {...api.value.getLabelProps()}>Nationality</label>
+			<div {...api.value.getControlProps()}>
+				<input {...api.value.getInputProps()} />
+				<button {...triggerProps}>
+					<LuChevronsUpDown />
+				</button>
+			</div>
 		</div>
-	</div>
-	<Portal target={document.body}>
-		<div {...api.value.getPositionerProps()}>
-			@if (options.value.length > 0) {
-				<ul {...api.value.getContentProps()}>
-					@for (let item of options.value) {
-						<li {...api.value.getItemProps({ item })}>{item.label}</li>
-					}
-				</ul>
-			}
-		</div>
-	</Portal>
+		<Portal target={document.body}>
+			<div {...api.value.getPositionerProps()}>
+				@if (options.value.length > 0) {
+					<ul {...api.value.getContentProps()}>
+						@for (let item of options.value) {
+							<li {...api.value.getItemProps({ item })}>{item.label}</li>
+						}
+					</ul>
+				}
+			</div>
+		</Portal>
 	</>
 }
 

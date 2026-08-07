@@ -52,7 +52,7 @@ export function ThemeToggle() @{
             <LuMoon class="w-4 h-4 transition-transform hover:scale-110" />
         }
         <span class="sr-only">
-            {"Switch to "}{theme.value === "light" ? "dark" : "light"}{" theme"}
+            Switch to {theme.value === "light" ? "dark" : "light"} theme
         </span>
     </Button>
     </>

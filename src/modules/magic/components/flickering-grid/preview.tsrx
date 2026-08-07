@@ -11,7 +11,7 @@ export function Preview() @{
 			maxOpacity={0.4}
 		/>
 		<div class="absolute inset-0 flex items-center justify-center">
-			<span class="text-sm font-medium text-foreground/80">{'Flickering Grid'}</span>
+			<span class="text-sm font-medium text-foreground/80">Flickering Grid</span>
 		</div>
 	</div>
 	</>

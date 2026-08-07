@@ -1,20 +1,19 @@
-import * as toggle from '@zag-js/switch';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track } from 'ripple';
+import { useSwitch } from '@celados/ripple-ark';
 
 export function Switch() @{
-	let service = useMachine(toggle.machine, {
+	let api = useSwitch({
 		id: 'switch',
 	});
-	let api = track(() => toggle.connect(service, normalizeProps));
 
 	<>
-	<label {...api.value.getRootProps()}>
-		<input {...api.value.getHiddenInputProps()} />
-		<span {...api.value.getControlProps()}>
-			<span {...api.value.getThumbProps()} />
-		</span>
-		<span {...api.value.getLabelProps()}>{api.value.checked ? "On" : "Off"}</span>
-	</label>
+		<label {...api.value.getRootProps()}>
+			<input {...api.value.getHiddenInputProps()} />
+			<span {...api.value.getControlProps()}>
+				<span {...api.value.getThumbProps()} />
+			</span>
+			<span {...api.value.getLabelProps()}>
+				{api.value.checked ? 'On' : 'Off'}
+			</span>
+		</label>
 	</>
 }

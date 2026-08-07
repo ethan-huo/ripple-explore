@@ -1,32 +1,30 @@
-import * as presence from '@zag-js/presence';
-import { normalizeProps, useMachine } from 'ripple-zag';
+import { usePresence } from '@celados/ripple-ark';
 import { track } from 'ripple';
 
 export function Presence() @{
-    let present = track(false)
+	let present = track(false);
 
-    let service = useMachine(presence.machine, {
-        present,
-    })
-    let api = track(() => presence.connect(service, normalizeProps))
+	let api = usePresence({
+		present,
+	});
 
-    const divRef = (node) => {
-        api.value.setNode(node)
-    };
+	const divRef = (node) => {
+		api.value.setNode(node);
+	};
 
-    <>
-    <div data-scope="presence" data-part="root">
-        <button onclick={() => (present.value = !present.value)}>{"Toggle"}</button>
-        @if (api.value.present) {
-            <div
-                ref={divRef}
-                data-scope="presence"
-                data-part="content"
-                data-state={present.value ? "open" : "closed"}
-            >
-                    {"Content"}
-            </div>
-        }
-    </div>
-    </>
+	<>
+		<div data-scope="presence" data-part="root">
+			<button onclick={() => (present.value = !present.value)}>Toggle</button>
+			@if (api.value.present) {
+				<div
+					ref={divRef}
+					data-scope="presence"
+					data-part="content"
+					data-state={present.value ? 'open' : 'closed'}
+				>
+					Content
+				</div>
+			}
+		</div>
+	</>
 }

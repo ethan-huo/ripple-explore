@@ -5,7 +5,7 @@ import { HomeModules } from './components/home-modules.tsrx';
 export function Page() @{
 	<>
 	<head>
-		<title>{'ZagRipple — Components & animations for Ripple TS'}</title>
+		<title>ZagRipple — Components &amp; animations for Ripple TS</title>
 	</head>
 
 	<Navigation noSearch />

@@ -6,7 +6,7 @@ export function Preview() @{
 	<>
 	<div class="flex flex-col items-center gap-6 p-8">
 		<label class="relative flex flex-col gap-2">
-			<span class="text-sm font-medium text-muted-foreground">{'Type something…'}</span>
+			<span class="text-sm font-medium text-muted-foreground">Type something…</span>
 			<input
 				type="text"
 				placeholder="Type here to see particles"
@@ -21,7 +21,7 @@ export function Preview() @{
 				rotation={{ value: 0, animate: true }}
 			/>
 		</label>
-		<p class="text-xs text-muted-foreground">{'Particles burst from the caret on each keystroke.'}</p>
+		<p class="text-xs text-muted-foreground">Particles burst from the caret on each keystroke.</p>
 	</div>
 	</>
 }

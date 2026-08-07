@@ -1,40 +1,37 @@
-import * as listbox from '@zag-js/listbox';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track } from 'ripple';
+import { createListboxCollection, useListbox } from '@celados/ripple-ark';
 
 export function Listbox() @{
-	const collection = listbox.collection({
+	const collection = createListboxCollection({
 		items: people,
 		itemToValue: (item) => item.id.toString(),
 		itemToString: (item) => item.name,
-        groupBy: (item) => (item.favorite ? "Favorites" : "Others"),
-        groupSort: ["Favorites", "Others"],
+		groupBy: (item) => (item.favorite ? 'Favorites' : 'Others'),
+		groupSort: ['Favorites', 'Others'],
 	});
 
-	let service = useMachine(listbox.machine, {
+	let api = useListbox({
 		id: 'listbox',
 		collection,
 	});
-	let api = track(() => listbox.connect(service, normalizeProps));
 
-    const groups = collection.group();
+	const groups = collection.group();
 
 	<>
-	<div {...api.value.getRootProps()}>
-		<ul {...api.value.getContentProps()}>
-            @for (const [group, items] of groups) {
-			<div {...api.value.getItemGroupProps({ id: group })}>
-				<p {...api.value.getItemGroupLabelProps({ htmlFor: group })}>{group}</p>
-				@for (const item of items) {
-					<div {...api.value.getItemProps({ item })}>
-						<img src={item.image_url} alt={item.name} />
-						{item.name}
+		<div {...api.value.getRootProps()}>
+			<ul {...api.value.getContentProps()}>
+				@for (const [group, items] of groups) {
+					<div {...api.value.getItemGroupProps({ id: group })}>
+						<p {...api.value.getItemGroupLabelProps({ htmlFor: group })}>{group}</p>
+						@for (const item of items) {
+							<div {...api.value.getItemProps({ item })}>
+								<img src={item.image_url} alt={item.name} />
+								{item.name}
+							</div>
+						}
 					</div>
 				}
-			</div>
-            }
-		</ul>
-	</div>
+			</ul>
+		</div>
 	</>
 }
 
@@ -49,47 +46,47 @@ interface Item {
 const people: Item[] = [
 	{
 		id: 1,
-		image_url: "https://avatar.iran.liara.run/public/10",
-		name: "Maya Patel",
-		username: "@maya_p",
+		image_url: 'https://avatar.iran.liara.run/public/10',
+		name: 'Maya Patel',
+		username: '@maya_p',
 		favorite: true,
 	},
 	{
 		id: 2,
-		image_url: "https://avatar.iran.liara.run/public/11",
-		name: "Alex Rodriguez",
-		username: "@alex_r",
+		image_url: 'https://avatar.iran.liara.run/public/11',
+		name: 'Alex Rodriguez',
+		username: '@alex_r',
 		favorite: true,
 	},
 	{
 		id: 3,
-		image_url: "https://avatar.iran.liara.run/public/12",
-		name: "Jamie Chen",
-		username: "@jamie_c",
+		image_url: 'https://avatar.iran.liara.run/public/12',
+		name: 'Jamie Chen',
+		username: '@jamie_c',
 		favorite: true,
 	},
 	{
 		id: 4,
-		image_url: "https://avatar.iran.liara.run/public/13",
-		name: "Taylor Swift",
-		username: "@taylor_s",
+		image_url: 'https://avatar.iran.liara.run/public/13',
+		name: 'Taylor Swift',
+		username: '@taylor_s',
 	},
 	{
 		id: 5,
-		image_url: "https://avatar.iran.liara.run/public/14",
-		name: "Jordan Lee",
-		username: "@jordan_l",
+		image_url: 'https://avatar.iran.liara.run/public/14',
+		name: 'Jordan Lee',
+		username: '@jordan_l',
 	},
 	{
 		id: 6,
-		image_url: "https://avatar.iran.liara.run/public/15",
-		name: "Morgan Davis",
-		username: "@morgan_d",
+		image_url: 'https://avatar.iran.liara.run/public/15',
+		name: 'Morgan Davis',
+		username: '@morgan_d',
 	},
 	{
 		id: 7,
-		image_url: "https://avatar.iran.liara.run/public/16",
-		name: "Casey Wilson",
-		username: "@casey_w",
+		image_url: 'https://avatar.iran.liara.run/public/16',
+		name: 'Casey Wilson',
+		username: '@casey_w',
 	},
 ];

@@ -1,0 +1,23 @@
+diff --git a/dist/stick-to-bottom.client.js b/dist/stick-to-bottom.client.js
+--- a/dist/stick-to-bottom.client.js
++++ b/dist/stick-to-bottom.client.js
+@@ -27,7 +27,7 @@ function getOptions(props) {
+ 	};
+ }
+ 
+-export function createStickToBottom(options?) {
++export function createStickToBottom(options) {
+ 	var __block = _$_.scope();
+ 
+ 	return createStickToBottomController(options);
+diff --git a/dist/stick-to-bottom.server.js b/dist/stick-to-bottom.server.js
+--- a/dist/stick-to-bottom.server.js
++++ b/dist/stick-to-bottom.server.js
+@@ -23,6 +23,6 @@ function getOptions(props) {
+ 	};
+ }
+ 
+-export function createStickToBottom(options?) {
++export function createStickToBottom(options) {
+ 	return createStickToBottomController(options);
+ }

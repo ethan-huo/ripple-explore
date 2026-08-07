@@ -4,7 +4,7 @@ export function Preview() @{
 	<>
 	<div class="text-3xl font-bold tracking-tight md:text-4xl">
 		<VerticalCutReveal splitBy="characters" staggerDuration={0.03} staggerFrom="center">
-			{'Reveal me ↑'}
+			Reveal me ↑
 		</VerticalCutReveal>
 	</div>
 	</>

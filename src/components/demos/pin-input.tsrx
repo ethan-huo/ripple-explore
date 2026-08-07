@@ -1,25 +1,22 @@
-import * as pinInput from '@zag-js/pin-input';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track } from 'ripple';
+import { usePinInput } from '@celados/ripple-ark';
 
 export function PinInput() @{
-	let service = useMachine(pinInput.machine, {
+	let api = usePinInput({
 		id: 'pin-input',
-		placeholder: "○",
-        count: 4,
+		placeholder: '○',
+		count: 4,
 	});
-	let api = track(() => pinInput.connect(service, normalizeProps));
 
 	<>
-	<div {...api.value.getRootProps()}>
-        <label {...api.value.getLabelProps()}>{"Enter code:"}</label>
-        <div {...api.value.getControlProps()}>
-            @for (const index of api.value.items) {
-                <input {...api.value.getInputProps({ index })} />
-            }
-        </div>
-        <div {...api.value.getHiddenInputProps()} />
-        <button onClick={() => api.value.clearValue()}>{"Clear"}</button>
-	</div>
+		<div {...api.value.getRootProps()}>
+			<label {...api.value.getLabelProps()}>Enter code:</label>
+			<div {...api.value.getControlProps()}>
+				@for (const index of api.value.items) {
+					<input {...api.value.getInputProps({ index })} />
+				}
+			</div>
+			<div {...api.value.getHiddenInputProps()} />
+			<button onClick={() => api.value.clearValue()}>Clear</button>
+		</div>
 	</>
 }

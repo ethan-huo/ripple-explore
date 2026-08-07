@@ -6,9 +6,9 @@ export function PropsTable({ rows }: { rows: PropRow[] }) @{
 		<table class="w-full text-left text-sm">
 			<thead class="bg-muted/40 text-muted-foreground">
 				<tr>
-					<th class="px-4 py-2 font-medium">{'Prop'}</th>
-					<th class="px-4 py-2 font-medium">{'Type'}</th>
-					<th class="px-4 py-2 font-medium">{'Default'}</th>
+					<th class="px-4 py-2 font-medium">Prop</th>
+					<th class="px-4 py-2 font-medium">Type</th>
+					<th class="px-4 py-2 font-medium">Default</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -17,7 +17,7 @@ export function PropsTable({ rows }: { rows: PropRow[] }) @{
 						<td class="whitespace-nowrap px-4 py-2 font-mono text-xs">
 							<span class="text-foreground">{row.name}</span>
 							@if (row.required) {
-								<span class="ml-1 text-destructive">{'*'}</span>
+								<span class="ml-1 text-destructive">*</span>
 							}
 							@if (row.description) {
 								<div class="mt-1 font-sans text-xs text-muted-foreground">

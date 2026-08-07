@@ -13,9 +13,9 @@ export function Preview() @{
 			class="rounded-xl p-8"
 		>
 			<div class="flex flex-col items-center gap-3 text-center">
-				<span class="text-4xl">{'✨'}</span>
-				<h3 class="text-xl font-bold text-white">{'Glare Hover'}</h3>
-				<p class="max-w-xs text-sm text-white/60">{'Hover me to see the glare sweep across.'}</p>
+				<span class="text-4xl">✨</span>
+				<h3 class="text-xl font-bold text-white">Glare Hover</h3>
+				<p class="max-w-xs text-sm text-white/60">Hover me to see the glare sweep across.</p>
 			</div>
 		</GlareHover>
 
@@ -31,11 +31,11 @@ export function Preview() @{
 		>
 			<div class="flex items-center gap-4 text-white">
 				<div class="flex size-12 items-center justify-center rounded-full bg-indigo-500/20">
-					<span class="text-2xl">{'🚀'}</span>
+					<span class="text-2xl">🚀</span>
 				</div>
 				<div>
-					<div class="font-semibold">{'Play Once'}</div>
-					<div class="text-sm text-white/50">{'Triggers only on hover start'}</div>
+					<div class="font-semibold">Play Once</div>
+					<div class="text-sm text-white/50">Triggers only on hover start</div>
 				</div>
 			</div>
 		</GlareHover>

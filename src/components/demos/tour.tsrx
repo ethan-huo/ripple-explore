@@ -1,55 +1,52 @@
-import * as tour from '@zag-js/tour';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track, Portal } from 'ripple';
+import { useTour } from '@celados/ripple-ark';
+import { Portal } from 'ripple';
 import { LuX } from '../../lib/lucide-icons.tsrx';
 
 export function Tour() @{
-	let service = useMachine(
-		tour.machine,
-		() => ({
-			id: 'tour',
-			steps: steps,
-		}),
-	);
-	let api = track(() => tour.connect(service, normalizeProps));
+	let api = useTour({
+		id: 'tour',
+		steps,
+	});
 
 	<>
-	<button data-scope="tour" data-part="trigger" onClick={() => api.value.start()}>{'Start Tour'}</button>
+		<button data-scope="tour" data-part="trigger" onClick={() => api.value.start()}>
+			Start Tour
+		</button>
 
-	@if (api.value.step && api.value.open) {
-		<Portal target={document.body}>
-			@if (api.value.step.backdrop) {
-				<div {...api.value.getBackdropProps()} />
-			}
-			<div {...api.value.getSpotlightProps()} />
-			<div {...api.value.getPositionerProps()}>
-				<div {...api.value.getContentProps()}>
-					@if (api.value.step.arrow) {
-						<div {...api.value.getArrowProps()}>
-							<div {...api.value.getArrowTipProps()} />
-						</div>
-					}
+		@if (api.value.step && api.value.open) {
+			<Portal target={document.body}>
+				@if (api.value.step.backdrop) {
+					<div {...api.value.getBackdropProps()} />
+				}
+				<div {...api.value.getSpotlightProps()} />
+				<div {...api.value.getPositionerProps()}>
+					<div {...api.value.getContentProps()}>
+						@if (api.value.step.arrow) {
+							<div {...api.value.getArrowProps()}>
+								<div {...api.value.getArrowTipProps()} />
+							</div>
+						}
 
-					<div {...api.value.getProgressTextProps()}>{api.value.getProgressText()}</div>
+						<div {...api.value.getProgressTextProps()}>{api.value.getProgressText()}</div>
 
-					<p {...api.value.getTitleProps()}>{api.value.step.title}</p>
-					<div {...api.value.getDescriptionProps()}>{api.value.step.description}</div>
+						<p {...api.value.getTitleProps()}>{api.value.step.title}</p>
+						<div {...api.value.getDescriptionProps()}>{api.value.step.description}</div>
 
-					@if (api.value.step.actions) {
-						<div data-scope="tour" data-part="actions">
-							@for (const action of api.value.step.actions; index actionIndex) {
-								<button {...api.value.getActionTriggerProps({ action })}>{action.label}</button>
-							}
-						</div>
-					}
+						@if (api.value.step.actions) {
+							<div data-scope="tour" data-part="actions">
+								@for (const action of api.value.step.actions; index actionIndex) {
+									<button {...api.value.getActionTriggerProps({ action })}>{action.label}</button>
+								}
+							</div>
+						}
 
-					<button {...api.value.getCloseTriggerProps()}>
-						<LuX size={16} />
-					</button>
+						<button {...api.value.getCloseTriggerProps()}>
+							<LuX size={16} />
+						</button>
+					</div>
 				</div>
-			</div>
-		</Portal>
-	}
+			</Portal>
+		}
 	</>
 }
 

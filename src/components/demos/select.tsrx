@@ -1,48 +1,44 @@
-import * as select from '@zag-js/select';
-import { normalizeProps, useMachine } from 'ripple-zag';
-import { track, Portal } from 'ripple';
+import { createSelectCollection, useSelect } from '@celados/ripple-ark';
+import { Portal } from 'ripple';
 import { LuChevronDown, LuCheck } from '../../lib/lucide-icons.tsrx';
 
 export function Select() @{
-	const collection = select.collection(
-		{
-			items: data,
-			itemToValue: (item) => item.value,
-			itemToString: (item) => item.label,
-		},
-	);
+	const collection = createSelectCollection({
+		items: data,
+		itemToValue: (item) => item.value,
+		itemToString: (item) => item.label,
+	});
 
-	let service = useMachine(select.machine, {
+	let api = useSelect({
 		id: 'select',
 		collection,
 		placeholder: 'Select option',
 	});
-	let api = track(() => select.connect(service, normalizeProps));
 
 	<>
-	<div {...api.value.getRootProps()}>
-		<label {...api.value.getLabelProps()}>{'Label'}</label>
-		<div {...api.value.getControlProps()}>
-			<button {...api.value.getTriggerProps()}>
-				<span>{api.value.valueAsString || 'Select option'}</span>
-				<LuChevronDown />
-			</button>
-		</div>
-		<Portal target={document.body}>
-			<div {...api.value.getPositionerProps()}>
-				<ul {...api.value.getContentProps()}>
-					@for (const item of collection.items) {
-						<li {...api.value.getItemProps({ item })}>
-							<span {...api.value.getItemTextProps({ item })}>{item.label}</span>
-							<span {...api.value.getItemIndicatorProps({ item })}>
-								<LuCheck />
-							</span>
-						</li>
-					}
-				</ul>
+		<div {...api.value.getRootProps()}>
+			<label {...api.value.getLabelProps()}>Label</label>
+			<div {...api.value.getControlProps()}>
+				<button {...api.value.getTriggerProps()}>
+					<span>{api.value.valueAsString || 'Select option'}</span>
+					<LuChevronDown />
+				</button>
 			</div>
-		</Portal>
-	</div>
+			<Portal target={document.body}>
+				<div {...api.value.getPositionerProps()}>
+					<ul {...api.value.getContentProps()}>
+						@for (const item of collection.items) {
+							<li {...api.value.getItemProps({ item })}>
+								<span {...api.value.getItemTextProps({ item })}>{item.label}</span>
+								<span {...api.value.getItemIndicatorProps({ item })}>
+									<LuCheck />
+								</span>
+							</li>
+						}
+					</ul>
+				</div>
+			</Portal>
+		</div>
 	</>
 }
 
