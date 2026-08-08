@@ -37,7 +37,7 @@ export function ImageCropper() @{
 							/>
 
 							<ArkImageCropper.Selection>
-								@for (const position of imageCropperHandles; key position) {
+								@for (const position of imageCropperHandles) {
 									<ArkImageCropper.Handle {...{ position }}>
 										<span />
 									</ArkImageCropper.Handle>

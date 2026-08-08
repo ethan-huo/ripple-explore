@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import { LuArrowRight } from '@/lib/lucide-icons.tsrx';
-import { Button } from '@/components/ui/button.tsrx';
+import { ButtonLink } from '@/components/ui/button.tsrx';
 
 // BentoGrid: responsive auto-rows grid wrapper. Three columns by default;
 // individual cards control their own col-span via `class`.
@@ -61,20 +61,20 @@ export function BentoCard({
 				<div
 					class="pointer-events-none flex w-full translate-y-0 transform-gpu flex-row items-center transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 lg:hidden"
 				>
-					<Button variant="link" size="sm" class="pointer-events-auto p-0" href={href}>
+					<ButtonLink variant="link" size="sm" class="pointer-events-auto p-0" href={href}>
 						{cta}
 						<LuArrowRight class="ms-2 h-4 w-4 rtl:rotate-180" />
-					</Button>
+					</ButtonLink>
 				</div>
 			</div>
 			{/* Desktop CTA — slides up on hover */}
 			<div
 				class="pointer-events-none absolute bottom-0 hidden w-full translate-y-10 transform-gpu flex-row items-center p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 lg:flex"
 			>
-				<Button href={href} variant="link" size="sm" class="pointer-events-auto p-0">
+				<ButtonLink href={href} variant="link" size="sm" class="pointer-events-auto p-0">
 					{cta}
 					<LuArrowRight class="ms-2 h-4 w-4 rtl:rotate-180" />
-				</Button>
+				</ButtonLink>
 			</div>
 			<div
 				class="pointer-events-none absolute inset-0 transform-gpu transition-all duration-300 group-hover:bg-black/3 group-hover:dark:bg-neutral-800/10"

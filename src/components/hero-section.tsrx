@@ -1,4 +1,4 @@
-import { Button } from './ui/button.tsrx';
+import { Button, ButtonLink } from './ui/button.tsrx';
 import { LuArrowRight, LuSparkles, LuCheck, LuCodeXml, LuCopy } from '../lib/lucide-icons.tsrx';
 import { useCopy } from '../lib/use-copy.tsrx';
 
@@ -32,10 +32,10 @@ export function HeroSection() @{
 				</p>
 
 				<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-					<Button size="lg" href="/components">
+					<ButtonLink size="lg" href="/components">
 						Browse Components
 						<LuArrowRight class="ml-2 h-5 w-5" />
-					</Button>
+					</ButtonLink>
 
 					<div
 						class="inline-flex h-9 items-center gap-3 rounded-md border border-border bg-card px-3 font-mono text-sm"

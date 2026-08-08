@@ -11,6 +11,7 @@ export function ComponentDemo({ id }) @{
 	<>
 		@if (Demo) {
 			<div
+				data-testid="component-demo"
 				class="flex min-h-36 flex-wrap items-center rounded-md border border-border bg-card p-6 shadow-[var(--shadow-1)]"
 			>
 				<{Demo} />

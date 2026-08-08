@@ -11,6 +11,7 @@
 		"start": "vite dev",
 		"dev": "vite dev",
 		"build": "vite build",
+		"test:e2e": "playwright test",
 		"preview": "ripple-preview",
 		"icons:generate": "sigil etch --output src/lib/lucide-icons.tsrx --jsx tsrx",
 		"lint": "eslint .",
@@ -19,6 +20,7 @@
 	},
 	"license": "MIT",
 	"devDependencies": {
+		"@playwright/test": "^1.62.1",
 		"@ripple-ts/vite-plugin": "^0.3.118",
 		"@tsrx/eslint-parser": "^0.3.118",
 		"@tsrx/eslint-plugin": "^0.3.118",
@@ -31,7 +33,7 @@
 		"vite": "^7.1.4"
 	},
 	"dependencies": {
-		"@celados/ripple-ark": "0.3.1",
+		"@celados/ripple-ark": "0.3.2",
 		"@ripple-ts/adapter-node": "^0.3.118",
 		"@ripple-ts/adapter-vercel": "^0.3.118",
 		"@stackblitz/sdk": "^1.11.0",

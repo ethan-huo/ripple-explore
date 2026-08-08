@@ -2,3 +2,5 @@ node_modules/
 .npmrc
 dist/
 .vercel/
+playwright-report/
+test-results/

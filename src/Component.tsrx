@@ -9,7 +9,7 @@ import { DataAttributes } from './components/data-attributes.tsrx';
 import { CSSVariables } from './components/css-variables.tsrx';
 import { ComponentDemo } from './components/component-demo.tsrx';
 import { ClientOnly } from '@celados/ripple-ark/client-only';
-import { Button } from './components/ui/button.tsrx';
+import { Button, ButtonLink } from './components/ui/button.tsrx';
 import { Card } from './components/ui/card.tsrx';
 import { components } from './lib/components';
 import {
@@ -30,6 +30,7 @@ import { track } from 'ripple';
 export function Component({ id }: { id: string }) @{
 	const currentIndex = components.findIndex((comp) => comp.id === id);
 	const comp = components[currentIndex];
+	const documentationId = comp?.package ?? id;
 	const prevComponent =
 		currentIndex > 0 ? components[currentIndex - 1] : null;
 	const nextComponent =
@@ -76,7 +77,7 @@ export function Component({ id }: { id: string }) @{
 							<div class="flex flex-wrap gap-2">
 								<OpenInStackblitz id={id} />
 
-								<Button
+								<ButtonLink
 									href={`https://zagjs.com/components/react/${id}`}
 									target="_blank"
 									variant="outline"
@@ -86,9 +87,9 @@ export function Component({ id }: { id: string }) @{
 									<LuFileText class="h-3 w-3 mr-1.5" />
 									Zag.js Docs
 									<LuExternalLink class="h-3 w-3 ml-1.5" />
-								</Button>
+								</ButtonLink>
 
-								<Button
+								<ButtonLink
 									href={`https://github.com/chakra-ui/zag/blob/main/packages/machines/${id}/src/${id}.machine.ts`}
 									target="_blank"
 									variant="outline"
@@ -98,7 +99,7 @@ export function Component({ id }: { id: string }) @{
 									<LuCode class="h-3 w-3 mr-1.5" />
 									View Source
 									<LuExternalLink class="h-3 w-3 ml-1.5" />
-								</Button>
+								</ButtonLink>
 							</div>
 							<ClientOnly render={() => <ComponentDemo id={id} />} />
 						</div>
@@ -139,13 +140,13 @@ export function Component({ id }: { id: string }) @{
 
 						<div class="space-y-6">
 							// Data Attributes
-							<DataAttributes id={comp.package || id} />
+							<DataAttributes id={documentationId} />
 
 							// CSS Variables
-							<CSSVariables id={comp.package || id} />
+							<CSSVariables id={documentationId} />
 
 							// Keyboard Interactions
-							<KeyboardInteractions id={comp.package || id} />
+							<KeyboardInteractions id={documentationId} />
 						</div>
 					</section>
 

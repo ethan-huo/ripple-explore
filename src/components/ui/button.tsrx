@@ -1,4 +1,5 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
+import { track } from 'ripple';
 import { cn } from '../../lib/utils';
 
 export const buttonVariants = cva(
@@ -27,28 +28,24 @@ export const buttonVariants = cva(
 	},
 );
 
-export function Button({
-	class: className,
-	variant,
-	size,
-	children,
-	href,
-	target,
-	...props
-}: any) @{
-	<>
-		@if (href) {
-			<a
-				class={cn(buttonVariants({ variant, size }), className)}
-				href={href}
-				target={target}
-				{...props}
-			>{children}</a>
-		} @else {
-			<button
-				class={cn(buttonVariants({ variant, size }), className)}
-				{...props}
-			>{children}</button>
-		}
-	</>
+function useButtonProps(props: any) {
+	return track(() => {
+		const { class: className, variant, size, children: _children, ...localProps } = props;
+		return {
+			class: cn(buttonVariants({ variant, size }), className),
+			localProps,
+		};
+	});
+}
+
+export function Button(props: any) @{
+	let &{ children } = props;
+	const buttonProps = useButtonProps(props);
+	<button class={buttonProps.value.class} {...buttonProps.value.localProps}>{children}</button>
+}
+
+export function ButtonLink(props: any) @{
+	let &{ children } = props;
+	const buttonProps = useButtonProps(props);
+	<a class={buttonProps.value.class} {...buttonProps.value.localProps}>{children}</a>
 }
