@@ -2,7 +2,7 @@ import { Button } from './ui/button.tsrx';
 import { SiGithub } from '../lib/lucide-icons.tsrx';
 import { ThemeToggle } from './theme-toggle.tsrx';
 import { SearchDocs } from './search-docs.tsrx';
-import { ClientOnly } from './client-only.tsrx';
+import { ClientOnly } from '@celados/ripple-ark/client-only';
 import { cn } from '../lib/utils';
 
 // Plain MPA links (real <a href>) — navigation is full-page under the official
@@ -52,9 +52,10 @@ export function Navigation({ noSearch, section }: { noSearch?: boolean; section?
 							>{link.label}</a>
 						}
 						// SearchDocs uses a Portal to document.body + a Zag machine — client-only.
-						<ClientOnly fallback={<div class="hidden h-8 w-64 md:block" />}>
-							<SearchDocs />
-						</ClientOnly>
+						<ClientOnly
+							render={() => <SearchDocs />}
+							fallback={<div class="hidden h-8 w-64 md:block" />}
+						/>
 						<ThemeToggle />
 						<Button variant="ghost" size="sm">
 							<a href="https://github.com/celados/ripple-ark" target="_blank">

@@ -3,10 +3,19 @@ import { defineConfig } from 'vite';
 import { ripple } from '@ripple-ts/vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
 
+function rippleWithQueriedIds() {
+	const plugins = ripple();
+
+	// Ripple 0.3.118 only transforms ids ending in `.tsrx`; Vite appends a
+	// version query to source-distributed dependencies during dev.
+	plugins[0].transform.filter.id = /\.tsrx(?:\?(?:v=[^&]+|import(?:&v=[^&]+)?))?$/;
+	return plugins;
+}
+
 export default defineConfig({
 	// Ripple's SSR router runs the dev/preview server in middleware mode.
 	appType: 'custom',
-	plugins: [ripple(), tailwindcss()],
+	plugins: [rippleWithQueriedIds(), tailwindcss()],
 	server: {
 		port: 3000,
 	},

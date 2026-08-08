@@ -1,5 +1,4 @@
-import * as demos from '@celados/ripple-ark/demos';
-import { track } from 'ripple';
+import * as demos from './demos/index.tsrx';
 
 function toCamelCase(str: string): string {
 	if (!str) throw new Error('Invalid Component');
@@ -7,14 +6,14 @@ function toCamelCase(str: string): string {
 }
 
 export function ComponentDemo({ id }) @{
-	const Demo = track(() => demos[toCamelCase(id)]);
+	const Demo = demos[toCamelCase(id)];
 
 	<>
-		@if (Demo.value) {
+		@if (Demo) {
 			<div
 				class="flex min-h-36 flex-wrap items-center rounded-md border border-border bg-card p-6 shadow-[var(--shadow-1)]"
 			>
-				<{Demo.value} />
+				<{Demo} />
 			</div>
 		}
 	</>

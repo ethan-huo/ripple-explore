@@ -8,7 +8,7 @@ import { KeyboardInteractions } from './components/keyboard-interactions.tsrx';
 import { DataAttributes } from './components/data-attributes.tsrx';
 import { CSSVariables } from './components/css-variables.tsrx';
 import { ComponentDemo } from './components/component-demo.tsrx';
-import { ClientOnly } from './components/client-only.tsrx';
+import { ClientOnly } from '@celados/ripple-ark/client-only';
 import { Button } from './components/ui/button.tsrx';
 import { Card } from './components/ui/card.tsrx';
 import { components } from './lib/components';
@@ -100,9 +100,7 @@ export function Component({ id }: { id: string }) @{
 									<LuExternalLink class="h-3 w-3 ml-1.5" />
 								</Button>
 							</div>
-							<ClientOnly>
-								<ComponentDemo id={id} />
-							</ClientOnly>
+							<ClientOnly render={() => <ComponentDemo id={id} />} />
 						</div>
 					</div>
 
