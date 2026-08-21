@@ -1,5 +1,10 @@
+/* 外观在此，行程/按压/几何在 @celados/glaze/switch。
+ * 不要在 control/thumb 上写 w/h 或 translate：本文件的 @apply 是 unlayered，
+ * 会压过 glaze 的 inline-size，行程却仍按 --glaze-switch-* 算，thumb 走出 track。
+ * 要改尺寸：Root 上写 var，或 data-size。 */
+
 [data-scope='switch'][data-part='root'] {
-	@apply inline-flex items-center gap-3 cursor-pointer w-fit mx-auto;
+	@apply w-fit mx-auto;
 }
 
 [data-scope='switch'][data-part='hidden-input'] {
@@ -7,7 +12,9 @@
 }
 
 [data-scope='switch'][data-part='control'] {
-	@apply relative inline-flex h-6 w-11 items-center rounded-full border border-border bg-muted transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+	/* 颜色走 glaze token 对，避免 150ms linear 轨道 vs 724ms 弹簧 thumb */
+	transition: background-color var(--glaze-swap);
+	@apply rounded-full border border-border bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
 }
 
 [data-scope='switch'][data-part='control'][data-state='checked'] {
@@ -15,19 +22,11 @@
 }
 
 [data-scope='switch'][data-part='control'][data-disabled] {
-	@apply cursor-not-allowed opacity-50;
+	@apply opacity-50;
 }
 
 [data-scope='switch'][data-part='thumb'] {
-	@apply pointer-events-none block h-5 w-5 rounded-full bg-background shadow-sm ring-0 transition-transform;
-}
-
-[data-scope='switch'][data-part='thumb'][data-state='checked'] {
-	@apply translate-x-5;
-}
-
-[data-scope='switch'][data-part='thumb'][data-state='unchecked'] {
-	@apply translate-x-0;
+	@apply pointer-events-none rounded-full bg-background shadow-sm;
 }
 
 [data-scope='switch'][data-part='label'] {

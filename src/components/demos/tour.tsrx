@@ -1,15 +1,13 @@
+import { useTour } from '@celados/ripple-ark';
 import { Tour as ArkTour } from '@celados/ripple-ark/tour';
 import type { StepDetails } from '@zag-js/tour';
 import { Portal } from 'ripple';
 import { LuX } from '../../lib/lucide-icons.tsrx';
 
 export function Tour() @{
-	<ArkTour.Root
-		{...{
-			id: 'tour',
-			steps,
-		}}
-	>
+	// 0.6: Root no longer builds a machine — hand it a useTour() instance.
+	const tour = useTour({ id: 'tour', steps });
+	<ArkTour.Root tour={tour} lazyMount={true} unmountOnExit={true}>
 		<ArkTour.Context
 			render={(api) => <>
 				<button data-scope="tour" data-part="trigger" onClick={() => api.start()}>

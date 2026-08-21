@@ -1,67 +1,54 @@
-import { useMenu } from '@celados/ripple-ark';
 import { Menu as ArkMenu } from '@celados/ripple-ark/menu';
-import { track, Portal } from 'ripple';
+import { Portal } from 'ripple';
 import { LuChevronDown, LuChevronRight } from '../../lib/lucide-icons.tsrx';
 
 export function NestedMenu() @{
-	// Level 1 - File Menu
-	let fileMenu = useMenu({
-		id: '1',
-		'aria-label': 'File',
-	});
-
-	// Level 2 - Share Menu
-	let shareMenu = useMenu({
-		id: '2',
-		'aria-label': 'Share',
-	});
-
-	setTimeout(() => {
-		fileMenu.value.setChild(shareMenu.service);
-		shareMenu.value.setParent(fileMenu.service);
-	});
-
-	// Share menu trigger
-	const shareMenuTriggerProps = track(() => fileMenu.value.getTriggerItemProps(shareMenu.value));
-
-	<>
-		<ArkMenu.RootProvider value={fileMenu}>
-			<ArkMenu.Trigger>
-				Click me
-				<ArkMenu.Indicator>
-					<LuChevronDown />
-				</ArkMenu.Indicator>
-			</ArkMenu.Trigger>
-
-			<Portal target={document.body}>
-				<ArkMenu.Positioner>
-					<ArkMenu.Content>
-						@for (const item of data) {
-							<ArkMenu.Item value={item.value}>{item.label}</ArkMenu.Item>
-						}
-						<ArkMenu.TriggerItem {...shareMenuTriggerProps.value}>
+	// 0.6 wires setParent/setChild when a Menu.Root nests inside another.
+	// Manual useMenu + setTimeout + getTriggerItemProps hits a dead service.
+	<ArkMenu.Root
+		{...{
+			id: '1',
+			'aria-label': 'File',
+		}}
+	>
+		<ArkMenu.Trigger>
+			Click me
+			<ArkMenu.Indicator>
+				<LuChevronDown />
+			</ArkMenu.Indicator>
+		</ArkMenu.Trigger>
+		<Portal target={document.body}>
+			<ArkMenu.Positioner>
+				<ArkMenu.Content>
+					@for (const item of data) {
+						<ArkMenu.Item value={item.value}>{item.label}</ArkMenu.Item>
+					}
+					<ArkMenu.Root
+						{...{
+							id: '2',
+							'aria-label': 'Share',
+						}}
+					>
+						<ArkMenu.TriggerItem>
 							Share
 							<ArkMenu.Indicator>
 								<LuChevronRight />
 							</ArkMenu.Indicator>
 						</ArkMenu.TriggerItem>
-					</ArkMenu.Content>
-				</ArkMenu.Positioner>
-			</Portal>
-
-			<ArkMenu.RootProvider value={shareMenu}>
-				<Portal target={document.body}>
-					<ArkMenu.Positioner>
-						<ArkMenu.Content>
-							@for (const item of shareMenuData) {
-								<ArkMenu.Item value={item.value}>{item.label}</ArkMenu.Item>
-							}
-						</ArkMenu.Content>
-					</ArkMenu.Positioner>
-				</Portal>
-			</ArkMenu.RootProvider>
-		</ArkMenu.RootProvider>
-	</>
+						<Portal target={document.body}>
+							<ArkMenu.Positioner>
+								<ArkMenu.Content>
+									@for (const item of shareMenuData) {
+										<ArkMenu.Item value={item.value}>{item.label}</ArkMenu.Item>
+									}
+								</ArkMenu.Content>
+							</ArkMenu.Positioner>
+						</Portal>
+					</ArkMenu.Root>
+				</ArkMenu.Content>
+			</ArkMenu.Positioner>
+		</Portal>
+	</ArkMenu.Root>
 }
 
 const data = [

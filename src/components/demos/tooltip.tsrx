@@ -5,24 +5,20 @@ export function Tooltip() @{
 	<ArkTooltip.Root
 		{...{
 			id: 'tooltip',
+			lazyMount: true,
+			unmountOnExit: true,
 		}}
 	>
-		<ArkTooltip.Context
-			render={(api) => <>
-				<ArkTooltip.Trigger>Hover me</ArkTooltip.Trigger>
-				<Portal target={document.body}>
-					@if (api.open) {
-						<ArkTooltip.Positioner>
-							<ArkTooltip.Content>
-								<ArkTooltip.Arrow>
-									<ArkTooltip.ArrowTip />
-								</ArkTooltip.Arrow>
-								Tooltip
-							</ArkTooltip.Content>
-						</ArkTooltip.Positioner>
-					}
-				</Portal>
-			</>}
-		/>
+		<ArkTooltip.Trigger>Hover me</ArkTooltip.Trigger>
+		<Portal target={document.body}>
+			<ArkTooltip.Positioner>
+				<ArkTooltip.Content>
+					<ArkTooltip.Arrow>
+						<ArkTooltip.ArrowTip />
+					</ArkTooltip.Arrow>
+					Tooltip
+				</ArkTooltip.Content>
+			</ArkTooltip.Positioner>
+		</Portal>
 	</ArkTooltip.Root>
 }

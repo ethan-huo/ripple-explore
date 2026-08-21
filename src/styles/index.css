@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+@import '@celados/glaze/tokens';
+@import '@celados/glaze/switch';
+@import '@celados/glaze/tooltip';
+@import '@celados/glaze/slider';
 @import 'tw-animate-css';
 @import './components.css';
 @import './streamdown-playground.css';
